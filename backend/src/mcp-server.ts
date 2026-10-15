@@ -3,6 +3,9 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 
 import { getDb } from './db/client';
+import { inspect as inspectPatrol, getReport as getPatrolReport } from './patrol/inspection';
+import { listReports as listPatrolReports, listTasks as listPatrolTasks, previewMaintenance, commitMaintenance, taskHistory } from './patrol/service';
+import { interpretPatrol } from './patrol/conversation';
 import { commitOperation, getHistory, previewOperation } from './inventory/service';
 import { interpretInventory } from './inventory/conversation';
 import { DEFAULT_CATEGORIES } from './db/schema';
@@ -481,8 +484,33 @@ server.tool(
 );
 
 // ---------------------------------------------------------------------------
-// Resources
+// Resources and inspection tools
 // ---------------------------------------------------------------------------
+
+server.tool('inspect_medkit', '执行确定性药箱巡检，生成报告和去重任务，不修改药品或库存。', { requestKey: z.string().optional() }, async ({ requestKey }) => {
+  try { return textResult(inspectPatrol(getDb(), 'mcp', new Date(), requestKey ? `mcp:${requestKey}` : undefined)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '巡检失败'); }
+});
+server.tool('patrol_reports', '查询保留的巡检报告历史或某份实际报告。', { id: z.string().optional(), offset: z.number().optional() }, async ({ id, offset }) => {
+  try { return textResult(id ? getPatrolReport(getDb(), id) : listPatrolReports(getDb(), 50, offset)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '报告查询失败'); }
+});
+server.tool('maintenance_tasks', '查询实际维护任务及状态事件，已解决历史保留。', { type: z.string().optional(), status: z.string().optional(), medicineId: z.number().optional(), taskId: z.string().optional() }, async ({ taskId, ...filter }) => {
+  try { return textResult(taskId ? taskHistory(getDb(), taskId) : listPatrolTasks(getDb(), filter)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '任务查询失败'); }
+});
+server.tool('preview_maintenance', '只生成维护计划。向用户展示所有步骤并获得明确确认，再提交。', { actions: z.array(z.record(z.string(), z.unknown())), requestKey: z.string().optional() }, async ({ actions, requestKey }) => {
+  try { return textResult(previewMaintenance(getDb(), actions, requestKey, undefined, 'mcp')); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '维护预览失败'); }
+});
+server.tool('commit_maintenance', '仅在用户明确确认后执行持久化维护计划，重复ID不会重复写。', { proposalId: z.string(), confirmed: z.boolean() }, async ({ proposalId, confirmed }) => {
+  try { return textResult(commitMaintenance(getDb(), proposalId, confirmed)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '维护失败'); }
+});
+server.tool('patrol_conversation', '理解巡检与维护指令，查询实际状态或生成预览，绝不直接修改药品。', { text: z.string(), medicineId: z.number().optional(), requestKey: z.string().optional() }, async ({ text, medicineId, requestKey }) => {
+  try { return textResult(interpretPatrol(getDb(), text, medicineId, requestKey)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '指令处理失败'); }
+});
 
 server.tool('inventory_history', '查询保留的库存流水，删除药品后仍可按原批次ID查询。', {
   medicineId: z.number().optional(), from: z.string().optional(), to: z.string().optional(),

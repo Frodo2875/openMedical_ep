@@ -17,7 +17,7 @@ export interface TaskFilter { type?: string; status?: string; medicineId?: numbe
 export interface MaintenancePreview {
   id: string; expiresAt: number; summary: string; actions: MaintenanceAction[]; inventory: Preview[];
   taskVersions: Record<string, number>; configVersion: number; medicineVersions: Record<string, number>;
-  followup?: TaskFilter; warnings: string[];
+  followup?: TaskFilter; warnings: string[]; source: string;
 }
 const id = (v: unknown) => { if (!Number.isSafeInteger(v) || Number(v) < 1) throw new InventoryError('请明确药品批次ID'); return Number(v); };
 const patchFields = ['name', 'brand', 'name_en', 'spec', 'expires_at', 'category', 'location', 'notes'];
@@ -70,7 +70,7 @@ function normalizeAction(raw: unknown): MaintenanceAction {
   if (a.kind === 'stock' && ['inbound', 'outbound', 'set'].includes(String(a.mode))) return { kind: 'stock', medicineId, mode: a.mode as 'inbound', amount: String(a.amount), unit: normalizeUnit(a.unit), reason: typeof a.reason === 'string' ? a.reason : '' };
   throw new InventoryError('不支持的维护操作');
 }
-export function previewMaintenance(db: SqliteDatabase, input: unknown, requestKey?: string, followup?: TaskFilter): MaintenancePreview {
+export function previewMaintenance(db: SqliteDatabase, input: unknown, requestKey?: string, followup?: TaskFilter, source = 'agent'): MaintenancePreview {
   initializePatrol(db);
   if (!Array.isArray(input) || input.length < 1 || input.length > 200) throw new InventoryError('维护计划需要1至200项操作');
   if (requestKey !== undefined && !/^[a-zA-Z0-9_-]{8,128}$/.test(requestKey)) throw new InventoryError('幂等请求标识无效');
@@ -79,7 +79,7 @@ export function previewMaintenance(db: SqliteDatabase, input: unknown, requestKe
   const medicines = actions.filter(a => 'medicineId' in a && a.kind !== 'threshold').map(a => (a as { medicineId: number }).medicineId);
   if (new Set(medicines).size !== medicines.length) throw new InventoryError('同一批次请分步维护，避免相互覆盖');
   if (followup) listTasks(db, followup);
-  const hash = createHash('sha256').update(JSON.stringify({ actions, followup })).digest('hex');
+  const hash = createHash('sha256').update(JSON.stringify({ actions, followup, source })).digest('hex');
   return db.transaction(() => {
     const cached = requestKey ? db.prepare('SELECT * FROM patrol_proposals WHERE request_key=?').get(requestKey) as { fingerprint: string; preview_json: string; expires_at: number; result_json: string | null } | undefined : undefined;
     if (cached) {
@@ -89,7 +89,7 @@ export function previewMaintenance(db: SqliteDatabase, input: unknown, requestKe
     }
     const p: MaintenancePreview = { id: randomUUID(), expiresAt: Date.now() + 600000, actions, inventory: [], taskVersions: {},
       medicineVersions: {}, configVersion: (db.prepare('SELECT version FROM patrol_config WHERE id=1').get() as { version: number }).version,
-      summary: '', warnings: ['确认后执行；巡检和待清理标记不扣减库存。'], ...(followup ? { followup } : {}) };
+      summary: '', source, warnings: ['确认后执行；巡检和待清理标记不扣减库存。'], ...(followup ? { followup } : {}) };
     const summaries: string[] = [];
     for (const action of actions) {
       if ('medicineId' in action) {
@@ -99,7 +99,7 @@ export function previewMaintenance(db: SqliteDatabase, input: unknown, requestKe
         if (action.kind === 'mark_cleanup' || action.kind === 'clear_cleanup') command = { type: 'manage', medicineId: medicine.id,
           status: action.kind === 'mark_cleanup' ? 'pending_cleanup' : 'normal', reason: '巡检维护用户确认管理标记' };
         if (action.kind === 'stock') command = { type: 'stock', medicineId: medicine.id, mode: action.mode, amount: action.amount, unit: action.unit, reason: action.reason };
-        if (command) { const child = previewOperation(db, command, 'agent'); p.inventory.push(child); summaries.push(`${child.summary}${action.kind === 'edit' ? `；更新 ${JSON.stringify(action.patch)}` : ''}`); }
+        if (command) { const child = previewOperation(db, command, source); p.inventory.push(child); summaries.push(`${child.summary}${action.kind === 'edit' ? `；更新 ${JSON.stringify(action.patch)}` : ''}`); }
         if (action.kind === 'threshold') summaries.push(`${medicine.name} 批次#${medicine.id}低库存阈值：${action.amount === null ? '取消' : action.amount + action.unit}`);
       } else if (action.kind === 'task_status') {
         const task = db.prepare('SELECT * FROM patrol_tasks WHERE id=?').get(action.taskId) as PatrolTask | undefined;

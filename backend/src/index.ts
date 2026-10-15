@@ -15,6 +15,7 @@ import { medicinesRouter } from './routes/medicines';
 import { notificationsRouter } from './routes/notifications';
 import { settingsRouter } from './routes/settings';
 import { inventoryRouter } from './routes/inventory';
+import { patrolRouter } from './routes/patrol';
 import { authMiddleware } from './middleware/auth';
 import { startNotificationScheduler } from './services/notifier';
 import { startPatrolScheduler } from './patrol/scheduler';
@@ -117,6 +118,7 @@ app.route('/api/ai', aiRouter);
 app.route('/api/notifications', notificationsRouter);
 app.route('/api/settings', settingsRouter);
 app.route('/api/inventory', inventoryRouter);
+app.route('/api/patrol', patrolRouter);
 
 if (isProduction) {
   const frontendDist = getFrontendDistPath();

@@ -106,7 +106,7 @@ try {
     return JSON.parse(result.content[0].text);
   };
   const tools = (await client.listTools()).tools.map(row => row.name);
-  assert.equal(tools.length, 13);
+  assert.ok(tools.length >= 13); // Later versions may add tools while keeping the original contract.
   const mcpPreview = await tool('preview_inventory_operation', { command: outbound('0.5') });
   await tool('commit_inventory_operation', { proposalId: mcpPreview.preview.id, confirmed: true });
   assert.equal(await stock(), '7片');
