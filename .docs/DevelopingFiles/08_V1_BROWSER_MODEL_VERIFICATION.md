@@ -2,13 +2,15 @@
 
 日期：2026-10-15（Asia/Shanghai）。本轮对应用户提出的“真实模型是否完成、浏览器前端是否满足 V1，不满足就修改”。原固定标签 `v1-inventory-2026-10-15` 保留不移动。
 
+本文件保留首次浏览器复核时的条件。用户后续已配置本机测试Key，最新真实模型和前后端联调结果以 [真实模型验收](09_V1_REAL_MODEL_ACCEPTANCE.md) 为准。
+
 ## 结论与证据范围
 
 真实 Chromium 156.0.8078.4 运行生产构建页面，连接实际 Hono API 和一次性 SQLite 数据库，12 组验收全部通过；未模拟业务接口。桌面 1440×1000、手机宽度 390×844 均验证。浏览器截图已人工核对。
 
 后端 308 项、前端 49 项（合计 357 项）通过；生产构建通过；原有 12 组 HTTP/MCP 运行验收复核通过。此前 38 条固定自然语言用例仍属于离线解析验收，不能作为真实外部模型成功率。
 
-**真实外部模型尚未验收。** 用户已在日常浏览器配置 Key，但该配置只存在于其浏览器 localStorage，本次隔离 Chromium 上下文和终端无法读取。服务端 Key 为空，本次也没有取得本机 `.env.local` 测试配置。因此不能声称“真实模型上的全部 V1 功能已经通过”，也不能据此评估具体模型的效果、额度或网络情况。原版 AI 文字/图片录入、真实通知送达也不在本轮已通过的证据中。
+**首次复核时真实外部模型未验收。** 当时用户Key只存在于其日常浏览器localStorage，隔离Chromium无法读取，服务端Key也为空，尚未取得本机 `.env.local` 测试配置。因此当时不能声称真实模型通过。后续取得测试配置的结果单独记录在09号报告；图片识别、真实通知送达仍未覆盖。
 
 ## 复核发现与修复
 
@@ -59,7 +61,7 @@ PLAYWRIGHT_BROWSERS_PATH=/tmp/medkit-browser-cache MEDKIT_PLAYWRIGHT_MODULE=/tmp
 PLAYWRIGHT_BROWSERS_PATH=/tmp/medkit-browser-cache MEDKIT_PLAYWRIGHT_MODULE=/tmp/medkit-browser-tools/node_modules/playwright/index.mjs MEDKIT_BROWSER_REPORT_DIR=tmp/v1-browser-real-model node scripts/verify-v1-browser.mjs --real-model
 ```
 
-此模式先运行全部浏览器用例，再将凭据仅写入隔离浏览器的设置，勾选模型辅助，执行30条入库/出库/盘点口语指令（3类×10个数量）。验证真实外部解析、批次追问、明确数量和操作类型、预览无写入；这些模型预览均取消，成功执行与流水由前面的实际页面流程验证。该专项不能替代包含新建、历史、更正的全类型模型质量评估，也不能把未运行的脚本当通过证据。
+此模式现已扩展：先运行基础页面用例，再将凭据仅写入隔离浏览器设置，执行30条固定口语指令、13条模型业务/安全用例及原AI单条/批量录入。具体范围、实际执行证据和限制见09号报告。
 
 ## 版本与恢复
 

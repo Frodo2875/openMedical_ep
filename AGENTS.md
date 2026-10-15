@@ -11,4 +11,4 @@
 
 基线分支为 `baseline/original-2026-10-15`，固定标签为 `baseline-original-2026-10-15`；后续工作从 `develop/inventory-history-v1` 或其任务分支开展。
 
-V1 已按阶段完成文档、前后端、Agent/MCP 和本地验收，交付见 `.docs/DevelopingFiles/06_V1_SUMMARY.md`，运行见 `07_V1_RUNBOOK.md`。真实 Chromium 页面复核见 `08_V1_BROWSER_MODEL_VERIFICATION.md`；外部真实模型、通知和Docker仍未验收。后续以用户新任务的授权范围为准。
+V1 已完成分阶段开发、真实Chromium和用户配置的DeepSeek文字模型分轮验收，交付见 `.docs/DevelopingFiles/06_V1_SUMMARY.md`，运行见 `07_V1_RUNBOOK.md`；最新真实模型证据与自动审批超时等限制见 `09_V1_REAL_MODEL_ACCEPTANCE.md`。通知、图片能力和Docker仍未覆盖。后续以用户新任务的授权范围为准。

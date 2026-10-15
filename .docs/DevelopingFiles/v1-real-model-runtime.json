@@ -1,0 +1,57 @@
+{
+  "verifiedAt": "2026-10-15T06:51:17.771Z",
+  "timezone": "Asia/Shanghai",
+  "checks": [
+    {
+      "name": "production page, static JavaScript and health endpoint",
+      "status": "passed"
+    },
+    {
+      "name": "independent batches and initial inbound ledger",
+      "status": "passed"
+    },
+    {
+      "name": "conversation ambiguity, preview, explicit confirmation and replay",
+      "status": "passed"
+    },
+    {
+      "name": "concurrent stale previews cannot overspend stock",
+      "status": "passed"
+    },
+    {
+      "name": "concurrent duplicate confirmations create only one ledger event",
+      "status": "passed"
+    },
+    {
+      "name": "partial compensation preserves original event and links correction",
+      "status": "passed"
+    },
+    {
+      "name": "13 MCP tools and HTTP/MCP shared database confirmation flow",
+      "status": "passed"
+    },
+    {
+      "name": "separate HTTP/MCP connections serialize writes and reject stale writer",
+      "status": "passed"
+    },
+    {
+      "name": "deleted batch remains queryable with immutable snapshots",
+      "status": "passed"
+    },
+    {
+      "name": "CSV export, restart persistence and durable idempotency cache",
+      "status": "passed"
+    },
+    {
+      "name": "SQLite online snapshot and restore preserve stock and ledger",
+      "status": "passed"
+    },
+    {
+      "name": "inventory endpoints respect authentication and public health check",
+      "status": "passed"
+    }
+  ],
+  "externalModels": "not tested; no real credentials used",
+  "notifications": "not sent",
+  "realMedicineData": "not accessed"
+}

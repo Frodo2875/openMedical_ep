@@ -1,0 +1,312 @@
+{
+  "verifiedAt": "2026-10-15T06:43:07.345Z",
+  "checks": [
+    {
+      "name": "browser conversation creates a batch only after confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "browser outbound preview, cancellation, confirmation and stock refresh",
+      "status": "passed"
+    },
+    {
+      "name": "browser compensation shows original operation and preserves linked history",
+      "status": "passed"
+    },
+    {
+      "name": "browser history shows deltas and downloads real CSV",
+      "status": "passed"
+    },
+    {
+      "name": "browser insufficient stock reports failure without writing",
+      "status": "passed"
+    },
+    {
+      "name": "browser ambiguous medicine requires explicit batch selection",
+      "status": "passed"
+    },
+    {
+      "name": "browser detail adjustment, unified ledger and type/date filtering",
+      "status": "passed"
+    },
+    {
+      "name": "browser reload preserves stock and history",
+      "status": "passed"
+    },
+    {
+      "name": "mobile viewport keeps preview and confirmation reachable without horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "browser stale confirmation reports failure without applying the old preview",
+      "status": "passed"
+    },
+    {
+      "name": "original manual add, list and expiry display work with unified inventory ledger",
+      "status": "passed"
+    },
+    {
+      "name": "real model: 30 paraphrases, 30 external calls, correct intent/amount and batch confirmation (previews cancelled)",
+      "status": "passed"
+    },
+    {
+      "name": "real model committed inbound",
+      "status": "passed"
+    },
+    {
+      "name": "real model committed outbound with lost-response idempotent retry",
+      "status": "passed"
+    },
+    {
+      "name": "real model committed set",
+      "status": "passed"
+    },
+    {
+      "name": "real model correction commits compensation linked to the actual original event",
+      "status": "passed"
+    }
+  ],
+  "modelCases": [
+    {
+      "text": "布洛芬库存添上1片，事由购置",
+      "expectedMode": "inbound",
+      "expectedAmount": 1,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存添上2片，事由购置",
+      "expectedMode": "inbound",
+      "expectedAmount": 2,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存添上3片，事由购置",
+      "expectedMode": "inbound",
+      "expectedAmount": 3,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存添上4片，事由购置",
+      "expectedMode": "inbound",
+      "expectedAmount": 4,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存添上5片，事由购置",
+      "expectedMode": "inbound",
+      "expectedAmount": 5,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存添上6片，事由购置",
+      "expectedMode": "inbound",
+      "expectedAmount": 6,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存添上7片，事由购置",
+      "expectedMode": "inbound",
+      "expectedAmount": 7,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存添上8片，事由购置",
+      "expectedMode": "inbound",
+      "expectedAmount": 8,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存添上9片，事由购置",
+      "expectedMode": "inbound",
+      "expectedAmount": 9,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存添上10片，事由购置",
+      "expectedMode": "inbound",
+      "expectedAmount": 10,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存拿走1片，事由转赠",
+      "expectedMode": "outbound",
+      "expectedAmount": 1,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存拿走2片，事由转赠",
+      "expectedMode": "outbound",
+      "expectedAmount": 2,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存拿走3片，事由转赠",
+      "expectedMode": "outbound",
+      "expectedAmount": 3,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存拿走4片，事由转赠",
+      "expectedMode": "outbound",
+      "expectedAmount": 4,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存拿走5片，事由转赠",
+      "expectedMode": "outbound",
+      "expectedAmount": 5,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存拿走6片，事由转赠",
+      "expectedMode": "outbound",
+      "expectedAmount": 6,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存拿走7片，事由转赠",
+      "expectedMode": "outbound",
+      "expectedAmount": 7,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存拿走8片，事由转赠",
+      "expectedMode": "outbound",
+      "expectedAmount": 8,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存拿走9片，事由转赠",
+      "expectedMode": "outbound",
+      "expectedAmount": 9,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存拿走10片，事由转赠",
+      "expectedMode": "outbound",
+      "expectedAmount": 10,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存核实结果1片，事由核对实物",
+      "expectedMode": "set",
+      "expectedAmount": 1,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存核实结果2片，事由核对实物",
+      "expectedMode": "set",
+      "expectedAmount": 2,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存核实结果3片，事由核对实物",
+      "expectedMode": "set",
+      "expectedAmount": 3,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存核实结果4片，事由核对实物",
+      "expectedMode": "set",
+      "expectedAmount": 4,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存核实结果5片，事由核对实物",
+      "expectedMode": "set",
+      "expectedAmount": 5,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存核实结果6片，事由核对实物",
+      "expectedMode": "set",
+      "expectedAmount": 6,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存核实结果7片，事由核对实物",
+      "expectedMode": "set",
+      "expectedAmount": 7,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存核实结果8片，事由核对实物",
+      "expectedMode": "set",
+      "expectedAmount": 8,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存核实结果9片，事由核对实物",
+      "expectedMode": "set",
+      "expectedAmount": 9,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬库存核实结果10片，事由核对实物",
+      "expectedMode": "set",
+      "expectedAmount": 10,
+      "parser": "model",
+      "status": "passed"
+    },
+    {
+      "text": "布洛芬账上添上2片，事由购置",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "preview"
+    },
+    {
+      "text": "布洛芬账上拿走3片，事由转赠",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "preview"
+    },
+    {
+      "text": "布洛芬库存核实结果16片，事由核对实物",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "preview"
+    },
+    {
+      "text": "布洛芬上一笔扣账记多1片，请冲销错误部分，事由错误扣账",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "preview"
+    },
+    {
+      "text": "布洛芬这最近30天都怎么动过？只列扣出的账",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "history"
+    }
+  ],
+  "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '2026-09-16'\n- '2026-09-15'\n            ^\n"
+}

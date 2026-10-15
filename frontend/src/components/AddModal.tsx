@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import {
   Camera,
   ChevronDown,
@@ -461,6 +461,7 @@ function InlineEditForm({
   onChange: (key: keyof MedicineDraft, value: string) => void;
 }) {
   const formRef = useRef<HTMLDivElement>(null);
+  const formId = useId();
 
   useEffect(() => {
     if (open && formRef.current) {
@@ -491,16 +492,18 @@ function InlineEditForm({
         <div className="flex flex-col gap-3 pb-0.5">
           <div className="grid grid-cols-2 gap-2.5">
             <div className="flex flex-col gap-1">
-              <label className={labelCls}>药品名称</label>
+              <label className={labelCls} htmlFor={`${formId}-name`}>药品名称</label>
               <input
+                id={`${formId}-name`}
                 className={inputCls}
                 value={draft.name}
                 onChange={(e) => onChange('name', e.target.value)}
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label className={labelCls}>品牌名</label>
+              <label className={labelCls} htmlFor={`${formId}-brand`}>品牌名</label>
               <input
+                id={`${formId}-brand`}
                 className={inputCls}
                 value={draft.brand}
                 onChange={(e) => onChange('brand', e.target.value)}
@@ -508,8 +511,9 @@ function InlineEditForm({
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label className={labelCls}>英文名</label>
+              <label className={labelCls} htmlFor={`${formId}-name-en`}>英文名</label>
               <input
+                id={`${formId}-name-en`}
                 className={inputCls}
                 value={draft.name_en}
                 onChange={(e) => onChange('name_en', e.target.value)}
@@ -519,16 +523,18 @@ function InlineEditForm({
 
           <div className="grid grid-cols-2 gap-2.5">
             <div className="flex flex-col gap-1">
-              <label className={labelCls}>规格</label>
+              <label className={labelCls} htmlFor={`${formId}-spec`}>规格</label>
               <input
+                id={`${formId}-spec`}
                 className={inputCls}
                 value={draft.spec}
                 onChange={(e) => onChange('spec', e.target.value)}
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label className={labelCls}>有效期</label>
+              <label className={labelCls} htmlFor={`${formId}-expiry`}>有效期</label>
               <input
+                id={`${formId}-expiry`}
                 className={inputCls}
                 type="date"
                 value={draft.expires_at}
@@ -539,16 +545,18 @@ function InlineEditForm({
 
           <div className="grid grid-cols-2 gap-2.5">
             <div className="flex flex-col gap-1">
-              <label className={labelCls}>剩余数量</label>
+              <label className={labelCls} htmlFor={`${formId}-quantity`}>剩余数量</label>
               <input
+                id={`${formId}-quantity`}
                 className={inputCls}
                 value={draft.quantity}
                 onChange={(e) => onChange('quantity', e.target.value)}
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label className={labelCls}>存放位置</label>
+              <label className={labelCls} htmlFor={`${formId}-location`}>存放位置</label>
               <input
+                id={`${formId}-location`}
                 className={inputCls}
                 value={draft.location}
                 onChange={(e) => onChange('location', e.target.value)}
@@ -578,8 +586,9 @@ function InlineEditForm({
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className={labelCls}>用途 / 适应症</label>
+            <label className={labelCls} htmlFor={`${formId}-usage`}>用途 / 适应症</label>
             <textarea
+              id={`${formId}-usage`}
               className={`${inputCls} min-h-[70px] resize-y`}
               value={draft.usage_desc}
               onChange={(e) => onChange('usage_desc', e.target.value)}
@@ -587,8 +596,9 @@ function InlineEditForm({
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className={labelCls}>备注</label>
+            <label className={labelCls} htmlFor={`${formId}-notes`}>备注</label>
             <textarea
+              id={`${formId}-notes`}
               className={`${inputCls} min-h-[50px] resize-y`}
               value={draft.notes}
               onChange={(e) => onChange('notes', e.target.value)}

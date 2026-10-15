@@ -50,11 +50,12 @@ describe('inventory HTTP contract', () => {
     vi.stubGlobal('fetch', fetchMock);
     const response = await app.request('/api/inventory/ai-chat', { method: 'POST', headers: {
       'Content-Type': 'application/json', 'X-AI-Api-Key': 'fake-test-key', 'X-AI-Base-Url': 'https://provider.test', 'X-AI-Model': 'test-model',
-    }, body: JSON.stringify({ text: '布洛芬库存添上二片' }) });
+    }, body: JSON.stringify({ text: '布洛芬库存添上二片，事由购置' }) });
     expect(response.status).toBe(200);
     const body = await response.json();
     expect(body.parser).toBe('model');
     expect(body.data.kind).toBe('preview'); expect(body.data.preview.after).toBe('22片');
+    expect(body.data.preview.command.reason).toBe('购置');
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(db.prepare('SELECT quantity FROM medicines WHERE id=1').get()).toEqual({ quantity: '20片' });
   });
