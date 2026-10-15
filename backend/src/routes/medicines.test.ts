@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Database from 'better-sqlite3';
 
 import { schema } from '../db/schema';
+import { previewOperation } from '../inventory/service';
 
 let testDb: Database.Database;
 
@@ -16,6 +17,18 @@ function createApp() {
   const app = new Hono();
   app.route('/api/medicines', medicinesRouter);
   return app;
+}
+
+// Successful legacy writes now explicitly obtain the V1 server preview token.
+function confirmedRequest(app: ReturnType<typeof createApp>, route: string, init: RequestInit) {
+  const medicine = init.body ? JSON.parse(String(init.body)) : {};
+  const command = init.method === 'DELETE'
+    ? { type: 'delete', medicineId: Number(route.split('/').pop()), reason: '确认删除药品批次' }
+    : route.endsWith('/import') ? { type: 'import', medicines: medicine.medicines }
+      : init.method === 'PUT' ? { type: 'edit', medicineId: Number(route.split('/').pop()), medicine }
+        : { type: 'create', medicine };
+  const preview = previewOperation(testDb, command);
+  return app.request(route, { ...init, headers: { ...init.headers, 'X-Inventory-Proposal': preview.id } });
 }
 
 function insertMedicine(data: Record<string, unknown>) {
@@ -163,7 +176,7 @@ describe('GET /api/medicines/categories', () => {
 describe('POST /api/medicines', () => {
   it('creates a medicine and returns 201', async () => {
     const app = createApp();
-    const res = await app.request('/api/medicines', {
+    const res = await confirmedRequest(app, '/api/medicines', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: '布洛芬', spec: '300mg' }),
@@ -186,7 +199,7 @@ describe('POST /api/medicines', () => {
 
   it('trims name whitespace', async () => {
     const app = createApp();
-    const res = await app.request('/api/medicines', {
+    const res = await confirmedRequest(app, '/api/medicines', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: '  布洛芬  ' }),
@@ -197,7 +210,7 @@ describe('POST /api/medicines', () => {
 
   it('creates a medicine with brand', async () => {
     const app = createApp();
-    const res = await app.request('/api/medicines', {
+    const res = await confirmedRequest(app, '/api/medicines', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: '氯雷他定', brand: '开瑞坦' }),
@@ -250,7 +263,7 @@ describe('PUT /api/medicines/:id', () => {
   it('updates the medicine', async () => {
     insertMedicine({ name: '布洛芬' });
     const app = createApp();
-    const res = await app.request('/api/medicines/1', {
+    const res = await confirmedRequest(app, '/api/medicines/1', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: '布洛芬改' }),
@@ -271,7 +284,7 @@ describe('DELETE /api/medicines/:id', () => {
   it('deletes the medicine', async () => {
     insertMedicine({ name: '布洛芬' });
     const app = createApp();
-    const res = await app.request('/api/medicines/1', { method: 'DELETE' });
+    const res = await confirmedRequest(app, '/api/medicines/1', { method: 'DELETE' });
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.data.deleted).toBe(true);
@@ -305,7 +318,7 @@ describe('GET /api/medicines/export', () => {
 describe('POST /api/medicines/import', () => {
   it('imports valid medicines', async () => {
     const app = createApp();
-    const res = await app.request('/api/medicines/import', {
+    const res = await confirmedRequest(app, '/api/medicines/import', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -326,7 +339,7 @@ describe('POST /api/medicines/import', () => {
 
   it('skips rows with missing name', async () => {
     const app = createApp();
-    const res = await app.request('/api/medicines/import', {
+    const res = await confirmedRequest(app, '/api/medicines/import', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

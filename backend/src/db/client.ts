@@ -3,6 +3,7 @@ import path from 'node:path';
 import Database from 'better-sqlite3';
 
 import { schema } from './schema';
+import { initializeInventory } from '../inventory/database';
 
 export type SqliteDatabase = Database.Database;
 
@@ -32,6 +33,7 @@ export function getDb(): SqliteDatabase {
   db.pragma('foreign_keys = ON');
   db.exec(schema);
   ensureMedicineColumns(db);
+  initializeInventory(db, process.env.MEDKIT_ENTRY_POINT === 'mcp' ? 'mcp' : 'http');
 
   return db;
 }

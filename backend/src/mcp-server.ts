@@ -3,6 +3,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 
 import { getDb } from './db/client';
+import { commitOperation, getHistory, previewOperation } from './inventory/service';
 import { DEFAULT_CATEGORIES } from './db/schema';
 import {
   canonicalizeTimezone,
@@ -10,6 +11,8 @@ import {
   getStoredTimezone,
   setStoredTimezone,
 } from './utils/timezone';
+
+process.env.MEDKIT_ENTRY_POINT = 'mcp';
 
 // ---------------------------------------------------------------------------
 // DB helpers (mirrors logic from routes/medicines.ts & ai/medicine.ts)
@@ -201,6 +204,11 @@ function errorResult(message: string) {
   return { content: [{ type: 'text' as const, text: JSON.stringify({ error: message }) }], isError: true as const };
 }
 
+function proposeOrCommit(command: unknown, proposalId?: string, confirmed?: boolean) {
+  if (proposalId) return textResult(commitOperation(getDb(), proposalId, confirmed, command));
+  return textResult({ requiresConfirmation: true, preview: previewOperation(getDb(), command, 'mcp') });
+}
+
 // ---------------------------------------------------------------------------
 // Server setup
 // ---------------------------------------------------------------------------
@@ -349,6 +357,8 @@ If category is omitted, the system will attempt to auto-classify based on the me
 Also try to fill in brand, name_en, spec, usage_desc, and other fields for better data quality.`,
   {
     name: z.string().trim().min(1, 'Medicine name is required').describe('Medicine name (required)'),
+    proposalId: z.string().optional().describe('先展示预览并取得用户确认，再提交该预览ID'),
+    confirmed: z.boolean().optional(),
     brand: z.string().optional().describe('Brand or product name'),
     name_en: z.string().optional().describe('English name'),
     spec: z.string().optional().describe('Specification, e.g. 300mg/粒'),
@@ -371,29 +381,8 @@ Also try to fill in brand, name_en, spec, usage_desc, and other fields for bette
         }
       }
 
-      const result = db
-        .prepare(
-          `INSERT INTO medicines (name, brand, name_en, spec, quantity, expires_at, category, usage_desc, location, notes)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        )
-        .run(
-          params.name.trim(),
-          params.brand?.trim() || null,
-          params.name_en?.trim() || null,
-          params.spec?.trim() || null,
-          params.quantity?.trim() || null,
-          params.expires_at?.trim() || null,
-          category,
-          params.usage_desc?.trim() || null,
-          params.location?.trim() || null,
-          params.notes?.trim() || null,
-        );
-
-      const created = db
-        .prepare('SELECT * FROM medicines WHERE id = ?')
-        .get(result.lastInsertRowid) as MedicineRecord;
-
-      return textResult(rowToMedicine(created));
+      const { proposalId, confirmed, ...medicine } = params;
+      return proposeOrCommit({ type: 'create', medicine: { ...medicine, category: category || '' } }, proposalId, confirmed);
     } catch (err) {
       return errorResult(err instanceof Error ? err.message : 'Failed to add medicine');
     }
@@ -405,6 +394,8 @@ server.tool(
   'Update an existing medicine by ID. Only provided fields will be changed.',
   {
     id: z.number().describe('Medicine ID (required)'),
+    proposalId: z.string().optional(),
+    confirmed: z.boolean().optional(),
     name: z.string().optional().describe('Medicine name'),
     brand: z.string().optional().describe('Brand or product name'),
     name_en: z.string().optional().describe('English name'),
@@ -416,7 +407,7 @@ server.tool(
     location: z.string().optional().describe('Storage location'),
     notes: z.string().optional().describe('Additional notes'),
   },
-  async ({ id, ...fields }) => {
+  async ({ id, proposalId, confirmed, ...fields }) => {
     try {
       const db = getDb();
       const existing = db.prepare('SELECT * FROM medicines WHERE id = ?').get(id) as MedicineRecord | undefined;
@@ -429,25 +420,7 @@ server.tool(
         return errorResult('Medicine name cannot be empty');
       }
 
-      const setClauses: string[] = [];
-      const params: (string | null | number)[] = [];
-
-      for (const [key, value] of Object.entries(fields)) {
-        if (value !== undefined) {
-          setClauses.push(`${key} = ?`);
-          params.push(typeof value === 'string' ? value.trim() || null : value);
-        }
-      }
-
-      if (setClauses.length === 0) {
-        return textResult(rowToMedicine(existing));
-      }
-
-      params.push(id);
-      db.prepare(`UPDATE medicines SET ${setClauses.join(', ')} WHERE id = ?`).run(...params);
-
-      const updated = db.prepare('SELECT * FROM medicines WHERE id = ?').get(id) as MedicineRecord;
-      return textResult(rowToMedicine(updated));
+      return proposeOrCommit({ type: 'edit', medicineId: id, medicine: { ...existing, ...fields } }, proposalId, confirmed);
     } catch (err) {
       return errorResult(err instanceof Error ? err.message : 'Failed to update medicine');
     }
@@ -457,17 +430,11 @@ server.tool(
 server.tool(
   'delete_medicine',
   'Delete a medicine by ID.',
-  { id: z.number().describe('Medicine ID') },
-  async ({ id }) => {
+  { id: z.number().describe('Medicine ID'), proposalId: z.string().optional(), confirmed: z.boolean().optional() },
+  async ({ id, proposalId, confirmed }) => {
     try {
       const db = getDb();
-      const result = db.prepare('DELETE FROM medicines WHERE id = ?').run(id);
-
-      if (result.changes === 0) {
-        return errorResult(`Medicine with id ${id} not found`);
-      }
-
-      return textResult({ deleted: true, id });
+      return proposeOrCommit({ type: 'delete', medicineId: id, reason: '确认删除药品批次' }, proposalId, confirmed);
     } catch (err) {
       return errorResult(err instanceof Error ? err.message : 'Failed to delete medicine');
     }
@@ -515,6 +482,28 @@ server.tool(
 // ---------------------------------------------------------------------------
 // Resources
 // ---------------------------------------------------------------------------
+
+server.tool('inventory_history', '查询保留的库存流水，删除药品后仍可按原批次ID查询。', {
+  medicineId: z.number().optional(), from: z.string().optional(), to: z.string().optional(),
+  type: z.string().optional(), limit: z.number().optional(), offset: z.number().optional(),
+}, async (filter) => {
+  try { return textResult(getHistory(getDb(), filter)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '查询失败'); }
+});
+
+server.tool('preview_inventory_operation', '创建库存变动预览，不修改库存。向用户展示预览并获得明确确认后才能commit。', {
+  command: z.record(z.string(), z.unknown()), requestKey: z.string().optional(),
+}, async ({ command, requestKey }) => {
+  try { return textResult({ requiresConfirmation: true, preview: previewOperation(getDb(), command, 'mcp', requestKey) }); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '预览失败'); }
+});
+
+server.tool('commit_inventory_operation', '仅在用户明确确认预览后提交；相同proposalId重复提交不会再次扣减。', {
+  proposalId: z.string(), confirmed: z.boolean(),
+}, async ({ proposalId, confirmed }) => {
+  try { return textResult(commitOperation(getDb(), proposalId, confirmed)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '执行失败'); }
+});
 
 server.resource(
   'settings',

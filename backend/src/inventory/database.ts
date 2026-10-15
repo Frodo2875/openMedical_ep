@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { SqliteDatabase } from '../db/client';
 import { readQuantity } from './quantity';
+import { formatDateInTimezone } from '../utils/timezone';
 
 export interface WriteContext { source: string; reason: string; type?: string; proposalId?: string; relatedId?: string }
 const contexts = new WeakMap<SqliteDatabase, { current: WriteContext; defaultSource: string }>();
@@ -19,6 +20,7 @@ export function initializeInventory(db: SqliteDatabase, source = 'http') {
   db.function('inventory_uuid', () => randomUUID());
   db.function('inventory_milli', (value) => readQuantity(value)?.milli ?? null);
   db.function('inventory_unit', (value) => readQuantity(value)?.unit ?? null);
+  db.function('inventory_business_date', (value, timezone) => formatDateInTimezone(new Date(String(value)), String(timezone)));
   db.function('inventory_source', () => state.current.source);
   db.function('inventory_reason', () => state.current.reason);
   db.function('inventory_kind', () => state.current.type || '');
@@ -69,7 +71,7 @@ export function initializeInventory(db: SqliteDatabase, source = 'http') {
           inventory_milli(NEW.quantity),inventory_unit(NEW.quantity),inventory_reason(),inventory_source(),inventory_proposal(),inventory_related());
       END;
       CREATE TRIGGER IF NOT EXISTS inventory_after_update AFTER UPDATE ON medicines
-      WHEN OLD.quantity IS NOT NEW.quantity OR OLD.name IS NOT NEW.name OR OLD.brand IS NOT NEW.brand
+      WHEN OLD.quantity IS NOT NEW.quantity OR OLD.name IS NOT NEW.name OR OLD.brand IS NOT NEW.brand OR OLD.name_en IS NOT NEW.name_en
         OR OLD.spec IS NOT NEW.spec OR OLD.expires_at IS NOT NEW.expires_at OR OLD.category IS NOT NEW.category
         OR OLD.notes IS NOT NEW.notes OR OLD.location IS NOT NEW.location OR OLD.usage_desc IS NOT NEW.usage_desc
       BEGIN

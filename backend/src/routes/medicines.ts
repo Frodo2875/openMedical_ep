@@ -2,6 +2,8 @@ import { Hono } from 'hono';
 
 import { getDb } from '../db/client';
 import { DEFAULT_CATEGORIES } from '../db/schema';
+import { commitOperation, getBatch, normalizeCommand } from '../inventory/service';
+import { InventoryError } from '../inventory/quantity';
 import {
   getDateBoundaries,
   getStoredTimezone,
@@ -221,64 +223,16 @@ medicinesRouter.post('/import', async (c) => {
       return c.json({ error: 'Invalid import format' }, 400);
     }
 
-    const db = getDb();
-    const insert = db.prepare(
-      `
-        INSERT INTO medicines
-        (name, brand, name_en, spec, quantity, expires_at, category, usage_desc, location, notes)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `
-    );
-
-    let imported = 0;
-    let skipped = 0;
-    const errors: string[] = [];
-
-    const transaction = db.transaction((items: unknown[]) => {
-      items.forEach((item, index) => {
-        const normalized = normalizeMedicineInput((item || {}) as Partial<MedicineInput>);
-
-        if (!normalized.name) {
-          skipped += 1;
-          errors.push(`Row ${index + 1}: missing name`);
-          return;
-        }
-
-        try {
-          insert.run(
-            normalized.name,
-            normalized.brand || null,
-            normalized.name_en || null,
-            normalized.spec || null,
-            normalized.quantity || null,
-            normalized.expires_at || null,
-            normalized.category || null,
-            normalized.usage_desc || null,
-            normalized.location || null,
-            normalized.notes || null
-          );
-          imported += 1;
-        } catch (error) {
-          skipped += 1;
-          errors.push(
-            `Row ${index + 1}: ${
-              error instanceof Error ? error.message : 'Unknown insert error'
-            }`
-          );
-        }
-      });
-    });
-
-    transaction(importedRows);
-
-    return c.json({ data: { imported, skipped, errors } });
+    const command = normalizeCommand({ type: 'import', medicines: importedRows });
+    const result = commitOperation(getDb(), c.req.header('X-Inventory-Proposal') || '', true, command);
+    return c.json({ data: result });
   } catch (error) {
     return c.json(
       {
         error: 'Failed to import medicines',
         detail: error instanceof Error ? error.message : 'Unknown error',
       },
-      500
+      error instanceof InventoryError ? error.status : 500
     );
   }
 });
@@ -345,45 +299,16 @@ medicinesRouter.get('/:id', (c) => {
 medicinesRouter.post('/', async (c) => {
   try {
     const db = getDb();
-    const payload = normalizeMedicineInput((await c.req.json()) as Partial<MedicineInput>);
-
-    if (!payload.name) {
-      return c.json({ error: 'Medicine name is required' }, 400);
-    }
-
-    const result = db
-      .prepare(
-        `
-          INSERT INTO medicines
-          (name, brand, name_en, spec, quantity, expires_at, category, usage_desc, location, notes)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `
-      )
-      .run(
-        payload.name,
-        payload.brand || null,
-        payload.name_en || null,
-        payload.spec || null,
-        payload.quantity || null,
-        payload.expires_at || null,
-        payload.category || null,
-        payload.usage_desc || null,
-        payload.location || null,
-        payload.notes || null
-      );
-
-    const medicine = db
-      .prepare('SELECT * FROM medicines WHERE id = ?')
-      .get(result.lastInsertRowid) as MedicineRecord;
-
-    return c.json({ data: rowToMedicine(medicine) }, 201);
+    const command = normalizeCommand({ type: 'create', medicine: await c.req.json() });
+    const result = commitOperation(db, c.req.header('X-Inventory-Proposal') || '', true, command);
+    return c.json({ data: rowToMedicine(result.medicine as unknown as MedicineRecord) }, 201);
   } catch (error) {
     return c.json(
       {
         error: 'Failed to create medicine',
         detail: error instanceof Error ? error.message : 'Unknown error',
       },
-      500
+      error instanceof InventoryError ? error.status : 500
     );
   }
 });
@@ -392,52 +317,18 @@ medicinesRouter.put('/:id', async (c) => {
   try {
     const db = getDb();
     const id = Number(c.req.param('id'));
-    const existing = db
-      .prepare('SELECT id FROM medicines WHERE id = ?')
-      .get(id) as { id: number } | undefined;
-
-    if (!existing) {
-      return c.json({ error: 'Medicine not found' }, 404);
-    }
-
-    const payload = normalizeMedicineInput((await c.req.json()) as Partial<MedicineInput>);
-
-    if (!payload.name) {
-      return c.json({ error: 'Medicine name is required' }, 400);
-    }
-
-    db.prepare(
-      `
-        UPDATE medicines
-        SET name = ?, brand = ?, name_en = ?, spec = ?, quantity = ?, expires_at = ?, category = ?, usage_desc = ?, location = ?, notes = ?
-        WHERE id = ?
-      `
-    ).run(
-      payload.name,
-      payload.brand || null,
-      payload.name_en || null,
-      payload.spec || null,
-      payload.quantity || null,
-      payload.expires_at || null,
-      payload.category || null,
-      payload.usage_desc || null,
-      payload.location || null,
-      payload.notes || null,
-      id
-    );
-
-    const medicine = db
-      .prepare('SELECT * FROM medicines WHERE id = ?')
-      .get(id) as MedicineRecord;
-
-    return c.json({ data: rowToMedicine(medicine) });
+    // Check existence before the confirmation contract, preserving the original 404 behavior.
+    db.prepare('SELECT id FROM medicines WHERE id=?').get(id) || (() => { throw new InventoryError('Medicine not found', 404); })();
+    const command = normalizeCommand({ type: 'edit', medicineId: id, medicine: await c.req.json() });
+    const result = commitOperation(db, c.req.header('X-Inventory-Proposal') || '', true, command);
+    return c.json({ data: rowToMedicine(result.medicine as unknown as MedicineRecord) });
   } catch (error) {
     return c.json(
       {
         error: 'Failed to update medicine',
         detail: error instanceof Error ? error.message : 'Unknown error',
       },
-      500
+      error instanceof InventoryError ? error.status : 500
     );
   }
 });
@@ -446,20 +337,17 @@ medicinesRouter.delete('/:id', (c) => {
   try {
     const db = getDb();
     const id = Number(c.req.param('id'));
-    const result = db.prepare('DELETE FROM medicines WHERE id = ?').run(id);
-
-    if (result.changes === 0) {
-      return c.json({ error: 'Medicine not found' }, 404);
-    }
-
-    return c.json({ data: { deleted: true } });
+    if (!db.prepare('SELECT id FROM medicines WHERE id=?').get(id)) return c.json({ error: 'Medicine not found' }, 404);
+    const command = { type: 'delete', medicineId: id, reason: '确认删除药品批次' };
+    const result = commitOperation(db, c.req.header('X-Inventory-Proposal') || '', true, command);
+    return c.json({ data: { deleted: result.deleted } });
   } catch (error) {
     return c.json(
       {
         error: 'Failed to delete medicine',
         detail: error instanceof Error ? error.message : 'Unknown error',
       },
-      500
+      error instanceof InventoryError ? error.status : 500
     );
   }
 });

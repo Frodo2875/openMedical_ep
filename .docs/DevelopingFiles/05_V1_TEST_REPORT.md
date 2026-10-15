@@ -5,7 +5,7 @@
 | 阶段 | 命令/证据 | 结果 |
 | --- | --- | --- |
 | S1 | `npm run test -w backend -- src/inventory/database.test.ts` | 10/10通过，内存数据库 |
-| S2 | 待执行 | 未验收 |
+| S2 | 后端全量 `npm run test -w backend`，backend构建；MCP SDK真实stdio子进程 | 264/264通过；构建通过。MCP在沙箱外临时数据库运行；最后两项防御性修改的13项相关用例另行通过 |
 | S3 | 待执行 | 未验收 |
 | S4 | 待执行 | 未验收 |
 | S5 | 待执行 | 未验收 |

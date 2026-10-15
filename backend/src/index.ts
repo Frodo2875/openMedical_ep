@@ -14,6 +14,7 @@ import { aiRouter } from './routes/ai';
 import { medicinesRouter } from './routes/medicines';
 import { notificationsRouter } from './routes/notifications';
 import { settingsRouter } from './routes/settings';
+import { inventoryRouter } from './routes/inventory';
 import { authMiddleware } from './middleware/auth';
 import { startNotificationScheduler } from './services/notifier';
 
@@ -114,6 +115,7 @@ app.route('/api/medicines', medicinesRouter);
 app.route('/api/ai', aiRouter);
 app.route('/api/notifications', notificationsRouter);
 app.route('/api/settings', settingsRouter);
+app.route('/api/inventory', inventoryRouter);
 
 if (isProduction) {
   const frontendDist = getFrontendDistPath();
