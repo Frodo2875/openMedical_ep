@@ -1,6 +1,31 @@
-import { describe, expect, it } from 'vitest';
+import { Hono } from 'hono';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { buildChatCompletionsUrl, getContentText, getStreamChunkText } from './client';
+import { buildChatCompletionsUrl, fetchStream, getContentText, getStreamChunkText, readAiErrorDetail } from './client';
+import { type AiEnv, apiKeyMiddleware } from '../middleware/apiKey';
+
+describe('streaming provider errors', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('preserves an upstream error body when JSON-mode retry does not apply', async () => {
+    const mockFetch = vi.fn().mockResolvedValue(new Response(
+      JSON.stringify({ error: { message: 'Invalid API key' } }),
+      { status: 401, headers: { 'Content-Type': 'application/json' } },
+    ));
+    vi.stubGlobal('fetch', mockFetch);
+    const app = new Hono<AiEnv>();
+    app.use('*', apiKeyMiddleware);
+    app.post('/', async (c) => {
+      const response = await fetchStream(c, [{ role: 'user', content: 'Return JSON' }]);
+      return c.json({ detail: await readAiErrorDetail(response) });
+    });
+    const response = await app.request('/', {
+      method: 'POST', headers: { 'X-AI-Api-Key': 'test-key' },
+    });
+    expect(await response.json()).toEqual({ detail: 'Invalid API key' });
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+});
 
 describe('buildChatCompletionsUrl', () => {
   it('appends /v1/chat/completions to bare base URL', () => {

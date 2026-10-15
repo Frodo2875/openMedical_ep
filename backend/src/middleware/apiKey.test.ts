@@ -56,14 +56,38 @@ describe('apiKeyMiddleware', () => {
     expect(body.aiApiKey).toBe('header-key');
   });
 
-  it('env var takes priority over header', async () => {
+  it('browser settings take priority over server defaults', async () => {
     process.env.AI_API_KEY = 'env-key';
+    process.env.AI_BASE_URL = 'https://api.openai.com';
+    process.env.AI_MODEL = 'gpt-4o-mini';
     const app = createApp();
     const res = await app.request('/test', {
-      headers: { 'X-AI-Api-Key': 'header-key' },
+      headers: {
+        'X-AI-Api-Key': 'header-key',
+        'X-AI-Base-Url': 'https://api.deepseek.com',
+        'X-AI-Model': 'deepseek-flash',
+      },
     });
     const body = await res.json();
-    expect(body.aiApiKey).toBe('env-key');
+    expect(body.aiApiKey).toBe('header-key');
+    expect(body.aiBaseUrl).toBe('https://api.deepseek.com');
+    expect(body.aiModel).toBe('deepseek-flash');
+  });
+
+  it('blank browser settings fall back to server defaults', async () => {
+    process.env.AI_API_KEY = 'env-key';
+    process.env.AI_BASE_URL = 'https://server.api';
+    process.env.AI_MODEL = 'server-model';
+    const res = await createApp().request('/test', {
+      headers: {
+        'X-AI-Api-Key': '   ',
+        'X-AI-Base-Url': '   ',
+        'X-AI-Model': '   ',
+      },
+    });
+    expect(await res.json()).toEqual({
+      aiApiKey: 'env-key', aiBaseUrl: 'https://server.api', aiModel: 'server-model',
+    });
   });
 
   it('uses default base URL when neither env nor header is set', async () => {

@@ -147,7 +147,7 @@ export async function fetchStream(
   });
 
   if (!response.ok && jsonMode) {
-    const errorDetail = await readAiErrorDetail(response);
+    const errorDetail = await readAiErrorDetail(response.clone());
 
     if (shouldRetryWithoutJsonMode(response.status, errorDetail)) {
       response = await fetch(url, {

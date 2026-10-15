@@ -252,3 +252,21 @@ describe('POST /api/ai/parse-image', () => {
     expect(res.status).toBe(400);
   });
 });
+
+describe('streaming connection failures', () => {
+  it.each([
+    ['/parse-stream', { text: '布洛芬 300mg' }],
+    ['/parse-batch-stream', { text: '布洛芬 300mg\n维生素C' }],
+    ['/parse-image-stream', { image: 'data:image/png;base64,aGVsbG8=' }],
+  ])('returns JSON diagnostics for %s instead of an unhandled 500', async (path, body) => {
+    const { fetchStream } = await import('../ai/client');
+    vi.mocked(fetchStream).mockRejectedValueOnce(new Error('AI connection refused'));
+    const res = await createApp().request(`/api/ai${path}`, {
+      method: 'POST', headers: AI_HEADERS, body: JSON.stringify(body),
+    });
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({
+      error: 'AI service error', detail: 'AI connection refused',
+    });
+  });
+});

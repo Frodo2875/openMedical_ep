@@ -95,7 +95,7 @@ aiRouter.post('/parse-stream', async (c) => {
 
     const categories = await getDynamicCategories();
 
-    return createSseProxyResponse({
+    return await createSseProxyResponse({
       c,
       messages: [
         { role: 'system', content: buildParsePrompt(categories) },
@@ -169,7 +169,7 @@ aiRouter.post('/parse-image-stream', async (c) => {
 
     const categories = await getDynamicCategories();
 
-    return createSseProxyResponse({
+    return await createSseProxyResponse({
       c,
       messages: buildImageParseMessages(categories, validated.dataUrl),
       resolve: (accumulated) => {
@@ -289,7 +289,7 @@ aiRouter.post('/parse-batch-stream', async (c) => {
         return { index, success: false, error: 'AI returned invalid format', raw };
       });
 
-    return createSseProxyResponse({
+    return await createSseProxyResponse({
       c,
       messages: [
         { role: 'system', content: buildBatchParsePrompt(categories, items.length) },

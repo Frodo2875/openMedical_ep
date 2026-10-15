@@ -9,17 +9,17 @@ export type AiEnv = {
 };
 
 export const apiKeyMiddleware = createMiddleware<AiEnv>(async (c, next) => {
-  const aiApiKey = process.env.AI_API_KEY || c.req.header('X-AI-Api-Key');
+  const aiApiKey = c.req.header('X-AI-Api-Key')?.trim() || process.env.AI_API_KEY?.trim();
 
   if (!aiApiKey) {
     return c.json({ error: 'No API key configured' }, 400);
   }
 
   const aiBaseUrl =
-    process.env.AI_BASE_URL ||
-    c.req.header('X-AI-Base-Url') ||
+    c.req.header('X-AI-Base-Url')?.trim() ||
+    process.env.AI_BASE_URL?.trim() ||
     'https://api.openai.com';
-  const aiModel = process.env.AI_MODEL || c.req.header('X-AI-Model') || 'gpt-4o-mini';
+  const aiModel = c.req.header('X-AI-Model')?.trim() || process.env.AI_MODEL?.trim() || 'gpt-4o-mini';
 
   c.set('aiApiKey', aiApiKey);
   c.set('aiBaseUrl', aiBaseUrl);

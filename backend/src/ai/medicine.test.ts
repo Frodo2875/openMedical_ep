@@ -84,7 +84,11 @@ describe('getMedicineExpiryState', () => {
   futureDate.setDate(futureDate.getDate() + 60);
   const futureStr = futureDate.toISOString().slice(0, 10);
 
-  const { in30daysStr } = getDateBoundaries(30, 'UTC');
+  let in30daysStr: string;
+
+  beforeEach(() => {
+    ({ in30daysStr } = getDateBoundaries(30, 'UTC'));
+  });
 
   it('returns "expired" when expires_at is in the past', () => {
     const med = { expires_at: pastStr } as any;

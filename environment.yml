@@ -1,0 +1,7 @@
+name: open-medkit
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - nodejs=22
+  - python=3.12

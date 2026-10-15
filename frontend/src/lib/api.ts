@@ -94,8 +94,7 @@ async function request<T>(path: string, init?: RequestInit) {
   if (!response.ok) {
     if (response.status === 401) emit401IfNeeded(url);
     const message =
-      payload?.error ||
-      (payload?.detail ? `${payload.error}: ${payload.detail}` : response.statusText);
+      payload?.detail || payload?.error || response.statusText;
     throw new Error(message || 'Request failed');
   }
 
@@ -280,7 +279,7 @@ export async function parseMedicineStream(
     const contentType = response.headers.get('Content-Type') || '';
     if (contentType.includes('application/json')) {
       const payload = await response.json();
-      throw new Error(payload.error || payload.detail || 'Stream request failed');
+      throw new Error(payload.detail || payload.error || 'Stream request failed');
     }
     throw new Error(`Stream request failed: ${response.statusText}`);
   }
@@ -368,7 +367,7 @@ export async function parseMedicineImageStream(
     const contentType = response.headers.get('Content-Type') || '';
     if (contentType.includes('application/json')) {
       const payload = await response.json();
-      throw new Error(payload.error || payload.detail || 'Image parse request failed');
+      throw new Error(payload.detail || payload.error || 'Image parse request failed');
     }
     throw new Error(`Image parse request failed: ${response.statusText}`);
   }
@@ -469,7 +468,7 @@ export async function parseMedicineBatchStream(
     const contentType = response.headers.get('Content-Type') || '';
     if (contentType.includes('application/json')) {
       const payload = await response.json();
-      throw new Error(payload.error || payload.detail || 'Batch stream request failed');
+      throw new Error(payload.detail || payload.error || 'Batch stream request failed');
     }
     throw new Error(`Batch stream request failed: ${response.statusText}`);
   }
@@ -583,7 +582,7 @@ export async function queryMedicinesStream(
     const contentType = response.headers.get('Content-Type') || '';
     if (contentType.includes('application/json')) {
       const payload = await response.json();
-      throw new Error(payload.error || payload.detail || 'Stream request failed');
+      throw new Error(payload.detail || payload.error || 'Stream request failed');
     }
     throw new Error(`Stream request failed: ${response.statusText}`);
   }
