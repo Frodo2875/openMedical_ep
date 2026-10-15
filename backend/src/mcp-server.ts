@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 import { getDb } from './db/client';
 import { commitOperation, getHistory, previewOperation } from './inventory/service';
+import { interpretInventory } from './inventory/conversation';
 import { DEFAULT_CATEGORIES } from './db/schema';
 import {
   canonicalizeTimezone,
@@ -489,6 +490,13 @@ server.tool('inventory_history', '查询保留的库存流水，删除药品后�
 }, async (filter) => {
   try { return textResult(getHistory(getDb(), filter)); }
   catch (error) { return errorResult(error instanceof Error ? error.message : '查询失败'); }
+});
+
+server.tool('inventory_conversation', '理解明确库存指令并查询历史或生成待确认预览，绝不直接执行。歧义时向用户追问。', {
+  text: z.string(), medicineId: z.number().optional(), requestKey: z.string().optional(),
+}, async ({ text, medicineId, requestKey }) => {
+  try { return textResult(interpretInventory(getDb(), text, medicineId, requestKey)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '指令处理失败'); }
 });
 
 server.tool('preview_inventory_operation', '创建库存变动预览，不修改库存。向用户展示预览并获得明确确认后才能commit。', {

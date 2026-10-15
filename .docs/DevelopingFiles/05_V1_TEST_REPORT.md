@@ -7,7 +7,7 @@
 | S1 | `npm run test -w backend -- src/inventory/database.test.ts` | 10/10通过，内存数据库 |
 | S2 | 后端全量 `npm run test -w backend`，backend构建；MCP SDK真实stdio子进程 | 264/264通过；构建通过。MCP在沙箱外临时数据库运行；最后两项防御性修改的13项相关用例另行通过 |
 | S3 | 前端全量41项；新增旧表单确认/网络重试2项再运行API专项；frontend构建 | 共43项通过；构建通过。组件测试覆盖取消、明确确认、错误、刷新、筛选 |
-| S4 | 待执行 | 未验收 |
+| S4 | `conversation.test.ts`、模型模拟HTTP协议、MCP真实stdio、前端全量和全项目构建 | 38/38固定NL用例符合预期（含安全拒绝与追问），NL专项41项；前端47项通过；构建通过 |
 | S5 | 待执行 | 未验收 |
 
 外部模型正常生成、实际通知送达和 Docker 容器不因离线测试通过自动标记成功。开发数据与真实药箱隔离。

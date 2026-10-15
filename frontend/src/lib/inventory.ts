@@ -1,5 +1,6 @@
-import { newRequestKey, request } from './api';
-import type { InventoryFilter, InventoryHistory, InventoryPreview, InventoryResult } from '../types/inventory';
+import { buildAiHeaders, newRequestKey, request } from './api';
+import type { Settings } from '../types';
+import type { InventoryConversation, InventoryFilter, InventoryHistory, InventoryPreview, InventoryResult } from '../types/inventory';
 
 export function inventoryQuery(filter: InventoryFilter) {
   const params = new URLSearchParams();
@@ -17,6 +18,13 @@ export async function previewInventory(command: Record<string, unknown>, request
 export async function commitInventory(proposalId: string) {
   return (await request<{ data: InventoryResult }>('/inventory/commit', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ proposalId, confirmed: true }),
+  })).data;
+}
+
+export async function inventoryConversation(text: string, medicineId?: number, settings?: Settings, useModel = false, requestKey = newRequestKey()) {
+  return (await request<{ data: InventoryConversation }>(useModel ? '/inventory/ai-chat' : '/inventory/chat', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...(useModel ? buildAiHeaders(settings) : {}) },
+    body: JSON.stringify({ text, medicineId, requestKey }),
   })).data;
 }
 export async function exportInventory(filter: InventoryFilter = {}) {

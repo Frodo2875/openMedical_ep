@@ -137,7 +137,7 @@ export function previewOperation(db: SqliteDatabase, value: unknown, source = 'h
   initializeInventory(db);
   const command = normalizeCommand(value);
   const hash = fingerprint(command);
-  if (requestKey && !/^[a-zA-Z0-9_-]{8,128}$/.test(requestKey)) throw new InventoryError('幂等请求标识格式无效');
+  if (requestKey !== undefined && (typeof requestKey !== 'string' || !/^[a-zA-Z0-9_-]{8,128}$/.test(requestKey))) throw new InventoryError('幂等请求标识格式无效');
   return db.transaction(() => {
     if (requestKey) {
       const previous = db.prepare('SELECT * FROM inventory_proposals WHERE request_key=?').get(requestKey) as Proposal | undefined;
@@ -162,6 +162,7 @@ export function commitOperation(db: SqliteDatabase, id: string, confirmed: unkno
   initializeInventory(db);
   if (confirmed !== true) throw new InventoryError('操作尚未确认，不会修改库存', 409);
   if (!id) throw new InventoryError('请先预览并确认操作', 409);
+  if (typeof id !== 'string' || !/^[a-f0-9-]{36}$/i.test(id)) throw new InventoryError('预览ID无效');
   return db.transaction(() => {
     const proposal = db.prepare('SELECT * FROM inventory_proposals WHERE id=?').get(id) as Proposal | undefined;
     if (!proposal) throw new InventoryError('找不到待确认操作', 404);

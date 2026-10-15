@@ -19,8 +19,9 @@ import { MedGrid } from './components/MedGrid';
 import { SettingsModal } from './components/SettingsModal';
 import { Sidebar } from './components/Sidebar';
 import { StatsRow } from './components/StatsRow';
+import { InventoryChat } from './components/InventoryChat';
 
-type MainTab = 'ai' | 'manual';
+type MainTab = 'ai' | 'manual' | 'inventory';
 const AI_SETUP_PROMPT_STORAGE_KEY = 'medkit_ai_setup_prompt_seen';
 
 function hasLocalAiSettings(settings: Settings) {
@@ -216,6 +217,7 @@ export default function App() {
         onOpenSidebar={() => setSidebarOpen(true)}
         onAddMedicine={handleOpenAddModal}
       >
+        {activeTab === 'inventory' && <InventoryChat settings={settings} onChanged={refresh} />}
         <section
           className={activeTab === 'ai' ? 'flex min-h-0 flex-1 overflow-hidden' : 'hidden'}
           aria-hidden={activeTab !== 'ai'}

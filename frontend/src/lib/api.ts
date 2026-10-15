@@ -62,7 +62,7 @@ export async function logout(): Promise<void> {
 
 // ---------------------------------------------------------------------------
 
-function buildAiHeaders(settings?: Settings) {
+export function buildAiHeaders(settings?: Settings) {
   const headers: HeadersInit = {};
 
   if (!settings) {
@@ -125,7 +125,7 @@ async function medicineWrite<T>(path: string, command: unknown, init: RequestIni
   }
 }
 
-export function newRequestKey() {
+export function newRequestKey(): string {
   return globalThis.crypto?.randomUUID?.() || `request-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 

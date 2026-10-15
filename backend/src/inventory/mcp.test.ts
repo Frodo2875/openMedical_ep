@@ -40,6 +40,9 @@ it('uses real MCP stdio for preview, confirmation, ledger and legacy write tools
     const stock = await call('preview_inventory_operation', { command: { type: 'stock', medicineId: id, mode: 'outbound', amount: '2', unit: '片', reason: '使用' } });
     for (let attempt = 0; attempt < 2; attempt++) await call('commit_inventory_operation', { proposalId: stock.preview.id, confirmed: true });
     expect((await call('get_medicine', { id })).quantity).toBe('16片');
+    const dialogue = await call('inventory_conversation', { text: '布洛芬出库两片' });
+    expect(dialogue.kind).toBe('preview'); expect(dialogue.preview.after).toBe('14片');
+    expect((await call('get_medicine', { id })).quantity).toBe('16片');
     expect((await call('inventory_history', { medicineId: id })).total).toBe(3);
     const deletion = await call('delete_medicine', { id });
     await call('commit_inventory_operation', { proposalId: deletion.preview.id, confirmed: true });

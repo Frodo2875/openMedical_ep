@@ -12,9 +12,9 @@ import {
 
 interface LayoutProps {
   children: ReactNode;
-  activeTab: 'ai' | 'manual';
+  activeTab: 'ai' | 'manual' | 'inventory';
   resolvedTheme: 'light' | 'dark';
-  onTabChange: (tab: 'ai' | 'manual') => void;
+  onTabChange: (tab: 'ai' | 'manual' | 'inventory') => void;
   onToggleTheme: () => void;
   onOpenSettings: () => void;
   onOpenSidebar: () => void;
@@ -24,8 +24,9 @@ interface LayoutProps {
 const tabs = [
   { id: 'ai', label: 'AI 检索', icon: BotIcon },
   { id: 'manual', label: '药品列表', icon: LayoutGrid },
+  { id: 'inventory', label: '库存对话', icon: SlidersHorizontal },
 ] as const satisfies ReadonlyArray<{
-  id: 'ai' | 'manual';
+  id: 'ai' | 'manual' | 'inventory';
   label: string;
   icon: LucideIcon;
 }>;

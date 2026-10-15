@@ -12,3 +12,8 @@ export interface InventoryPreview {
 export interface InventoryResult { medicine?: Medicine; deleted?: boolean; imported?: number; proposalId: string; entries: InventoryEntry[] }
 export interface InventoryHistory { entries: InventoryEntry[]; total: number; limit: number; offset: number }
 export interface InventoryFilter { medicineId?: number; from?: string; to?: string; type?: string; offset?: number; limit?: number }
+export interface BatchCandidate { id: number; name: string; spec: string | null; expires_at: string | null; quantity: string | null; archived?: boolean }
+export type InventoryConversation =
+  | { kind: 'clarify'; message: string; candidates: BatchCandidate[]; canUseModel?: boolean }
+  | { kind: 'preview'; message: string; preview: InventoryPreview }
+  | { kind: 'history'; message: string; history: InventoryHistory; filter: InventoryFilter };
