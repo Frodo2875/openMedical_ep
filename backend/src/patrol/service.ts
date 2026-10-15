@@ -99,15 +99,20 @@ export function previewMaintenance(db: SqliteDatabase, input: unknown, requestKe
         if (action.kind === 'mark_cleanup' || action.kind === 'clear_cleanup') command = { type: 'manage', medicineId: medicine.id,
           status: action.kind === 'mark_cleanup' ? 'pending_cleanup' : 'normal', reason: '巡检维护用户确认管理标记' };
         if (action.kind === 'stock') command = { type: 'stock', medicineId: medicine.id, mode: action.mode, amount: action.amount, unit: action.unit, reason: action.reason };
-        if (command) { const child = previewOperation(db, command, source); p.inventory.push(child); summaries.push(`${child.summary}${action.kind === 'edit' ? `；更新 ${JSON.stringify(action.patch)}` : ''}`); }
+        if (command) {
+          const child = previewOperation(db, command, source); p.inventory.push(child);
+          const labels: Record<string, string> = { name: '名称', brand: '品牌', name_en: '英文名', spec: '规格', expires_at: '有效期', category: '分类', location: '位置', notes: '备注' };
+          summaries.push(`${child.summary}${action.kind === 'edit' ? `；${Object.entries(action.patch).map(([field, value]) => `${labels[field]}：${String(medicine[field as keyof typeof medicine] || '未填写')} → ${value || '留空'}`).join('；')}` : ''}`);
+        }
         if (action.kind === 'threshold') summaries.push(`${medicine.name} 批次#${medicine.id}低库存阈值：${action.amount === null ? '取消' : action.amount + action.unit}`);
       } else if (action.kind === 'task_status') {
         const task = db.prepare('SELECT * FROM patrol_tasks WHERE id=?').get(action.taskId) as PatrolTask | undefined;
         if (!task) throw new InventoryError('维护任务不存在', 404);
         if (task.status === 'resolved' && action.status !== 'resolved') throw new InventoryError('已解决任务保留历史；异常重现由巡检生成新轮次');
         if (action.status === 'resolved' && currentFindings(db).findings.some(x => x.signature === task.signature)) throw new InventoryError('实际异常尚未解决，不能仅修改状态绕过核验', 409);
-        p.taskVersions[task.id] = task.version; summaries.push(`任务 ${task.id}：${task.status} → ${action.status}${action.status === 'deferred' ? `（${action.deferDays}天）` : ''}`);
-      } else summaries.push(`更新巡检规则：${JSON.stringify(action.config)}`);
+        const labels: Record<string, string> = { pending: '待处理', verify: '待核实', resolved: '已解决', deferred: '暂不处理' };
+        p.taskVersions[task.id] = task.version; summaries.push(`${JSON.parse(task.details_json).medicine.name} 批次#${task.medicine_id}：${labels[task.status]} → ${labels[action.status]}${action.status === 'deferred' ? `（${action.deferDays}天）` : ''}`);
+      } else summaries.push(`巡检规则：临期${action.config.expiringDays}天；${action.config.enabled ? '开启' : '关闭'}自动巡检；${action.config.frequency === 'daily' ? '每天' : `每周${['日', '一', '二', '三', '四', '五', '六'][action.config.weekday]}`} ${action.config.hour}点；${action.config.reminders ? `开启提醒，间隔${action.config.reminderDays}天，渠道${action.config.channels.join('、') || '未选择'}` : '关闭提醒'}`);
     }
     p.summary = summaries.join('\n');
     db.prepare('INSERT INTO patrol_proposals VALUES(?,?,?,?,?,NULL)').run(p.id, requestKey || null, hash, JSON.stringify(p), p.expiresAt);

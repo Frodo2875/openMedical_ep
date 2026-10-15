@@ -8,13 +8,14 @@ import {
   SlidersHorizontal,
   SunMedium,
   BotIcon,
+  ClipboardCheck,
 } from 'lucide-react';
 
 interface LayoutProps {
   children: ReactNode;
-  activeTab: 'ai' | 'manual' | 'inventory';
+  activeTab: 'ai' | 'manual' | 'inventory' | 'patrol';
   resolvedTheme: 'light' | 'dark';
-  onTabChange: (tab: 'ai' | 'manual' | 'inventory') => void;
+  onTabChange: (tab: 'ai' | 'manual' | 'inventory' | 'patrol') => void;
   onToggleTheme: () => void;
   onOpenSettings: () => void;
   onOpenSidebar: () => void;
@@ -25,8 +26,9 @@ const tabs = [
   { id: 'ai', label: 'AI 检索', icon: BotIcon },
   { id: 'manual', label: '药品列表', icon: LayoutGrid },
   { id: 'inventory', label: '库存对话', icon: SlidersHorizontal },
+  { id: 'patrol', label: '药箱巡检', icon: ClipboardCheck },
 ] as const satisfies ReadonlyArray<{
-  id: 'ai' | 'manual' | 'inventory';
+  id: 'ai' | 'manual' | 'inventory' | 'patrol';
   label: string;
   icon: LucideIcon;
 }>;
@@ -118,7 +120,7 @@ export function Layout({
                       key={tab.id}
                       type="button"
                       onClick={() => onTabChange(tab.id)}
-                      className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-[13px] font-medium transition-all duration-200 md:flex-none ${
+                      className={`inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-[12px] font-medium transition-all duration-200 sm:gap-1.5 sm:px-4 sm:text-[13px] md:flex-none ${
                         isActive
                           ? 'bg-white/15 text-white shadow-sm'
                           : 'text-white/50 hover:bg-white/5 hover:text-white/80'
