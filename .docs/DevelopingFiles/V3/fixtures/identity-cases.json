@@ -1,0 +1,282 @@
+[
+  {
+    "case": "ibuprofen_exact",
+    "candidate": {
+      "name": "ibuprofen",
+      "form": "tablet",
+      "strength": "200mg"
+    },
+    "query": {
+      "name": "ibuprofen",
+      "form": "tablet",
+      "strength": "200mg"
+    },
+    "expected": true
+  },
+  {
+    "case": "ibuprofen_equivalent_strength",
+    "candidate": {
+      "name": "ibuprofen",
+      "form": "tablet",
+      "strength": "200mg"
+    },
+    "query": {
+      "name": "ibuprofen",
+      "form": "tablet",
+      "strength": "0.2g"
+    },
+    "expected": true
+  },
+  {
+    "case": "ibuprofen_wrong_form",
+    "candidate": {
+      "name": "ibuprofen",
+      "form": "tablet",
+      "strength": "200mg"
+    },
+    "query": {
+      "name": "ibuprofen",
+      "form": "capsule",
+      "strength": "200mg"
+    },
+    "expected": false
+  },
+  {
+    "case": "ibuprofen_wrong_strength",
+    "candidate": {
+      "name": "ibuprofen",
+      "form": "tablet",
+      "strength": "200mg"
+    },
+    "query": {
+      "name": "ibuprofen",
+      "form": "tablet",
+      "strength": "999mg"
+    },
+    "expected": false
+  },
+  {
+    "case": "aspirin_exact",
+    "candidate": {
+      "name": "aspirin",
+      "form": "tablet",
+      "strength": "81mg"
+    },
+    "query": {
+      "name": "aspirin",
+      "form": "tablet",
+      "strength": "81mg"
+    },
+    "expected": true
+  },
+  {
+    "case": "aspirin_equivalent_strength",
+    "candidate": {
+      "name": "aspirin",
+      "form": "tablet",
+      "strength": "81mg"
+    },
+    "query": {
+      "name": "aspirin",
+      "form": "tablet",
+      "strength": "0.081g"
+    },
+    "expected": true
+  },
+  {
+    "case": "aspirin_wrong_form",
+    "candidate": {
+      "name": "aspirin",
+      "form": "tablet",
+      "strength": "81mg"
+    },
+    "query": {
+      "name": "aspirin",
+      "form": "capsule",
+      "strength": "81mg"
+    },
+    "expected": false
+  },
+  {
+    "case": "aspirin_wrong_strength",
+    "candidate": {
+      "name": "aspirin",
+      "form": "tablet",
+      "strength": "81mg"
+    },
+    "query": {
+      "name": "aspirin",
+      "form": "tablet",
+      "strength": "999mg"
+    },
+    "expected": false
+  },
+  {
+    "case": "loratadine_exact",
+    "candidate": {
+      "name": "loratadine",
+      "form": "tablet",
+      "strength": "10mg"
+    },
+    "query": {
+      "name": "loratadine",
+      "form": "tablet",
+      "strength": "10mg"
+    },
+    "expected": true
+  },
+  {
+    "case": "loratadine_equivalent_strength",
+    "candidate": {
+      "name": "loratadine",
+      "form": "tablet",
+      "strength": "10mg"
+    },
+    "query": {
+      "name": "loratadine",
+      "form": "tablet",
+      "strength": "0.01g"
+    },
+    "expected": true
+  },
+  {
+    "case": "loratadine_wrong_form",
+    "candidate": {
+      "name": "loratadine",
+      "form": "tablet",
+      "strength": "10mg"
+    },
+    "query": {
+      "name": "loratadine",
+      "form": "capsule",
+      "strength": "10mg"
+    },
+    "expected": false
+  },
+  {
+    "case": "loratadine_wrong_strength",
+    "candidate": {
+      "name": "loratadine",
+      "form": "tablet",
+      "strength": "10mg"
+    },
+    "query": {
+      "name": "loratadine",
+      "form": "tablet",
+      "strength": "999mg"
+    },
+    "expected": false
+  },
+  {
+    "case": "acetaminophen_exact",
+    "candidate": {
+      "name": "acetaminophen",
+      "form": "tablet",
+      "strength": "500mg"
+    },
+    "query": {
+      "name": "acetaminophen",
+      "form": "tablet",
+      "strength": "500mg"
+    },
+    "expected": true
+  },
+  {
+    "case": "acetaminophen_equivalent_strength",
+    "candidate": {
+      "name": "acetaminophen",
+      "form": "tablet",
+      "strength": "500mg"
+    },
+    "query": {
+      "name": "acetaminophen",
+      "form": "tablet",
+      "strength": "0.5g"
+    },
+    "expected": true
+  },
+  {
+    "case": "acetaminophen_wrong_form",
+    "candidate": {
+      "name": "acetaminophen",
+      "form": "tablet",
+      "strength": "500mg"
+    },
+    "query": {
+      "name": "acetaminophen",
+      "form": "capsule",
+      "strength": "500mg"
+    },
+    "expected": false
+  },
+  {
+    "case": "acetaminophen_wrong_strength",
+    "candidate": {
+      "name": "acetaminophen",
+      "form": "tablet",
+      "strength": "500mg"
+    },
+    "query": {
+      "name": "acetaminophen",
+      "form": "tablet",
+      "strength": "999mg"
+    },
+    "expected": false
+  },
+  {
+    "case": "omeprazole_exact",
+    "candidate": {
+      "name": "omeprazole",
+      "form": "delayed tablet",
+      "strength": "20mg"
+    },
+    "query": {
+      "name": "omeprazole",
+      "form": "delayed tablet",
+      "strength": "20mg"
+    },
+    "expected": true
+  },
+  {
+    "case": "omeprazole_equivalent_strength",
+    "candidate": {
+      "name": "omeprazole",
+      "form": "delayed tablet",
+      "strength": "20mg"
+    },
+    "query": {
+      "name": "omeprazole",
+      "form": "delayed tablet",
+      "strength": "0.02g"
+    },
+    "expected": true
+  },
+  {
+    "case": "omeprazole_wrong_form",
+    "candidate": {
+      "name": "omeprazole",
+      "form": "delayed tablet",
+      "strength": "20mg"
+    },
+    "query": {
+      "name": "omeprazole",
+      "form": "capsule",
+      "strength": "20mg"
+    },
+    "expected": false
+  },
+  {
+    "case": "omeprazole_wrong_strength",
+    "candidate": {
+      "name": "omeprazole",
+      "form": "delayed tablet",
+      "strength": "20mg"
+    },
+    "query": {
+      "name": "omeprazole",
+      "form": "delayed tablet",
+      "strength": "999mg"
+    },
+    "expected": false
+  }
+]

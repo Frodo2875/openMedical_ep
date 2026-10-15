@@ -3,7 +3,7 @@ export const fieldLabels = {
   adverse: '不良反应', interactions: '说明书相互作用', storage: '储存要求',
 } as const;
 export type Field = keyof typeof fieldLabels;
-export type Identity = { name: string; ingredient?: string; form?: string; strength?: string; manufacturer?: string };
+export type Identity = { name: string; ingredient?: string; form?: string; strength?: string; manufacturer?: string; brand?: string };
 export type Document = {
   id: string; source: 'openFDA' | 'DailyMed' | 'user'; sourceId: string; url: string; region: string;
   title: string; names: string[]; ingredient: string; form: string; strength: string; manufacturer: string;

@@ -2,13 +2,19 @@ import Database from 'better-sqlite3';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { schema } from '../db/schema';
 import { initializeKnowledge } from './database';
-import { compatible, searchName, strengthName, aliases } from './identity';
+import { compatible, searchName, strengthName, aliases, formName } from './identity';
 import { fdaDocument, splDocument } from './sources';
 import { search, TTL } from './repository';
+import identityCases from '../../../.docs/DevelopingFiles/V3/fixtures/identity-cases.json';
 let db: Database.Database;
 const row = { set_id: '12345678-1234-1234-1234-123456789abc', openfda: { generic_name: ['IBUPROFEN'], brand_name: ['Advil'], manufacturer_name: ['Example'] }, active_ingredient: ['Active ingredient (in each tablet) Ibuprofen 200 mg'], warnings: ['Do not use if allergic.'] };
 beforeEach(() => { db = new Database(':memory:'); db.exec(schema); initializeKnowledge(db); });
 afterEach(() => db.close());
+it.each(identityCases)('matches explicit identity fixture $case', fixture => {
+  const base=fdaDocument(row)!;
+  const candidate={...base,names:[fixture.candidate.name],ingredient:fixture.candidate.name,form:fixture.candidate.form,strength:fixture.candidate.strength};
+  expect(compatible(fixture.query,candidate,true)).toBe(fixture.expected);
+});
 it.each(Object.entries(aliases).map(([name, english]) => ({ name, english })))('maps search vocabulary $name without asserting product equivalence', ({ name, english }) => {
   expect(searchName(name)).toBe(english);
 });
@@ -23,6 +29,9 @@ it('requires literal exact ingredients and preserves extended-release distinctio
   expect(compatible({ name: '布洛芬缓释片' }, d, true)).toBe(false);
   expect(strengthName('200 毫克/片')).toBe('200mg');
   expect(compatible({ name: 'ibuprofne' }, d)).toBe(false);
+  expect(formName('肠溶片')).not.toBe(formName('缓释片'));
+  expect(formName('普通片')).not.toBe(formName('缓释片'));
+  expect(formName('TABLET, DELAYED RELEASE')).toBe(formName('肠溶片'));
 });
 it('caches actual source metadata and uses secondary source after failure', async () => {
   const urls: string[] = []; const fetcher = async (url: string) => { urls.push(url); return new Response(JSON.stringify({ results: [row] })); };
@@ -44,6 +53,7 @@ it('parses official SPL structured identity and sections and rejects external en
   const d = splDocument(xml, item); expect(d.strength).toBe('200mg'); expect(d.form).toBe('tablet'); expect(d.fields.contraindications).toBe('Do not use if allergic.');
   expect(splDocument(xml.replaceAll('manufacturedMedicine', 'manufacturedProduct'), item).strength).toBe('200mg');
   expect(splDocument(xml.replaceAll('strength', 'quantity'), item).strength).toBe('200mg');
+  expect(splDocument(xml.replace('Do not use if allergic.', 'Do <content>not</content> use if allergic.'), item).fields.contraindications).toBe('Do not use if allergic.');
   const combo = splDocument(xml.replace('<name>IBUPROFEN</name>', '<name>COMBINATION</name>').replace('</manufacturedMedicine>', '<ingredient classCode="ACTIB"><ingredientSubstance><name>ACETAMINOPHEN</name></ingredientSubstance></ingredient></manufacturedMedicine>'), item);
   expect(compatible({ name: 'ibuprofen' }, combo)).toBe(false);
   expect(() => splDocument('<!DOCTYPE x SYSTEM "file:///etc/passwd">'+xml, item)).toThrow('DOCTYPE');

@@ -33,6 +33,8 @@ Open MedKit 让你用**一句话**把药品录入药箱，用**一句话**从药
 
 ### 功能亮点
 
+本地增量版本V3新增“药品知识”：openFDA/DailyMed来源查询、候选核对、逐字段引用、中文辅助解读、2—4份资料对比、药箱确认关联、用户TXT说明书及历史。美国标签覆盖有限，未匹配时不替换相似药。详见[V3交付总结](.docs/DevelopingFiles/V3/06_SUMMARY.md)、[本机启动与使用](.docs/DevelopingFiles/V3/07_RUNBOOK.md)和[真实验收报告](.docs/DevelopingFiles/V3/05_TEST_REPORT.md)。原库存/V1流水/V2巡检保留。
+
 | | |
 |:---|:---|
 | **说一句话就入库** | 自然语言描述药品 → AI 提取名称、规格、有效期等全部字段，确认即入库 |

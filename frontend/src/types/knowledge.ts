@@ -7,7 +7,7 @@ export interface KnowledgeDocument {
   fields: Record<KnowledgeField, string>; stale?: boolean;
 }
 export interface KnowledgeSearch { status: string; candidates: KnowledgeDocument[]; errors: string[]; mode: string; retrievedAt: string; notice: string; query: { name: string } }
-export interface KnowledgeFacts { documents: KnowledgeDocument[]; rows: { field: KnowledgeField; label: string; cells: { text: string; documentId: string; available: boolean; source: { url: string; sourceId: string; region: string; type: string; retrievedAt: string; updated: string } }[] }[]; notice: string; conflicts: string; stale: boolean; medicine?: Medicine }
-export interface KnowledgeDraft { id: string; identity: { name: string; form?: string; strength?: string }; fields: Record<KnowledgeField, string>; filename: string; originalText: string; notice: string }
+export interface KnowledgeFacts { explanations?: {documentId:string;field:KnowledgeField;quote:string;translation:string}[]; documents: KnowledgeDocument[]; rows: { field: KnowledgeField; label: string; cells: { text: string; documentId: string; available: boolean; source: { url: string; sourceId: string; region: string; type: string; retrievedAt: string; updated: string } }[] }[]; notice: string; conflicts: string; stale: boolean; medicine?: Medicine }
+export interface KnowledgeDraft { id: string; identity: { name: string; form?: string; strength?: string; brand?: string }; fields: Record<KnowledgeField, string>; filename: string; originalText: string; notice: string }
 export interface KnowledgeLink { status: string; medicine: Medicine; document?: KnowledgeDocument; checkedAt?: string; fingerprint?: string }
 export interface KnowledgeAnswer extends Partial<KnowledgeFacts> { kind: string; message: string; results?: KnowledgeSearch[] }

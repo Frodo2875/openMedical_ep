@@ -53,17 +53,17 @@ export async function fromFda(q: Identity, fetcher: Fetcher = officialFetch): Pr
   return json.results.map((r: Record<string, any>) => fdaDocument(r)).filter(Boolean);
 }
 // SPL XML: parse without resolving external entities, scripts, or HTML rendering.
-type XmlNode = { tag: string; attrs: Record<string, string>; children: XmlNode[]; text: string };
+type XmlNode = { tag: string; attrs: Record<string, string>; children: XmlNode[]; parts: (string | XmlNode)[] };
 function xmlTree(xml: string) {
-  const root: XmlNode = { tag: 'root', attrs: {}, children: [], text: '' }, stack = [root];
+  const root: XmlNode = { tag: 'root', attrs: {}, children: [], parts: [] }, stack = [root];
   const parser = new SaxesParser({ xmlns: false });
   parser.on('doctype', () => { throw Error('DOCTYPE not accepted'); });
-  parser.on('opentag', t => { const n: XmlNode = { tag: t.name.split(':').pop()!, attrs: t.attributes as Record<string, string>, children: [], text: '' }; stack.at(-1)!.children.push(n); stack.push(n); });
-  parser.on('text', s => { stack.at(-1)!.text += s; }); parser.on('cdata', s => { stack.at(-1)!.text += s; });
+  parser.on('opentag', t => { const n: XmlNode = { tag: t.name.split(':').pop()!, attrs: t.attributes as Record<string, string>, children: [], parts: [] }; stack.at(-1)!.children.push(n); stack.at(-1)!.parts.push(n); stack.push(n); });
+  parser.on('text', s => { stack.at(-1)!.parts.push(s); }); parser.on('cdata', s => { stack.at(-1)!.parts.push(s); });
   parser.on('closetag', () => { stack.pop(); }); parser.write(xml).close(); return root;
 }
 const all = (n: XmlNode, tag: string): XmlNode[] => [...(n.tag === tag ? [n] : []), ...n.children.flatMap(c => all(c, tag))];
-const text = (n?: XmlNode): string => n ? [n.text, ...n.children.map(c => text(c))].join(' ').replace(/\s+/g, ' ').trim() : '';
+const text = (n?: XmlNode): string => n ? n.parts.map(part => typeof part === 'string' ? part : text(part)).join(' ').replace(/\s+/g, ' ').trim() : '';
 export function splDocument(xml: string, item: { setid: string; title: string; published_date: string; spl_version: number }): Document {
   const tree = xmlTree(xml), product = [...all(tree, 'manufacturedMedicine'), ...all(tree, 'manufacturedProduct')].find(n => n.children.some(c => c.tag === 'formCode'));
   if (!product) throw Error('SPL product identity missing');

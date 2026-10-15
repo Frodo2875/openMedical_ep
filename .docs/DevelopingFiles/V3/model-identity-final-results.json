@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-15T14:24:36.281Z",
+  "model": "deepseek-flash",
+  "cases": [
+    {
+      "text": "布洛芬的成分和注意事项",
+      "expected": "answer",
+      "actual": "answer",
+      "status": "passed"
+    },
+    {
+      "text": "这盒药的储存要求",
+      "expected": "answer",
+      "actual": "answer",
+      "status": "passed"
+    },
+    {
+      "text": "青霉素的成分",
+      "expected": "clarify",
+      "actual": "clarify",
+      "status": "passed"
+    },
+    {
+      "text": "penicillin的注意事项",
+      "expected": "clarify",
+      "actual": "clarify",
+      "status": "passed"
+    }
+  ],
+  "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00653b7c-7099-487e-9a01-e89781c21323",
+  "personalData": "not accessed"
+}

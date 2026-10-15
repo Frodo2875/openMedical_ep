@@ -2,7 +2,7 @@
 
 先阅读 [开发规则与运行手册](DEVELOPMENT_RULES.md)，再阅读本轮对应需求。
 
-当前版本：[V2主动巡检交付总结](V2/06_SUMMARY.md)、[验收报告](V2/05_TEST_REPORT.md)、[启动与使用](V2/07_RUNBOOK.md)。V2分阶段文档见[V2目录入口](V2/README.md)，需求见[V2原文](../expanding/v2_requirements.md)。V1恢复标签为 `v1-verified-2026-10-15`，后续证据按版本保存。
+当前版本：[V3可信药品知识交付总结](V3/06_SUMMARY.md)、[验收报告](V3/05_TEST_REPORT.md)、[启动与使用](V3/07_RUNBOOK.md)、[来源与覆盖](V3/08_SOURCES.md)。[V3阶段入口](V3/README.md)，[需求原文](../expanding/v3_requirements.md)。V2交付保留在[V2目录](V2/README.md)，恢复标签 `v2-patrol-2026-10-15`；V1恢复标签 `v1-verified-2026-10-15`，证据按版本保存。
 
 | 目录或文件 | 用途 |
 | --- | --- |

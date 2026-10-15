@@ -6,7 +6,7 @@ export const searchKnowledge = (identity: Record<string, string>, refresh = fals
 export const searchMedicineKnowledge = (id: number, refresh = false) => knowledgePost<{ result: KnowledgeSearch; medicine: KnowledgeLink['medicine']; fingerprint: string; linkage: KnowledgeLink }>(`/medicines/${id}/search`, { refresh });
 export const knowledgeFacts = (documentIds: string[]) => knowledgePost<KnowledgeFacts>('/facts', { documentIds });
 export const knowledgeMaterials = () => request<{ data: KnowledgeDocument[] }>('/knowledge/materials').then(r => r.data);
-export const knowledgeHistory = (offset = 0) => request<{ data: { total: number; entries: { id: string; kind: string; query: string; created_at: string }[] } }>(`/knowledge/history?offset=${offset}`).then(r => r.data);
+export const knowledgeHistory = (offset = 0) => request<{ data: { total: number; entries: { id: string; kind: string; query: string; created_at: string; summary: string }[] } }>(`/knowledge/history?offset=${offset}`).then(r => r.data);
 export const previewKnowledgeUpload = (body: unknown) => knowledgePost<KnowledgeDraft>('/uploads/preview', body);
 export const confirmKnowledgeUpload = (draft: KnowledgeDraft) => knowledgePost<KnowledgeDocument>('/uploads/confirm', { id: draft.id, confirmed: true, document: { ...draft.identity, fields: draft.fields } });
 export const linkKnowledge = (medicineId: number, documentId: string, fingerprint: string) => knowledgePost<KnowledgeLink>('/link', { medicineId, documentId, fingerprint, confirmed: true });

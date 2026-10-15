@@ -14,7 +14,7 @@ export const norm = (s: string) => s.normalize('NFKC').toLowerCase().replace(/\s
 export function normalizeIdentity(input: unknown): Identity {
   if (!input || typeof input !== 'object') throw new KnowledgeError('请提供药品名称和身份条件');
   const o = input as Record<string, unknown>, r: Record<string, string> = {};
-  for (const k of ['name', 'ingredient', 'form', 'strength', 'manufacturer']) {
+  for (const k of ['name', 'ingredient', 'form', 'strength', 'manufacturer', 'brand']) {
     if (o[k] !== undefined && (typeof o[k] !== 'string' || (o[k] as string).length > 150)) throw new KnowledgeError('药品身份字段无效');
     if (typeof o[k] === 'string' && (k === 'name' || (o[k] as string).trim())) r[k] = (o[k] as string).trim();
   }
@@ -28,7 +28,9 @@ export function searchName(name: string) {
 }
 export function formName(s: string) {
   const n = norm(s);
-  if (/缓释|extended|delayed|sustained/.test(n)) return /胶囊|capsule/.test(n) ? 'extended capsule' : 'extended tablet';
+  if (/肠溶|delayed/.test(n)) return /胶囊|capsule/.test(n) ? 'delayed capsule' : 'delayed tablet';
+  if (/缓释|控释|extended|sustained|controlled/.test(n)) return /胶囊|capsule/.test(n) ? 'extended capsule' : 'extended tablet';
+  if (/普通|速释|immediate/.test(n)) return /胶囊|capsule/.test(n) ? 'immediate capsule' : 'immediate tablet';
   if (/胶囊|capsule/.test(n)) return 'capsule'; if (/片|tablet|caplet/.test(n)) return 'tablet';
   if (/乳膏|cream/.test(n)) return 'cream'; if (/软膏|ointment/.test(n)) return 'ointment';
   if (/溶液|solution/.test(n)) return 'solution'; if (/混悬|suspension/.test(n)) return 'suspension';
@@ -42,9 +44,10 @@ export function compatible(q: Identity, d: Document, strict = false) {
   const name = searchName(q.name), names = d.names.map(searchName);
   if (!names.includes(name) && searchName(d.ingredient) !== name) return false;
   if (q.ingredient && searchName(q.ingredient) !== searchName(d.ingredient)) return false;
-  const f = q.form || (/缓释|胶囊|片|乳膏|软膏|溶液|混悬/.test(q.name) ? q.name : '');
+  const f = q.form || (/缓释|肠溶|普通|控释|胶囊|片|乳膏|软膏|溶液|混悬/.test(q.name) ? q.name : '');
   if (f && (d.form ? formName(f) !== formName(d.form) : strict)) return false;
   if (q.strength && (d.strength ? strengthName(q.strength) !== strengthName(d.strength) : strict)) return false;
   if (q.manufacturer && norm(q.manufacturer) !== norm(d.manufacturer)) return false;
+  if (q.brand && !d.names.some(n => norm(n) === norm(q.brand!))) return false;
   return true;
 }

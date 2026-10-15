@@ -1,0 +1,132 @@
+{
+  "at": "2026-10-15T14:12:48.529Z",
+  "count": 3,
+  "documents": [
+    {
+      "names": [
+        "Ibuprofen",
+        "IBUPROFEN"
+      ],
+      "ingredient": "IBUPROFEN",
+      "form": "tablet",
+      "strength": "400mg",
+      "source": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a7756b22-73cf-4262-aa8e-0577ddecd03b",
+      "version": "11",
+      "fields": {
+        "ingredients": {
+          "characters": 686,
+          "sample": "Ibuprofen tablets contain the active ingredient ibuprofen, which is (±) - 2 - (p - isobutylphenyl) propionic acid. Ibuprofen is a white powder with a melting po"
+        },
+        "indications": {
+          "characters": 3093,
+          "sample": "Carefully consider the potential benefits and risks of ibuprofen tablets and other treatment options before deciding to use ibuprofen tablets. Use the lowest ef"
+        },
+        "contraindications": {
+          "characters": 542,
+          "sample": "Ibuprofen tablets are contraindicated in patients with known hypersensitivity to Ibuprofen. Ibuprofen tablets should not be given to patients who have experienc"
+        },
+        "warnings": {
+          "characters": 820,
+          "sample": "Cardiovascular Thrombotic Events Nonsteroidal anti-inflammatory drugs (NSAIDs) cause an increased risk of serious cardiovascular thrombotic events, including my"
+        },
+        "adverse": {
+          "characters": 0,
+          "sample": ""
+        },
+        "interactions": {
+          "characters": 3746,
+          "sample": "ACE-inhibitors Reports suggest that NSAIDs may diminish the antihypertensive effect of ACE-inhibitors. This interaction should be given consideration in patient"
+        },
+        "storage": {
+          "characters": 0,
+          "sample": ""
+        }
+      }
+    },
+    {
+      "names": [
+        "Ibuwin Forte",
+        "IBUPROFEN"
+      ],
+      "ingredient": "IBUPROFEN",
+      "form": "tablet",
+      "strength": "200mg",
+      "source": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0daf1be9-ea38-461e-e063-6394a90a7954",
+      "version": "3",
+      "fields": {
+        "ingredients": {
+          "characters": 15,
+          "sample": "IBUPROFEN 200mg"
+        },
+        "indications": {
+          "characters": 517,
+          "sample": "temporarily relieves minor aches and pains due to: headache toothache backache menstrual cramps the common cold muscular aches minor pain of arthritis temporari"
+        },
+        "contraindications": {
+          "characters": 0,
+          "sample": ""
+        },
+        "warnings": {
+          "characters": 959,
+          "sample": "Allergy alert: Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: hives facial swelling asthma (whe"
+        },
+        "adverse": {
+          "characters": 0,
+          "sample": ""
+        },
+        "interactions": {
+          "characters": 0,
+          "sample": ""
+        },
+        "storage": {
+          "characters": 0,
+          "sample": ""
+        }
+      }
+    },
+    {
+      "names": [
+        "Acetaminophen and Ibuprofen",
+        "ACETAMINOPHEN / IBUPROFEN"
+      ],
+      "ingredient": "ACETAMINOPHEN / IBUPROFEN",
+      "form": "tablet",
+      "strength": "",
+      "source": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0f8b9524-8fe3-47cf-bacd-93047442d90d",
+      "version": "3",
+      "fields": {
+        "ingredients": {
+          "characters": 39,
+          "sample": "ACETAMINOPHEN / IBUPROFEN 250mg / 125mg"
+        },
+        "indications": {
+          "characters": 380,
+          "sample": "• temporarily relieves minor aches and pains due to: o headache o toothache o backache o menstrual cramps o muscular aches o minor pain of arthritis\n\ndo not tak"
+        },
+        "contraindications": {
+          "characters": 0,
+          "sample": ""
+        },
+        "warnings": {
+          "characters": 1458,
+          "sample": "Acetaminophen liver damage warning: This product contains acetaminophen. Severe liver damage may occur if you take: with other drugs containing acetaminophen mo"
+        },
+        "adverse": {
+          "characters": 0,
+          "sample": ""
+        },
+        "interactions": {
+          "characters": 0,
+          "sample": ""
+        },
+        "storage": {
+          "characters": 0,
+          "sample": ""
+        }
+      }
+    }
+  ]
+}

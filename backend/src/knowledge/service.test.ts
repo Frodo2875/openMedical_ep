@@ -47,6 +47,10 @@ it('extracts uploaded text into a review draft and preserves user provenance and
   expect(() => confirmUpload(db, draft.id, input, false)).toThrow('确认');
   const doc = confirmUpload(db, draft.id, input, true); expect(doc.source).toBe('user'); expect(doc.url).toBe('');
   expect(link(db, 1, doc.id, fingerprint(linkStatus(db, 1).medicine), true).status).toBe('linked');
+  db.exec("UPDATE medicines SET brand='演示国产品牌'");
+  const brandedDraft = previewUpload(db, { name: '布洛芬片', brand: '演示国产品牌', form: 'tablet', strength: '200mg', text: '【成分】布洛芬200mg' });
+  const brandedDoc = confirmUpload(db, brandedDraft.id, { ...brandedDraft.identity, fields: brandedDraft.fields }, true);
+  expect(link(db, 1, brandedDoc.id, fingerprint(linkStatus(db, 1).medicine), true).status).toBe('linked');
   expect(confirmUpload(db, draft.id, input, true).id).toBe(doc.id);
   expect(facts(db, [doc.id], ['interactions']).rows[0].cells[0].available).toBe(false);
   expect(history(db).total).toBeGreaterThan(0);

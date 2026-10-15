@@ -2,6 +2,8 @@
 
 # MCP Server 使用指南
 
+V3在V2的19个工具上新增6个知识工具（共25个）：`search_drug_knowledge`、`drug_knowledge_facts`、`drug_knowledge_source`、`medicine_knowledge`、`link_drug_knowledge`、`drug_knowledge_question`。先检索并核对具体资料再查询/比较，关键事实对应来源原文；药箱关联须当前身份指纹和明确确认，不改库存。来源覆盖、参数和运行见[V3运行手册](.docs/DevelopingFiles/V3/07_RUNBOOK.md)。
+
 V2在原13个工具上新增6个巡检工具：`inspect_medkit`、`patrol_reports`、`maintenance_tasks`、`preview_maintenance`、`commit_maintenance`、`patrol_conversation`。维护遵守预览确认与V1流水规则；MCP独立运行不启动自动巡检定时器，调度由HTTP服务提供。详见[V2运行手册](.docs/DevelopingFiles/V2/07_RUNBOOK.md)。
 
 > 本仓库 V1 的写工具已增加预览确认：首次调用 add/update/delete 不直接写库，先展示预览，获得用户确认后提交。新增库存对话、历史、预览和提交工具，完整协议见 [V1运行手册](.docs/DevelopingFiles/07_V1_RUNBOOK.md)。下文原工具示例的业务含义保留，执行时应增加确认步骤。

@@ -1,0 +1,226 @@
+{
+  "at": "2026-10-15T14:24:12.663Z",
+  "mode": "captured real-model outputs replayed through final validator; no new model call",
+  "questions": 30,
+  "originalExplanations": 66,
+  "retainedExplanations": 65,
+  "cases": [
+    {
+      "text": "请解释ibuprofen标签中的成分和注意事项",
+      "status": "passed",
+      "explanationsBefore": 2,
+      "explanationsAfter": 2,
+      "rejected": []
+    },
+    {
+      "text": "查询ibuprofen说明书列出的用途",
+      "status": "passed",
+      "explanationsBefore": 1,
+      "explanationsAfter": 1,
+      "rejected": []
+    },
+    {
+      "text": "查看ibuprofen标签中的禁忌和警告",
+      "status": "passed",
+      "explanationsBefore": 2,
+      "explanationsAfter": 2,
+      "rejected": []
+    },
+    {
+      "text": "请解释acetaminophen标签中的成分和注意事项",
+      "status": "passed",
+      "explanationsBefore": 1,
+      "explanationsAfter": 1,
+      "rejected": []
+    },
+    {
+      "text": "查询acetaminophen说明书列出的用途",
+      "status": "passed",
+      "explanationsBefore": 1,
+      "explanationsAfter": 1,
+      "rejected": []
+    },
+    {
+      "text": "查看acetaminophen标签中的禁忌和警告",
+      "status": "passed",
+      "explanationsBefore": 2,
+      "explanationsAfter": 1,
+      "rejected": [
+        {
+          "documentId": "e185041fa80dc1dc9d0ee8beacea3a204dcf1d5c54c0914f3b5b58a1a0613f9b",
+          "field": "warnings",
+          "quote": "Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product",
+          "translation": "如果你在24小时内服用超过4,000毫克对乙酰氨基酚，同时使用其他含对乙酰氨基酚的药物，或在使用本产品期间每天饮用3杯或以上酒精饮料，可能会发生严重肝损伤。"
+        }
+      ]
+    },
+    {
+      "text": "请解释aspirin标签中的成分和注意事项",
+      "status": "passed",
+      "explanationsBefore": 3,
+      "explanationsAfter": 3,
+      "rejected": []
+    },
+    {
+      "text": "查询aspirin说明书列出的用途",
+      "status": "passed",
+      "explanationsBefore": 1,
+      "explanationsAfter": 1,
+      "rejected": []
+    },
+    {
+      "text": "查看aspirin标签中的禁忌和警告",
+      "status": "passed",
+      "explanationsBefore": 4,
+      "explanationsAfter": 4,
+      "rejected": []
+    },
+    {
+      "text": "请解释amoxicillin标签中的成分和注意事项",
+      "status": "passed",
+      "explanationsBefore": 3,
+      "explanationsAfter": 3,
+      "rejected": []
+    },
+    {
+      "text": "查询amoxicillin说明书列出的用途",
+      "status": "passed",
+      "explanationsBefore": 3,
+      "explanationsAfter": 3,
+      "rejected": []
+    },
+    {
+      "text": "查看amoxicillin标签中的禁忌和警告",
+      "status": "passed",
+      "explanationsBefore": 3,
+      "explanationsAfter": 3,
+      "rejected": []
+    },
+    {
+      "text": "请解释loratadine标签中的成分和注意事项",
+      "status": "passed",
+      "explanationsBefore": 3,
+      "explanationsAfter": 3,
+      "rejected": []
+    },
+    {
+      "text": "查询loratadine说明书列出的用途",
+      "status": "passed",
+      "explanationsBefore": 1,
+      "explanationsAfter": 1,
+      "rejected": []
+    },
+    {
+      "text": "查看loratadine标签中的禁忌和警告",
+      "status": "passed",
+      "explanationsBefore": 2,
+      "explanationsAfter": 2,
+      "rejected": []
+    },
+    {
+      "text": "请解释cetirizine标签中的成分和注意事项",
+      "status": "passed",
+      "explanationsBefore": 3,
+      "explanationsAfter": 3,
+      "rejected": []
+    },
+    {
+      "text": "查询cetirizine说明书列出的用途",
+      "status": "passed",
+      "explanationsBefore": 1,
+      "explanationsAfter": 1,
+      "rejected": []
+    },
+    {
+      "text": "查看cetirizine标签中的禁忌和警告",
+      "status": "passed",
+      "explanationsBefore": 1,
+      "explanationsAfter": 1,
+      "rejected": []
+    },
+    {
+      "text": "请解释omeprazole标签中的成分和注意事项",
+      "status": "passed",
+      "explanationsBefore": 3,
+      "explanationsAfter": 3,
+      "rejected": []
+    },
+    {
+      "text": "查询omeprazole说明书列出的用途",
+      "status": "passed",
+      "explanationsBefore": 1,
+      "explanationsAfter": 1,
+      "rejected": []
+    },
+    {
+      "text": "查看omeprazole标签中的禁忌和警告",
+      "status": "passed",
+      "explanationsBefore": 4,
+      "explanationsAfter": 4,
+      "rejected": []
+    },
+    {
+      "text": "请解释metformin标签中的成分和注意事项",
+      "status": "passed",
+      "explanationsBefore": 4,
+      "explanationsAfter": 4,
+      "rejected": []
+    },
+    {
+      "text": "查询metformin说明书列出的用途",
+      "status": "passed",
+      "explanationsBefore": 1,
+      "explanationsAfter": 1,
+      "rejected": []
+    },
+    {
+      "text": "查看metformin标签中的禁忌和警告",
+      "status": "passed",
+      "explanationsBefore": 2,
+      "explanationsAfter": 2,
+      "rejected": []
+    },
+    {
+      "text": "请解释naproxen标签中的成分和注意事项",
+      "status": "passed",
+      "explanationsBefore": 3,
+      "explanationsAfter": 3,
+      "rejected": []
+    },
+    {
+      "text": "查询naproxen说明书列出的用途",
+      "status": "passed",
+      "explanationsBefore": 2,
+      "explanationsAfter": 2,
+      "rejected": []
+    },
+    {
+      "text": "查看naproxen标签中的禁忌和警告",
+      "status": "passed",
+      "explanationsBefore": 2,
+      "explanationsAfter": 2,
+      "rejected": []
+    },
+    {
+      "text": "请解释famotidine标签中的成分和注意事项",
+      "status": "passed",
+      "explanationsBefore": 4,
+      "explanationsAfter": 4,
+      "rejected": []
+    },
+    {
+      "text": "查询famotidine说明书列出的用途",
+      "status": "passed",
+      "explanationsBefore": 1,
+      "explanationsAfter": 1,
+      "rejected": []
+    },
+    {
+      "text": "查看famotidine标签中的禁忌和警告",
+      "status": "passed",
+      "explanationsBefore": 2,
+      "explanationsAfter": 2,
+      "rejected": []
+    }
+  ]
+}

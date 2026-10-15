@@ -11,7 +11,7 @@ export function medicine(db: SqliteDatabase, id: number) {
 }
 export const fingerprint = (m: Record<string, any>) => createHash('sha256').update(JSON.stringify([m.name, m.name_en || '', m.brand || '', m.spec || ''])).digest('hex');
 export function medicineIdentity(m: Record<string, any>): Identity {
-  return { name: m.name, ...(m.spec ? { strength: m.spec } : {}) };
+  return { name: m.name, ...(m.spec ? { strength: m.spec } : {}), ...(m.brand ? {brand:m.brand} : {}) };
 }
 export function linkStatus(db: SqliteDatabase, id: number) {
   const m = medicine(db, id), row = db.prepare('SELECT * FROM knowledge_links WHERE medicine_id=?').get(id) as { document_id: string; fingerprint: string; checked_at: string } | undefined;
@@ -48,7 +48,10 @@ export function facts(db: SqliteDatabase, ids: string[], selected: Field[] = Obj
 export function history(db: SqliteDatabase, offset = 0) {
   if (!Number.isSafeInteger(offset) || offset < 0) throw new KnowledgeError('分页无效');
   return { total: (db.prepare('SELECT count(*) n FROM knowledge_history').get() as { n: number }).n,
-    entries: db.prepare('SELECT id,kind,query,result,created_at FROM knowledge_history ORDER BY rowid DESC LIMIT 30 OFFSET ?').all(offset) };
+    entries: (db.prepare('SELECT id,kind,query,result,created_at FROM knowledge_history ORDER BY rowid DESC LIMIT 30 OFFSET ?').all(offset) as {id:string;kind:string;query:string;result:string;created_at:string}[]).map(row => {
+      const q=JSON.parse(row.query), ids=q.ids || q.documentIds || (q.documentId ? [q.documentId] : []);
+      return {...row, summary:q.name || q.text || q.identity?.name || ids.map((id:string) => {try{return document(db,id).title}catch{return '历史资料'}}).join(' / ') || (q.medicineId ? `药箱批次 #${q.medicineId}` : '资料核对')};
+    }) };
 }
 export function materials(db: SqliteDatabase) {
   return (db.prepare('SELECT json FROM knowledge_documents ORDER BY rowid DESC LIMIT 100').all() as { json: string }[]).map(row => {
@@ -88,7 +91,7 @@ export function confirmUpload(db: SqliteDatabase, id: string, input: unknown, co
     if (!fields || Object.keys(fields).some(k => !Object.hasOwn(fieldLabels, k)) || Object.keys(fieldLabels).some(k => typeof fields[k as Field] !== 'string' || fields[k as Field].length > 100_000)) throw new KnowledgeError('请核对完整字段，未知项保留空白');
     if (!Object.values(fields).some(x => x.trim())) throw new KnowledgeError('说明书未包含可用字段，不保存空资料');
     const doc = versionDocument({ source: 'user', sourceId: id, url: '', region: '用户提供，按包装核对；非官方数据，不代表医学核验', title: identity.name,
-      names: [identity.name], ingredient: identity.ingredient || identity.name, form: identity.form || '', strength: identity.strength || '', manufacturer: identity.manufacturer || '',
+      names: [identity.name, ...(identity.brand ? [identity.brand] : [])], ingredient: identity.ingredient || identity.name, form: identity.form || '', strength: identity.strength || '', manufacturer: identity.manufacturer || '',
       updated: '', version: '用户核对1', retrievedAt: new Date().toISOString(), fields });
     storeDocument(db, doc); db.prepare('UPDATE knowledge_uploads SET confirmed_id=? WHERE id=?').run(doc.id, id);
     record(db, 'upload_confirm', { filename: draft.filename, identity }, { documentId: doc.id }); return doc;
