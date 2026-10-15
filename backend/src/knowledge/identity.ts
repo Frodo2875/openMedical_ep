@@ -16,7 +16,7 @@ export function normalizeIdentity(input: unknown): Identity {
   const o = input as Record<string, unknown>, r: Record<string, string> = {};
   for (const k of ['name', 'ingredient', 'form', 'strength', 'manufacturer']) {
     if (o[k] !== undefined && (typeof o[k] !== 'string' || (o[k] as string).length > 150)) throw new KnowledgeError('药品身份字段无效');
-    if (typeof o[k] === 'string') r[k] = (o[k] as string).trim();
+    if (typeof o[k] === 'string' && (k === 'name' || (o[k] as string).trim())) r[k] = (o[k] as string).trim();
   }
   if (!r.name || !/^[\p{L}\p{N}\s.,()%/+\-]+$/u.test(r.name)) throw new KnowledgeError('请输入明确药名，不支持搜索表达式');
   return r as Identity;

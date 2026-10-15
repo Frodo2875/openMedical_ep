@@ -9,13 +9,14 @@ import {
   SunMedium,
   BotIcon,
   ClipboardCheck,
+  BookOpen,
 } from 'lucide-react';
 
 interface LayoutProps {
   children: ReactNode;
-  activeTab: 'ai' | 'manual' | 'inventory' | 'patrol';
+  activeTab: 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge';
   resolvedTheme: 'light' | 'dark';
-  onTabChange: (tab: 'ai' | 'manual' | 'inventory' | 'patrol') => void;
+  onTabChange: (tab: 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge') => void;
   onToggleTheme: () => void;
   onOpenSettings: () => void;
   onOpenSidebar: () => void;
@@ -27,8 +28,9 @@ const tabs = [
   { id: 'manual', label: '药品列表', icon: LayoutGrid },
   { id: 'inventory', label: '库存对话', icon: SlidersHorizontal },
   { id: 'patrol', label: '药箱巡检', icon: ClipboardCheck },
+  { id: 'knowledge', label: '药品知识', icon: BookOpen },
 ] as const satisfies ReadonlyArray<{
-  id: 'ai' | 'manual' | 'inventory' | 'patrol';
+  id: 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge';
   label: string;
   icon: LucideIcon;
 }>;
@@ -110,7 +112,7 @@ export function Layout({
 
             {/* Tabs */}
             <nav className="flex w-full items-center md:w-auto md:order-2 md:flex-1 md:justify-center">
-              <div className="flex w-full items-center gap-1 rounded-xl bg-white/5 p-1 md:w-auto">
+              <div className="grid w-full grid-cols-3 items-center gap-1 rounded-xl bg-white/5 p-1 md:flex md:w-auto">
                 {tabs.map((tab) => {
                   const Icon = tab.icon;
                   const isActive = activeTab === tab.id;

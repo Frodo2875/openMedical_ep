@@ -69,8 +69,9 @@ export function useMedicines(expiringDays: number) {
   });
 
   const addMedicine = async (data: MedicinePayload) => {
-    await createMedicine(data);
+    const created = await createMedicine(data);
     await refresh();
+    return created;
   };
 
   const updateMedicine = async (id: number, data: Partial<Medicine>) => {

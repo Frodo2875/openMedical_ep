@@ -20,6 +20,7 @@ interface MedicineDetailModalProps {
   onEdit: (medicine: Medicine) => void;
   onDelete: (medicine: Medicine) => Promise<void>;
   onInventoryChanged?: (medicine: Medicine) => void | Promise<void>;
+  onKnowledge?: (medicine: Medicine) => void;
 }
 
 function getStatusClasses(status: ReturnType<typeof getMedicineStatus>) {
@@ -93,6 +94,7 @@ export function MedicineDetailModal({
   onEdit,
   onDelete,
   onInventoryChanged,
+  onKnowledge,
 }: MedicineDetailModalProps) {
   const { timezone } = useTimezone();
   const [deleting, setDeleting] = useState(false);
@@ -224,6 +226,7 @@ export function MedicineDetailModal({
 
           <Section title="用途 / 适应症" value={medicine.usage_desc} />
           <Section title="备注" value={medicine.notes} />
+          {onKnowledge && <button type="button" onClick={() => onKnowledge(medicine)} className="theme-button-secondary rounded-lg border px-4 py-2 text-sm">查询可信药品资料</button>}
           <button type="button" onClick={() => setInventoryOpen(value => !value)} className="theme-button-secondary rounded-lg border px-4 py-2 text-sm">
             {inventoryOpen ? '收起库存记录' : '库存历史与调整'}
           </button>

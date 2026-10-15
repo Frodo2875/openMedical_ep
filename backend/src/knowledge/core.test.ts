@@ -27,7 +27,7 @@ it('requires literal exact ingredients and preserves extended-release distinctio
 it('caches actual source metadata and uses secondary source after failure', async () => {
   const urls: string[] = []; const fetcher = async (url: string) => { urls.push(url); return new Response(JSON.stringify({ results: [row] })); };
   const first = await search(db, { name: 'ibuprofen' }, false, fetcher); expect(first.mode).toBe('online'); expect(first.candidates[0].fields.warnings).toContain('allergic');
-  expect((await search(db, { name: 'ibuprofen' }, false, fetcher)).mode).toBe('cache'); expect(urls).toHaveLength(1);
+  expect((await search(db, { name: 'ibuprofen', form: '', strength: '', manufacturer: '' }, false, fetcher)).mode).toBe('cache'); expect(urls).toHaveLength(1);
   db.prepare('UPDATE knowledge_cache SET checked_at=?').run(new Date(Date.now() - TTL * 2).toISOString());
   const stale = await search(db, { name: 'ibuprofen' }, false, async url => { urls.push(url); throw Error('timeout'); });
   expect(stale.mode).toBe('stale'); expect(stale.errors).toHaveLength(2); expect(urls.at(-1)).toContain('dailymed');
@@ -42,5 +42,9 @@ it('parses official SPL structured identity and sections and rejects external en
   const xml = '<document><manufacturedMedicine><name>IBUPROFEN</name><formCode displayName="TABLET"/><ingredient classCode="ACTIB"><strength><numerator value="200" unit="mg"/><denominator value="1" unit="1"/></strength><ingredientSubstance><name>IBUPROFEN</name></ingredientSubstance></ingredient></manufacturedMedicine><section><code code="34070-3"/><text>Do not use if allergic.</text></section></document>';
   const item = { setid: row.set_id, title: 'IBUPROFEN [Example]', published_date: '2026-10-01', spl_version: 2 };
   const d = splDocument(xml, item); expect(d.strength).toBe('200mg'); expect(d.form).toBe('tablet'); expect(d.fields.contraindications).toBe('Do not use if allergic.');
+  expect(splDocument(xml.replaceAll('manufacturedMedicine', 'manufacturedProduct'), item).strength).toBe('200mg');
+  expect(splDocument(xml.replaceAll('strength', 'quantity'), item).strength).toBe('200mg');
+  const combo = splDocument(xml.replace('<name>IBUPROFEN</name>', '<name>COMBINATION</name>').replace('</manufacturedMedicine>', '<ingredient classCode="ACTIB"><ingredientSubstance><name>ACETAMINOPHEN</name></ingredientSubstance></ingredient></manufacturedMedicine>'), item);
+  expect(compatible({ name: 'ibuprofen' }, combo)).toBe(false);
   expect(() => splDocument('<!DOCTYPE x SYSTEM "file:///etc/passwd">'+xml, item)).toThrow('DOCTYPE');
 });

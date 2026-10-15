@@ -34,7 +34,7 @@ export function fdaDocument(row: Record<string, any>, retrievedAt = new Date().t
   fields.ingredients = joined(row.active_ingredient) || joined(row.description);
   fields.indications = joined(row.indications_and_usage) || joined(row.purpose);
   fields.contraindications = joined(row.contraindications) || joined(row.do_not_use);
-  fields.warnings = [joined(row.boxed_warning), joined(row.warnings), joined(row.warnings_and_cautions), joined(row.ask_doctor), joined(row.stop_use)].filter(Boolean).join('\n\n');
+  fields.warnings = [joined(row.boxed_warning), joined(row.warnings), joined(row.warnings_and_cautions), joined(row.precautions), joined(row.ask_doctor), joined(row.ask_doctor_or_pharmacist), joined(row.stop_use), joined(row.pregnancy_or_breast_feeding), joined(row.pregnancy), joined(row.pediatric_use)].filter(Boolean).join('\n\n');
   fields.adverse = joined(row.adverse_reactions); fields.interactions = joined(row.drug_interactions); fields.storage = joined(row.storage_and_handling);
   const active = joined(row.active_ingredient);
   const formText = active.match(/(?:each\s+(?:white\s+|film.coated\s+)?)(extended.release tablet|tablet|caplet|capsule)/i)?.[1] || '';
@@ -65,7 +65,7 @@ function xmlTree(xml: string) {
 const all = (n: XmlNode, tag: string): XmlNode[] => [...(n.tag === tag ? [n] : []), ...n.children.flatMap(c => all(c, tag))];
 const text = (n?: XmlNode): string => n ? [n.text, ...n.children.map(c => text(c))].join(' ').replace(/\s+/g, ' ').trim() : '';
 export function splDocument(xml: string, item: { setid: string; title: string; published_date: string; spl_version: number }): Document {
-  const tree = xmlTree(xml), product = all(tree, 'manufacturedMedicine')[0];
+  const tree = xmlTree(xml), product = [...all(tree, 'manufacturedMedicine'), ...all(tree, 'manufacturedProduct')].find(n => n.children.some(c => c.tag === 'formCode'));
   if (!product) throw Error('SPL product identity missing');
   const productName = text(product.children.find(n => n.tag === 'name'));
   const ingredients = all(product, 'ingredient').filter(n => /^ACT/.test(n.attrs.classCode || ''));
@@ -77,11 +77,11 @@ export function splDocument(xml: string, item: { setid: string; title: string; p
     const code = section.children.find(n => n.tag === 'code')?.attrs.code;
     if (code && codes[code]) { const t = text(section.children.find(n => n.tag === 'text')); if (t) fields[codes[code]] += (fields[codes[code]] ? '\n\n' : '') + t; }
   }
-  const strengths = ingredients.map(n => { const s = all(n, 'strength')[0], a = s && all(s, 'numerator')[0], b = s && all(s, 'denominator')[0];
-    return a ? `${a.attrs.value}${a.attrs.unit}${b && b.attrs.unit !== '1' ? `/${b.attrs.value}${b.attrs.unit}` : ''}` : ''; }).filter(Boolean);
+  const strengths = ingredients.map(n => { const s = all(n, 'strength')[0] || all(n, 'quantity')[0], a = s && all(s, 'numerator')[0], b = s && all(s, 'denominator')[0];
+    return a ? `${a.attrs.value}${a.attrs.unit}${b && (b.attrs.unit !== '1' || b.attrs.value !== '1') ? `/${b.attrs.value}${b.attrs.unit === '1' ? 'unit' : b.attrs.unit}` : ''}` : ''; }).filter(Boolean);
   if (!fields.ingredients) fields.ingredients = ingredientNames.join(' / ') + (strengths.length ? ` ${strengths.join(' / ')}` : '');
   return versionDocument({ source: 'DailyMed', sourceId: item.setid, url: `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${item.setid}`,
-    region: '美国SPL标签；不等于中国包装说明书', title: item.title, names: [productName, ...ingredientNames], ingredient: ingredientNames.join(' / '),
+    region: '美国SPL标签；不等于中国包装说明书', title: item.title, names: [productName, ingredientNames.join(' / ')], ingredient: ingredientNames.join(' / '),
     form: formName(all(product, 'formCode')[0]?.attrs.displayName || ''), strength: strengths.length === 1 ? strengths[0] : '',
     manufacturer: item.title.match(/\[([^\]]+)\]/)?.[1] || '', updated: item.published_date, version: String(item.spl_version), retrievedAt: new Date().toISOString(), fields });
 }

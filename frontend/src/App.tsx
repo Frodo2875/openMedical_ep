@@ -21,8 +21,10 @@ import { Sidebar } from './components/Sidebar';
 import { StatsRow } from './components/StatsRow';
 import { InventoryChat } from './components/InventoryChat';
 import { PatrolPanel } from './components/PatrolPanel';
+import { KnowledgePanel } from './components/KnowledgePanel';
+import { searchMedicineKnowledge } from './lib/knowledge';
 
-type MainTab = 'ai' | 'manual' | 'inventory' | 'patrol';
+type MainTab = 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge';
 const AI_SETUP_PROMPT_STORAGE_KEY = 'medkit_ai_setup_prompt_seen';
 
 function hasLocalAiSettings(settings: Settings) {
@@ -51,6 +53,7 @@ export default function App() {
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
   const [editingMedicine, setEditingMedicine] = useState<Medicine | null>(null);
   const [detailMedicine, setDetailMedicine] = useState<Medicine | null>(null);
+  const [knowledgeMedicineId, setKnowledgeMedicineId] = useState<number | undefined>();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<MainTab>(settings.defaultHomeTab);
   const [manualQuery, setManualQuery] = useState('');
@@ -111,7 +114,9 @@ export default function App() {
   }, [settings.aiApiKey, settings.aiBaseUrl, settings.aiModel]);
 
   const handleCreate = async (data: MedicineDraft) => {
-    await addMedicine(data);
+    const created = await addMedicine(data);
+    // Enrichment is independent: failure never rolls back a confirmed inventory entry.
+    void searchMedicineKnowledge(created.id).catch(() => {});
   };
 
   const handleCreateBatch = async (items: MedicineDraft[]) => {
@@ -220,6 +225,7 @@ export default function App() {
       >
         {activeTab === 'inventory' && <InventoryChat settings={settings} onChanged={refresh} />}
         {activeTab === 'patrol' && <PatrolPanel settings={settings} onChanged={refresh} />}
+        {activeTab === 'knowledge' && <KnowledgePanel settings={settings} medicines={allMedicines} initialMedicineId={knowledgeMedicineId} />}
         <section
           className={activeTab === 'ai' ? 'flex min-h-0 flex-1 overflow-hidden' : 'hidden'}
           aria-hidden={activeTab !== 'ai'}
@@ -323,6 +329,7 @@ export default function App() {
 
       <MedicineDetailModal
         medicine={detailMedicine}
+        onKnowledge={medicine => { setKnowledgeMedicineId(medicine.id); setDetailMedicine(null); setActiveTab('knowledge'); }}
         expiringDays={settings.expiringDays}
         onInventoryChanged={async medicine => { setDetailMedicine(await getMedicine(medicine.id)); await refresh(); }}
         onClose={() => setDetailMedicine(null)}
