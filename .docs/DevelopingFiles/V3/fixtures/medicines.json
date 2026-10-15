@@ -1,0 +1,122 @@
+[
+  {
+    "name": "ibuprofen",
+    "expectedIngredient": "ibuprofen"
+  },
+  {
+    "name": "acetaminophen",
+    "expectedIngredient": "acetaminophen"
+  },
+  {
+    "name": "aspirin",
+    "expectedIngredient": "aspirin"
+  },
+  {
+    "name": "amoxicillin",
+    "expectedIngredient": "amoxicillin"
+  },
+  {
+    "name": "loratadine",
+    "expectedIngredient": "loratadine"
+  },
+  {
+    "name": "cetirizine",
+    "expectedIngredient": "cetirizine"
+  },
+  {
+    "name": "omeprazole",
+    "expectedIngredient": "omeprazole"
+  },
+  {
+    "name": "metformin",
+    "expectedIngredient": "metformin"
+  },
+  {
+    "name": "amlodipine",
+    "expectedIngredient": "amlodipine"
+  },
+  {
+    "name": "atorvastatin",
+    "expectedIngredient": "atorvastatin"
+  },
+  {
+    "name": "simvastatin",
+    "expectedIngredient": "simvastatin"
+  },
+  {
+    "name": "losartan",
+    "expectedIngredient": "losartan"
+  },
+  {
+    "name": "valsartan",
+    "expectedIngredient": "valsartan"
+  },
+  {
+    "name": "lisinopril",
+    "expectedIngredient": "lisinopril"
+  },
+  {
+    "name": "naproxen",
+    "expectedIngredient": "naproxen"
+  },
+  {
+    "name": "famotidine",
+    "expectedIngredient": "famotidine"
+  },
+  {
+    "name": "loperamide",
+    "expectedIngredient": "loperamide"
+  },
+  {
+    "name": "diphenhydramine",
+    "expectedIngredient": "diphenhydramine"
+  },
+  {
+    "name": "sodium chloride",
+    "expectedIngredient": "sodium chloride"
+  },
+  {
+    "name": "hydrocortisone",
+    "expectedIngredient": "hydrocortisone"
+  },
+  {
+    "name": "clotrimazole",
+    "expectedIngredient": "clotrimazole"
+  },
+  {
+    "name": "terbinafine",
+    "expectedIngredient": "terbinafine"
+  },
+  {
+    "name": "metoprolol",
+    "expectedIngredient": "metoprolol"
+  },
+  {
+    "name": "levothyroxine",
+    "expectedIngredient": "levothyroxine"
+  },
+  {
+    "name": "azithromycin",
+    "expectedIngredient": "azithromycin"
+  },
+  {
+    "name": "doxycycline",
+    "expectedIngredient": "doxycycline"
+  },
+  {
+    "name": "cephalexin",
+    "expectedIngredient": "cephalexin"
+  },
+  {
+    "name": "pantoprazole",
+    "expectedIngredient": "pantoprazole"
+  },
+  {
+    "name": "gabapentin",
+    "expectedIngredient": "gabapentin"
+  },
+  {
+    "name": "albuterol",
+    "expectedIngredient": "albuterol"
+  }
+]

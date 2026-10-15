@@ -1,0 +1,312 @@
+{
+  "at": "2026-10-15T13:34:55.021Z",
+  "results": [
+    {
+      "name": "ibuprofen",
+      "expectedIngredient": "ibuprofen",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 1634
+    },
+    {
+      "name": "acetaminophen",
+      "expectedIngredient": "acetaminophen",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 657
+    },
+    {
+      "name": "aspirin",
+      "expectedIngredient": "aspirin",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 855
+    },
+    {
+      "name": "amoxicillin",
+      "expectedIngredient": "amoxicillin",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 2689
+    },
+    {
+      "name": "loratadine",
+      "expectedIngredient": "loratadine",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 312
+    },
+    {
+      "name": "cetirizine",
+      "expectedIngredient": "cetirizine",
+      "status": "candidates",
+      "candidates": 10,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 1112
+    },
+    {
+      "name": "omeprazole",
+      "expectedIngredient": "omeprazole",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 5216
+    },
+    {
+      "name": "metformin",
+      "expectedIngredient": "metformin",
+      "status": "candidates",
+      "candidates": 5,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 1775
+    },
+    {
+      "name": "amlodipine",
+      "expectedIngredient": "amlodipine",
+      "status": "candidates",
+      "candidates": 3,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 2548
+    },
+    {
+      "name": "atorvastatin",
+      "expectedIngredient": "atorvastatin",
+      "status": "unavailable",
+      "candidates": 0,
+      "exact": true,
+      "errors": [
+        "DailyMed: The operation was aborted due to timeout"
+      ],
+      "milliseconds": 17819
+    },
+    {
+      "name": "simvastatin",
+      "expectedIngredient": "simvastatin",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 2474
+    },
+    {
+      "name": "losartan",
+      "expectedIngredient": "losartan",
+      "status": "candidates",
+      "candidates": 1,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 1076
+    },
+    {
+      "name": "valsartan",
+      "expectedIngredient": "valsartan",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 4248
+    },
+    {
+      "name": "lisinopril",
+      "expectedIngredient": "lisinopril",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 5202
+    },
+    {
+      "name": "naproxen",
+      "expectedIngredient": "naproxen",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 10385
+    },
+    {
+      "name": "famotidine",
+      "expectedIngredient": "famotidine",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 4131
+    },
+    {
+      "name": "loperamide",
+      "expectedIngredient": "loperamide",
+      "status": "unavailable",
+      "candidates": 0,
+      "exact": true,
+      "errors": [
+        "DailyMed: SPL product identity missing"
+      ],
+      "milliseconds": 4656
+    },
+    {
+      "name": "diphenhydramine",
+      "expectedIngredient": "diphenhydramine",
+      "status": "candidates",
+      "candidates": 3,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 989
+    },
+    {
+      "name": "sodium chloride",
+      "expectedIngredient": "sodium chloride",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 1077
+    },
+    {
+      "name": "hydrocortisone",
+      "expectedIngredient": "hydrocortisone",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 703
+    },
+    {
+      "name": "clotrimazole",
+      "expectedIngredient": "clotrimazole",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 993
+    },
+    {
+      "name": "terbinafine",
+      "expectedIngredient": "terbinafine",
+      "status": "candidates",
+      "candidates": 7,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 1127
+    },
+    {
+      "name": "metoprolol",
+      "expectedIngredient": "metoprolol",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 4073
+    },
+    {
+      "name": "levothyroxine",
+      "expectedIngredient": "levothyroxine",
+      "status": "unavailable",
+      "candidates": 0,
+      "exact": true,
+      "errors": [
+        "DailyMed: SPL product identity missing"
+      ],
+      "milliseconds": 10000
+    },
+    {
+      "name": "azithromycin",
+      "expectedIngredient": "azithromycin",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 1982
+    },
+    {
+      "name": "doxycycline",
+      "expectedIngredient": "doxycycline",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 1109
+    },
+    {
+      "name": "cephalexin",
+      "expectedIngredient": "cephalexin",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 1434
+    },
+    {
+      "name": "pantoprazole",
+      "expectedIngredient": "pantoprazole",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 6577
+    },
+    {
+      "name": "gabapentin",
+      "expectedIngredient": "gabapentin",
+      "status": "candidates",
+      "candidates": 12,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 10345
+    },
+    {
+      "name": "albuterol",
+      "expectedIngredient": "albuterol",
+      "status": "candidates",
+      "candidates": 8,
+      "exact": true,
+      "source": "openFDA",
+      "errors": [],
+      "milliseconds": 1926
+    }
+  ],
+  "total": 30,
+  "covered": 27,
+  "coverage": 0.9,
+  "identityAccuracy": 1
+}
