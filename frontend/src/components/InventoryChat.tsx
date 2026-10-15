@@ -27,7 +27,7 @@ export function InventoryChat({ settings, onChanged }: { settings: Settings; onC
     if (response?.kind !== 'preview') return;
     const result = await commitInventory(response.preview.id);
     setResponse(null); setRequest(null);
-    setStatus(result.deleted ? '批次已删除，原历史保留。' : `操作已完成，已保存 ${result.entries.length} 条流水。${result.medicine ? `当前库存：${result.medicine.quantity || '待盘点'}` : ''}`);
+    setStatus(result.deleted ? '批次已删除，原历史保留。' : `操作已完成，已保存 ${result.entries.length} 条流水。${result.medicine ? `本次操作后库存：${result.medicine.quantity || '待盘点'}` : ''}`);
     await onChanged();
   });
   return <section className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-border bg-surface p-5 sm:p-7" aria-label="库存对话">

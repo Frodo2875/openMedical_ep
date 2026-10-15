@@ -115,4 +115,11 @@ describe('confirmed inventory transactions', () => {
     expect(csv).toContain("'=SUM(1,2)");
     expect(csv).toContain('含""引号,换行');
   });
+  it('filters calendar dates in the configured business timezone', () => {
+    db.exec("INSERT INTO app_settings(key,value) VALUES('timezone','Asia/Shanghai')");
+    db.prepare(`INSERT INTO inventory_entries(id,medicine_id,medicine_name,type,reason,source,created_at)
+      VALUES(?,?,?,?,?,?,?)`).run('timezone-test', 1, '布洛芬', 'outbound', '使用', 'http', '2026-10-14T18:00:00.000Z');
+    expect(getHistory(db, { from: '2026-10-15', to: '2026-10-15', type: 'outbound' }).total).toBe(1);
+    expect(getHistory(db, { from: '2026-10-14', to: '2026-10-14', type: 'outbound' }).total).toBe(0);
+  });
 });

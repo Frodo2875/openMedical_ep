@@ -5,7 +5,7 @@ import { useMedicines } from './hooks/useMedicines';
 import { useSettings } from './hooks/useSettings';
 import { useTheme } from './hooks/useTheme';
 import { getAiConfigStatus } from './lib/api';
-import { createMedicinesBatch } from './lib/api';
+import { createMedicinesBatch, getMedicine } from './lib/api';
 import type { Medicine, Settings } from './types';
 import {
   AddModal,
@@ -322,7 +322,7 @@ export default function App() {
       <MedicineDetailModal
         medicine={detailMedicine}
         expiringDays={settings.expiringDays}
-        onInventoryChanged={async medicine => { setDetailMedicine(medicine); await refresh(); }}
+        onInventoryChanged={async medicine => { setDetailMedicine(await getMedicine(medicine.id)); await refresh(); }}
         onClose={() => setDetailMedicine(null)}
         onEdit={(medicine) => {
           setDetailMedicine(null);

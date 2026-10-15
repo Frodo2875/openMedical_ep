@@ -11,4 +11,4 @@
 
 基线分支为 `baseline/original-2026-10-15`，固定标签为 `baseline-original-2026-10-15`；后续工作从 `develop/inventory-history-v1` 或其任务分支开展。
 
-用户已授权按 V1 需求分阶段完成文档、前后端、Agent/MCP 和验收。各阶段验收通过后继续下一阶段，最终形成 V1 总结。
+V1 已按阶段完成文档、前后端、Agent/MCP 和本地验收，交付见 `.docs/DevelopingFiles/06_V1_SUMMARY.md`，运行见 `07_V1_RUNBOOK.md`。外部真实模型、通知、Docker及视觉验收仍有明确限制。后续以用户新任务的授权范围为准。

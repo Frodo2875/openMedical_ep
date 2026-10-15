@@ -24,7 +24,7 @@ describe('InventoryChat', () => {
     fireEvent.click(confirm);
     await waitFor(() => expect(changed).toHaveBeenCalledTimes(1));
     expect(commitInventory).toHaveBeenCalledWith('chat-preview');
-    expect(await screen.findByRole('status')).toHaveTextContent('当前库存：18片');
+    expect(await screen.findByRole('status')).toHaveTextContent('本次操作后库存：18片');
   });
   it('offers concrete batches when ambiguous and resubmits with user-selected ID', async () => {
     vi.mocked(inventoryConversation).mockResolvedValueOnce({ kind: 'clarify', message: '多个批次', candidates: [

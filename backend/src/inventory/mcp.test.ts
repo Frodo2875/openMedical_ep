@@ -4,16 +4,13 @@ import path from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { expect, it } from 'vitest';
-import { build } from 'esbuild';
 
 it('uses real MCP stdio for preview, confirmation, ledger and legacy write tools', async () => {
   const dir = await mkdtemp(path.join(tmpdir(), 'medkit-v1-mcp-'));
-  await build({ entryPoints: [path.resolve('src/mcp-server.ts')], outfile: path.join(dir, 'server.cjs'),
-    bundle: true, platform: 'node', format: 'cjs', packages: 'external' });
   const client = new Client({ name: 'v1-test', version: '1.0.0' });
   const transport = new StdioClientTransport({ command: process.execPath,
-    args: [path.join(dir, 'server.cjs')],
-    env: { ...process.env, DB_PATH: path.join(dir, 'test.db'), NODE_PATH: path.resolve('../node_modules') }, stderr: 'pipe' });
+    args: ['--import', 'tsx', path.resolve('src/mcp-server.ts')],
+    env: { ...process.env, DB_PATH: path.join(dir, 'test.db') }, stderr: 'pipe' });
   let diagnostics = '';
   transport.stderr?.on('data', chunk => { diagnostics += String(chunk); });
   try {

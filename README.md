@@ -67,6 +67,10 @@ Open MedKit 让你用**一句话**把药品录入药箱，用**一句话**从药
 
 ## 技术栈
 
+本仓库的 V1 二次开发新增库存流水、预览确认、批次追溯、补偿更正、CSV 导出和库存对话。入口为“库存对话”或“药品详情 → 库存历史与调整”。明确指令可离线解析。
+
+开发与验收见 [.docs/DevelopingFiles](.docs/DevelopingFiles/README.md)，启动、Demo和迁移见 [V1运行手册](.docs/DevelopingFiles/07_V1_RUNBOOK.md)。首次使用真实药箱前先备份；旧 HTTP/MCP 写客户端需要适配确认协议。
+
 | 层 | 技术 |
 |---|---|
 | 前端 | React 18 · TypeScript · Vite · TailwindCSS v3 |

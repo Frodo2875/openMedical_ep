@@ -6,10 +6,14 @@
 | --- | --- |
 | [../expanding/v1_requirements.md](../expanding/v1_requirements.md) | 用户提出的 V1 库存变动历史与操作追溯需求 |
 | [DEVELOPMENT_RULES.md](DEVELOPMENT_RULES.md) | 后续统一遵守的开发流程、版本保护、测试要求、运行和恢复命令 |
-| `01_V1_ANALYSIS.md`（待创建） | 源码差距、资料搜索、需求映射与待决问题 |
-| `02_V1_DESIGN.md`（待创建） | 数据模型、迁移、接口、页面、Agent 流程和错误处理方案 |
-| `03_V1_PLAN.md`（待创建） | 按需求编号拆分的任务、依赖关系和验收用例 |
-| `04_V1_CHANGELOG.md`（待创建） | 实际开发记录、相关提交、问题与修复 |
-| `05_V1_TEST_REPORT.md`（待创建） | 原功能回归、新功能测试、真实服务联调和剩余限制 |
+| [01_V1_ANALYSIS.md](01_V1_ANALYSIS.md) | 源码差距、资料搜索、需求映射与设计选择 |
+| [02_V1_DESIGN.md](02_V1_DESIGN.md) | 数据模型、迁移、接口、页面、Agent 流程和错误处理方案 |
+| [03_V1_PLAN.md](03_V1_PLAN.md) | 阶段与验收状态 |
+| [04_V1_CHANGELOG.md](04_V1_CHANGELOG.md) | 实际开发记录、相关提交、问题与修复 |
+| [05_V1_TEST_REPORT.md](05_V1_TEST_REPORT.md) | 回归、专项、运行验收与限制 |
+| [06_V1_SUMMARY.md](06_V1_SUMMARY.md) | V1总结、交付矩阵和文件架构 |
+| [07_V1_RUNBOOK.md](07_V1_RUNBOOK.md) | 启动、Demo、迁移备份、接口与回退 |
+| [fixtures/v1-nl-cases.json](fixtures/v1-nl-cases.json) | 38条预声明自然语言输入与预期 |
+| [v1-runtime-results.json](v1-runtime-results.json) | 12组真实HTTP/MCP运行验收结果 |
 
-目前只建立规则与版本基线，以上待创建文件会在相应任务开始后补充。文件存在不代表对应功能已完成。
+各阶段以测试报告为准。离线、模拟、真实进程与外部服务的证据分别记录，不能互相替代。
