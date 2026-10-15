@@ -48,6 +48,7 @@ coverage/
 # Build spec docs (internal)
 CLAUDE.md
 AGENTS.md
+!/AGENTS.md
 font.skill
 
 # Design reference / scratch files
