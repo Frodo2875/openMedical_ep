@@ -39,9 +39,9 @@ export function strengthName(s: string) {
     .replace(/(\d+(?:\.\d+)?)\s*g\b/g, (_, v) => `${Number(v) * 1000}mg`).replace(/\s+/g, '').replace(/\/(?:片|粒)/g, '');
 }
 export function compatible(q: Identity, d: Document, strict = false) {
-  const name = searchName(q.name), names = d.names.map(norm);
-  if (!names.includes(name) && norm(d.ingredient) !== name) return false;
-  if (q.ingredient && searchName(q.ingredient) !== norm(d.ingredient)) return false;
+  const name = searchName(q.name), names = d.names.map(searchName);
+  if (!names.includes(name) && searchName(d.ingredient) !== name) return false;
+  if (q.ingredient && searchName(q.ingredient) !== searchName(d.ingredient)) return false;
   const f = q.form || (/缓释|胶囊|片|乳膏|软膏|溶液|混悬/.test(q.name) ? q.name : '');
   if (f && (d.form ? formName(f) !== formName(d.form) : strict)) return false;
   if (q.strength && (d.strength ? strengthName(q.strength) !== strengthName(d.strength) : strict)) return false;
