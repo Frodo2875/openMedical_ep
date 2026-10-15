@@ -17,6 +17,7 @@ import { settingsRouter } from './routes/settings';
 import { inventoryRouter } from './routes/inventory';
 import { authMiddleware } from './middleware/auth';
 import { startNotificationScheduler } from './services/notifier';
+import { startPatrolScheduler } from './patrol/scheduler';
 
 const app = new Hono();
 
@@ -167,4 +168,5 @@ serve({
 logAuthMode();
 startSessionCleanup();
 startNotificationScheduler();
+startPatrolScheduler();
 console.log(`MedKit server running on port ${port}`);

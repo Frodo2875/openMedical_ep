@@ -71,6 +71,15 @@ const senders: Record<string, NotificationSender> = {
   },
 };
 
+/** Reuse the configured transport for patrol messages; no new recipients or credentials. */
+export async function sendPatrolMessage(db: SqliteDatabase, channelType: string, message: string) {
+  const channel = db.prepare('SELECT * FROM notification_channels WHERE channel_type=? AND enabled=1').get(channelType) as ChannelRow | undefined;
+  const sender = senders[channelType];
+  if (!channel || !sender) throw new Error('巡检提醒渠道未启用或不存在');
+  const body = sender.format === 'html' ? message.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>') : message;
+  await sender.send(JSON.parse(channel.config), body);
+}
+
 // ---------------------------------------------------------------------------
 // Message builder
 // ---------------------------------------------------------------------------
