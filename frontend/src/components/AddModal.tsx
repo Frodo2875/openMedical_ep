@@ -35,6 +35,7 @@ interface AddModalProps {
   medicineId?: number;
   settings: Settings;
   onCreate: (data: MedicineDraft) => Promise<void>;
+  onCreateBatch?: (data: MedicineDraft[]) => Promise<void>;
   onUpdate: (id: number, data: MedicineDraft) => Promise<void>;
   onCreateSuccess?: (payload: AddSuccessPayload) => void;
 }
@@ -913,6 +914,7 @@ export function AddModal({
   medicineId,
   settings,
   onCreate,
+  onCreateBatch,
   onUpdate,
   onCreateSuccess,
 }: AddModalProps) {
@@ -1429,28 +1431,19 @@ export function AddModal({
     setSaving(true);
     setError('');
 
-    const settled = await Promise.allSettled(valid.map((item) => onCreate(item.form)));
-    const failedIds = new Set<string>();
-    let ok = 0;
-
-    settled.forEach((result, i) => {
-      if (result.status === 'fulfilled') ok++;
-      else failedIds.add(valid[i].id);
-    });
-
-    setSaving(false);
-
-    if (failedIds.size === 0) {
+    try {
+      if (!onCreateBatch) throw new Error('批量提交入口未配置');
+      await onCreateBatch(valid.map(item => item.form));
       onCreateSuccess?.({
-        count: ok,
+        count: valid.length,
         names: valid.map((item) => formatMedicineDisplayName(item.form)).filter(Boolean),
       });
       onClose();
-      return;
+    } catch (error) {
+      setError(error instanceof Error ? `本批次未提交：${error.message}` : '本批次未提交，请重试');
+    } finally {
+      setSaving(false);
     }
-
-    setBatchItems((cur) => cur.filter((item) => failedIds.has(item.id)));
-    setError(`成功添加 ${ok} 条，失败 ${failedIds.size} 条，请检查后重试`);
   };
 
   // --- Determine if submit is allowed ---

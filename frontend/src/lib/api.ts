@@ -84,7 +84,7 @@ function buildAiHeaders(settings?: Settings) {
   return headers;
 }
 
-async function request<T>(path: string, init?: RequestInit) {
+export async function request<T>(path: string, init?: RequestInit) {
   const url = `${API_BASE}${path}`;
   const response = await fetch(url, { ...init, credentials: 'include' });
   const contentType = response.headers.get('Content-Type') || '';
@@ -95,10 +95,38 @@ async function request<T>(path: string, init?: RequestInit) {
     if (response.status === 401) emit401IfNeeded(url);
     const message =
       payload?.detail || payload?.error || response.statusText;
-    throw new Error(message || 'Request failed');
+    throw Object.assign(new Error(message || 'Request failed'), { status: response.status });
   }
 
   return payload as T;
+}
+
+// A user's existing form submit/delete confirmation is preserved. The server token
+// binds that exact payload; retain it after transport errors so retry is idempotent.
+const pendingMedicineWrites = new Map<string, Promise<string>>();
+async function medicineWrite<T>(path: string, command: unknown, init: RequestInit) {
+  const key = JSON.stringify({ path, command });
+  let pending = pendingMedicineWrites.get(key);
+  if (!pending) {
+    pending = request<{ data: { id: string } }>('/inventory/preview', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ command, requestKey: newRequestKey() }),
+    }).then(payload => payload.data.id).catch(error => { pendingMedicineWrites.delete(key); throw error; });
+    pendingMedicineWrites.set(key, pending);
+  }
+  try {
+    const id = await pending;
+    const response = await request<T>(path, { ...init, headers: { ...init.headers, 'X-Inventory-Proposal': id } });
+    pendingMedicineWrites.delete(key);
+    return response;
+  } catch (error) {
+    if (!(error instanceof TypeError)) pendingMedicineWrites.delete(key);
+    throw error;
+  }
+}
+
+export function newRequestKey() {
+  return globalThis.crypto?.randomUUID?.() || `request-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 export async function getMedicines(filters?: {
@@ -148,7 +176,7 @@ export async function getMedicine(id: number) {
 }
 
 export async function createMedicine(data: MedicinePayload) {
-  const payload = await request<{ data: Medicine }>('/medicines', {
+  const payload = await medicineWrite<{ data: Medicine }>('/medicines', { type: 'create', medicine: data }, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -160,7 +188,7 @@ export async function createMedicine(data: MedicinePayload) {
 }
 
 export async function updateMedicine(id: number, data: Partial<Medicine>) {
-  const payload = await request<{ data: Medicine }>(`/medicines/${id}`, {
+  const payload = await medicineWrite<{ data: Medicine }>(`/medicines/${id}`, { type: 'edit', medicineId: id, medicine: data }, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -172,7 +200,7 @@ export async function updateMedicine(id: number, data: Partial<Medicine>) {
 }
 
 export async function deleteMedicine(id: number) {
-  await request<{ data: { deleted: boolean } }>(`/medicines/${id}`, {
+  await medicineWrite<{ data: { deleted: boolean } }>(`/medicines/${id}`, { type: 'delete', medicineId: id, reason: '确认删除药品批次' }, {
     method: 'DELETE',
   });
 }
@@ -208,9 +236,9 @@ export async function importMedicines(file: File) {
     throw new Error('导入文件不是有效的 JSON');
   }
 
-  const payload = await request<{
+  const payload = await medicineWrite<{
     data: { imported: number; skipped: number; errors: string[] };
-  }>('/medicines/import', {
+  }>('/medicines/import', { type: 'import', medicines: (json as { medicines?: unknown[] })?.medicines }, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -218,6 +246,14 @@ export async function importMedicines(file: File) {
     body: JSON.stringify(json),
   });
 
+  return payload.data;
+}
+
+export async function createMedicinesBatch(medicines: MedicinePayload[]) {
+  const payload = await medicineWrite<{ data: { imported: number; skipped: number; errors: string[] } }>(
+    '/medicines/import', { type: 'import', medicines }, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ medicines }),
+    });
   return payload.data;
 }
 

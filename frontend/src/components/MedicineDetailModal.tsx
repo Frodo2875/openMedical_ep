@@ -11,6 +11,7 @@ import {
 } from '../lib/utils';
 import type { Medicine } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
+import { InventoryPanel } from './InventoryPanel';
 
 interface MedicineDetailModalProps {
   medicine: Medicine | null;
@@ -18,6 +19,7 @@ interface MedicineDetailModalProps {
   onClose: () => void;
   onEdit: (medicine: Medicine) => void;
   onDelete: (medicine: Medicine) => Promise<void>;
+  onInventoryChanged?: (medicine: Medicine) => void | Promise<void>;
 }
 
 function getStatusClasses(status: ReturnType<typeof getMedicineStatus>) {
@@ -90,11 +92,13 @@ export function MedicineDetailModal({
   onClose,
   onEdit,
   onDelete,
+  onInventoryChanged,
 }: MedicineDetailModalProps) {
   const { timezone } = useTimezone();
   const [deleting, setDeleting] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [error, setError] = useState('');
+  const [inventoryOpen, setInventoryOpen] = useState(false);
 
   useEffect(() => {
     if (!medicine) {
@@ -122,6 +126,7 @@ export function MedicineDetailModal({
     setDeleting(false);
     setConfirmOpen(false);
     setError('');
+    setInventoryOpen(false);
   }, [medicine?.id]);
 
   if (!medicine) {
@@ -219,6 +224,10 @@ export function MedicineDetailModal({
 
           <Section title="用途 / 适应症" value={medicine.usage_desc} />
           <Section title="备注" value={medicine.notes} />
+          <button type="button" onClick={() => setInventoryOpen(value => !value)} className="theme-button-secondary rounded-lg border px-4 py-2 text-sm">
+            {inventoryOpen ? '收起库存记录' : '库存历史与调整'}
+          </button>
+          {inventoryOpen && <InventoryPanel key={medicine.id} medicine={medicine} onChanged={onInventoryChanged} />}
         </div>
 
         <div className="border-t border-border/40 bg-surface/70 px-5 py-3.5">

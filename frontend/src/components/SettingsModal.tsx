@@ -450,6 +450,7 @@ export function SettingsModal({
     if (!file) {
       return;
     }
+    if (!window.confirm(`确认从「${file.name}」导入药品吗？每条记录将作为独立批次加入，同名药品不会自动合并。`)) return;
 
     setLoading(true);
     setError('');

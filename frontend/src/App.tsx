@@ -5,6 +5,7 @@ import { useMedicines } from './hooks/useMedicines';
 import { useSettings } from './hooks/useSettings';
 import { useTheme } from './hooks/useTheme';
 import { getAiConfigStatus } from './lib/api';
+import { createMedicinesBatch } from './lib/api';
 import type { Medicine, Settings } from './types';
 import {
   AddModal,
@@ -109,6 +110,11 @@ export default function App() {
 
   const handleCreate = async (data: MedicineDraft) => {
     await addMedicine(data);
+  };
+
+  const handleCreateBatch = async (items: MedicineDraft[]) => {
+    await createMedicinesBatch(items);
+    await refresh();
   };
 
   const handleUpdate = async (id: number, data: MedicineDraft) => {
@@ -306,6 +312,7 @@ export default function App() {
         medicineId={editingMedicine?.id}
         settings={settings}
         onCreate={handleCreate}
+        onCreateBatch={handleCreateBatch}
         onUpdate={handleUpdate}
         onCreateSuccess={handleCreateSuccess}
       />
@@ -313,6 +320,7 @@ export default function App() {
       <MedicineDetailModal
         medicine={detailMedicine}
         expiringDays={settings.expiringDays}
+        onInventoryChanged={async medicine => { setDetailMedicine(medicine); await refresh(); }}
         onClose={() => setDetailMedicine(null)}
         onEdit={(medicine) => {
           setDetailMedicine(null);
