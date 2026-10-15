@@ -9,8 +9,10 @@
 
 用户当前明确提出的要求优先于项目规则。规则未覆盖的常规实现选择可自行判断；影响需求范围、库存语义、数据兼容性的歧义应明确记录并在需要时确认。
 
-基线分支为 `baseline/original-2026-10-15`，固定标签为 `baseline-original-2026-10-15`；后续工作从 `develop/inventory-history-v1` 或其任务分支开展。
+基线分支为 `baseline/original-2026-10-15`，固定标签为 `baseline-original-2026-10-15`；当前工作从 `develop/proactive-patrol-v2` 或其任务分支开展，V1分支保留。
 
 V1 已完成分阶段开发、真实Chromium和用户配置的DeepSeek文字模型分轮验收，交付见 `.docs/DevelopingFiles/06_V1_SUMMARY.md`，运行见 `07_V1_RUNBOOK.md`；最新真实模型证据与自动审批超时等限制见 `09_V1_REAL_MODEL_ACCEPTANCE.md`。通知、图片能力和Docker仍未覆盖。后续以用户新任务的授权范围为准。
 
 用户现已授权V2主动巡检开发，需求为 `.docs/expanding/v2_requirements.md`，分阶段文档在 `.docs/DevelopingFiles/V2/`。V2分支 `develop/proactive-patrol-v2`，V1固定恢复标签 `v1-verified-2026-10-15` 指向 `b048805`。原规则的V1边界不阻止本次明确授权的V2范围，其数据保护、确认、逐阶段验收和如实报告规则继续适用。
+
+V2交付见 `.docs/DevelopingFiles/V2/06_SUMMARY.md`，运行见 `V2/07_RUNBOOK.md`，证据见 `V2/05_TEST_REPORT.md`。已完成真实文字模型、生产浏览器和本地SMTP传输验收；外部通知送达、图片和Docker未新增验收。自动巡检默认关闭，需用户确认配置并保持HTTP服务运行；MCP单独启动不调度。不要向用户真实药箱写测试数据。

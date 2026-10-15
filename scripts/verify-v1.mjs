@@ -163,9 +163,11 @@ try {
   const password = 'temporary-v1-verification';
   await start({ AUTH_PASSWORD_HASH: await argon2.hash(password) });
   await call('/inventory/history', { status: 401 }); await call('/health');
+  await call('/patrol/tasks', { status: 401 });
   const login = await call('/auth/login', { method: 'POST', body: { password } });
   const cookie = login.response.headers.get('set-cookie').split(';')[0];
   await call('/inventory/history', { headers: { Cookie: cookie } });
+  await call('/patrol/tasks', { headers: { Cookie: cookie } });
   pass('inventory endpoints respect authentication and public health check');
 
   const reportIndex = process.argv.indexOf('--report');

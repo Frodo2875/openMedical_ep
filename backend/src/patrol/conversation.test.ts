@@ -51,3 +51,9 @@ it('previews automatic schedule configuration rather than just running an inspec
   const r = interpretPatrol(db, '开启自动巡检，设置为每天9点');
   expect(r.kind).toBe('preview'); if (r.kind === 'preview') expect(r.preview.actions[0]).toMatchObject({ kind: 'config', config: { enabled: true, frequency: 'daily', hour: 9 } });
 });
+it('replays the same conversational inspection without duplicating reports', () => {
+  const a = interpretPatrol(db, '帮我巡检药箱', undefined, 'chat-inspection-retry-01');
+  const b = interpretPatrol(db, '帮我巡检药箱', undefined, 'chat-inspection-retry-01');
+  expect(a.kind).toBe('report'); expect(b.kind).toBe('report');
+  if (a.kind === 'report' && b.kind === 'report') expect(a.report.id).toBe(b.report.id);
+});

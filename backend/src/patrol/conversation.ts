@@ -13,6 +13,10 @@ export type PatrolConversation =
   | { kind: 'preview'; message: string; preview: ReturnType<typeof previewMaintenance> }
   | { kind: 'clarify'; message: string; candidates: ReturnType<typeof batchCandidates>; canUseModel?: boolean };
 const clarify = (message: string, candidates: ReturnType<typeof batchCandidates> = [], canUseModel = false): PatrolConversation => ({ kind: 'clarify', message, candidates, canUseModel });
+function inspectAgent(db: SqliteDatabase, key?: string) {
+  if (key !== undefined && (typeof key !== 'string' || !/^[a-zA-Z0-9_-]{8,128}$/.test(key))) throw new InventoryError('巡检请求标识无效');
+  return inspect(db, 'agent', new Date(), key ? `agent:${key}` : undefined);
+}
 const proposed = (db: SqliteDatabase, actions: MaintenanceAction[], key?: string, followup?: TaskFilter): PatrolConversation => ({ kind: 'preview', message: '尚未执行维护，请核对完整计划并确认。', preview: previewMaintenance(db, actions, key, followup) });
 function taskFilter(text: string): TaskFilter {
   const type = /缺少有效期|缺有效期|有效期未知|有效期缺失/.test(text) ? 'expiry_unknown' : /临期|快过期|即将过期/.test(text) ? 'expiring'
@@ -40,7 +44,7 @@ export function interpretPatrol(db: SqliteDatabase, raw: unknown, medicineId?: n
   if (/待清理|待整理/.test(text) && /标记|标为|设为/.test(text)) {
     if (!/过期/.test(text) && candidates.length !== 1) return clarify('请明确具体批次或“已过期药品”，不会自动删除或扣减。', candidates);
     if (named.length > 1 && !chosen) return clarify('同名药品有多个批次，请选择。', named);
-    inspect(db, 'agent');
+    inspectAgent(db, requestKey);
     const followup = /再|然后/.test(text) && /缺.*有效期/.test(text) ? { type: 'expiry_unknown', status: 'active' } : undefined;
     return cleanup(db, requestKey, followup, candidates.length === 1 ? candidates[0].id : undefined);
   }
@@ -49,7 +53,8 @@ export function interpretPatrol(db: SqliteDatabase, raw: unknown, medicineId?: n
     const status = /已解决/.test(text) ? 'resolved' : /暂不处理|暂缓/.test(text) ? 'deferred' : /待核实/.test(text) ? 'verify' : 'pending';
     return proposed(db, [{ kind: 'task_status', taskId, status }], requestKey);
   }
-  const field = /有效期|到期/.test(text) && /更新|补充|填|改为|改成|设为|有效期是/.test(text) ? 'expires_at'
+  const querying = /哪些|找出|找一下|挑出|列出|筛|查询|查看/.test(text);
+  const field = !querying && /有效期|到期/.test(text) && /更新|补充|填|改为|改成|设为|有效期是/.test(text) ? 'expires_at'
     : /规格/.test(text) && /更新|补充|填|改为|改成|设为/.test(text) ? 'spec' : /位置/.test(text) && /更新|改为|改成|设为/.test(text) ? 'location' : undefined;
   if (field) {
     if (candidates.length !== 1) return clarify('请明确要补充信息的药品批次。', candidates);
@@ -76,10 +81,10 @@ export function interpretPatrol(db: SqliteDatabase, raw: unknown, medicineId?: n
     config.enabled = !/关闭|停用/.test(text);
     return proposed(db, [{ kind: 'config', config }], requestKey);
   }
-  if (/全面|巡检|检查.*药箱|药箱.*检查|体检/.test(text)) return { kind: 'report', message: '已按确定性规则完成巡检，药品及库存未修改。', report: inspect(db, 'agent') };
+  if (/全面|巡检|检查.*药箱|药箱.*检查|体检/.test(text)) return { kind: 'report', message: '已按确定性规则完成巡检，药品及库存未修改。', report: inspectAgent(db, requestKey) };
   if (/哪些|查看|查询|列出|列一下|检查一下/.test(text) && /过期|临期|信息|库存不足|低库存|重复|有效期|任务|问题/.test(text)) {
     if (candidates.length > 1) return clarify('请明确要查询的同名批次。', candidates);
-    inspect(db, 'agent');
+    inspectAgent(db, requestKey);
     const mixed = /库存不足|低库存/.test(text) && /信息|资料|字段/.test(text);
     const filter = { ...taskFilter(text), ...(mixed ? { type: undefined } : {}), ...(candidates.length === 1 ? { medicineId: candidates[0].id } : {}) };
     const tasks = listTasks(db, filter).filter(t => !mixed || ['low_stock', 'missing_information', 'expiry_unknown'].includes(t.type));
@@ -92,10 +97,10 @@ export function interpretPatrol(db: SqliteDatabase, raw: unknown, medicineId?: n
 export function modelPatrolProposal(db: SqliteDatabase, raw: string, value: unknown, medicineId?: number, key?: string): PatrolConversation {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return clarify('模型没有返回可核验的巡检意图，请补充说明。');
   const p = value as Record<string, unknown>;
-  if (p.intent === 'inspect') return { kind: 'report', message: '已执行实际规则巡检，库存未修改。', report: inspect(db, 'agent') };
+  if (p.intent === 'inspect') return { kind: 'report', message: '已执行实际规则巡检，库存未修改。', report: inspectAgent(db, key) };
   if (p.intent === 'reports') return { kind: 'reports', message: '已读取实际报告。', reports: listReports(db) };
   if (p.intent === 'tasks') {
-    inspect(db, 'agent'); const input = p.filter && typeof p.filter === 'object' ? p.filter as TaskFilter : {};
+    inspectAgent(db, key); const input = p.filter && typeof p.filter === 'object' ? p.filter as TaskFilter : {};
     const named = batchCandidates(db, raw);
     if (named.length > 1 && !medicineId) return clarify('请先选择要查询的药品批次。', named);
     const filter = { type: input.type, status: input.status || 'active', ...(medicineId || named.length === 1 ? { medicineId: medicineId || named[0].id } : {}) };
@@ -105,7 +110,7 @@ export function modelPatrolProposal(db: SqliteDatabase, raw: string, value: unkn
     if (!/过期/.test(raw) || !/待清理|待整理/.test(raw) || !/标|设|置|放入|归入|列入|登记为/.test(raw)) return clarify('请明确要标记待清理的已过期批次，不会自动删除。');
     const named = batchCandidates(db, raw);
     if (named.length > 1 && !medicineId) return clarify('请先选择要标记的药品批次。', named);
-    inspect(db, 'agent'); return cleanup(db, key, /缺.*有效期/.test(raw) ? { type: 'expiry_unknown', status: 'active' } : undefined, medicineId || (named.length === 1 ? named[0].id : undefined));
+    inspectAgent(db, key); return cleanup(db, key, /缺.*有效期/.test(raw) ? { type: 'expiry_unknown', status: 'active' } : undefined, medicineId || (named.length === 1 ? named[0].id : undefined));
   }
   const name = typeof p.medicineName === 'string' ? p.medicineName : '';
   if (name && !raw.includes(name)) return clarify('模型药品名称不在原文，请明确批次。');

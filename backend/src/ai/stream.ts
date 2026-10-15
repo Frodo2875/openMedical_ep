@@ -5,7 +5,7 @@ import { fetchStream, getStreamChunkText, readAiErrorDetail } from './client';
 import type { ChatMessage } from './types';
 
 const SSE_HEADERS = {
-  'Content-Type': 'text/event-stream',
+  'Content-Type': 'text/event-stream; charset=utf-8',
   'Cache-Control': 'no-cache',
   Connection: 'keep-alive',
 } as const;

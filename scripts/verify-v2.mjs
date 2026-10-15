@@ -117,10 +117,14 @@ try {
   await page.getByRole('button', { name: '取消维护', exact: true }).click(); assert.equal((await api('/medicines/2')).data.expires_at, '');
   await page.getByRole('button', { name: '预览信息维护', exact: true }).click(); await page.getByLabel('巡检维护预览').waitFor();
   const confirm = async () => { await page.getByRole('button', { name: '确认执行维护', exact: true }).click(); await page.getByRole('status').filter({ hasText: '维护已提交' }).waitFor(); };
-  await confirm(); assert.equal((await api('/medicines/2')).data.expires_at, '2099-08-31');
+  const repairHistory = (await api('/inventory/history?medicineId=2')).data.total;
+  await page.route('**/api/patrol/commit', async route => { await route.fetch(); await route.abort('failed'); }, { times: 1 });
+  await page.getByRole('button', { name: '确认执行维护', exact: true }).click(); await page.getByRole('alert').waitFor();
+  assert.equal((await api('/medicines/2')).data.expires_at, '2099-08-31');
+  await confirm(); assert.equal((await api('/inventory/history?medicineId=2')).data.total, repairHistory + 1);
   assert.equal((await api('/patrol/tasks?medicineId=2')).data[0].status, 'resolved');
   assert.equal((await api('/inventory/history?medicineId=2')).data.entries[0].type, 'metadata');
-  pass('browser information repair requires confirmation, cancellation is safe, V1 records metadata and task closes automatically');
+  pass('browser repair confirms, cancels safely and replays a lost commit response once; V1 metadata and automatic task closure agree');
   const expiredCard = page.getByLabel(`维护任务 ${expired.id}`, { exact: true });
   await expiredCard.getByRole('button', { name: '核验解决', exact: true }).click(); await page.getByRole('alert').filter({ hasText: '尚未解决' }).waitFor();
   assert.equal((await api('/patrol/tasks?type=expired')).data[0].status, 'pending');
@@ -172,7 +176,7 @@ try {
     pass('real model through mobile browser only proposes explicit field repair, confirms and records actual result');
     const fixtures = JSON.parse(await readFile(path.join(root, '.docs/DevelopingFiles/V2/fixtures/real-model-cases.json'), 'utf8'));
     const headers = { 'X-AI-Api-Key': ai.AI_API_KEY, 'X-AI-Base-Url': ai.AI_BASE_URL, 'X-AI-Model': ai.AI_MODEL };
-    for (const fixture of fixtures) {
+    for (const fixture of process.argv.includes('--skip-model-cases') ? [] : fixtures) {
       const before = (await api('/inventory/history')).data.total;
       const result = await api('/patrol/ai-chat', { text: fixture.text }, { headers });
       assert.equal(result.parser, 'model', fixture.text); assert.equal(result.data.kind, fixture.kind, `${fixture.text}: ${result.data.message}`);
@@ -181,7 +185,28 @@ try {
       assert.equal((await api('/inventory/history')).data.total, before);
       modelCases.push({ ...fixture, parser: result.parser, status: 'passed' }); console.log(`PASS real V2 model case ${modelCases.length}`);
     }
-    pass('30 predeclared real-model inspection/query/maintenance cases meet expectations without unconfirmed medicine writes');
+    if (modelCases.length === 30) pass('30 predeclared real-model inspection/query/maintenance cases meet expectations without unconfirmed medicine writes');
+    await page.getByRole('button', { name: 'AI 检索', exact: true }).click();
+    await page.getByPlaceholder('问问药箱里有什么，或直接描述症状').fill('按药品名称查找阿莫西林，列出药箱内的记录');
+    const originalResponse = page.waitForResponse(r => r.url().endsWith('/ai/query-stream') && r.request().method() === 'POST', { timeout: 90000 });
+    await page.getByRole('button', { name: '发送问题', exact: true }).click();
+    const original = await originalResponse; await original.finished();
+    const events = (await original.text()).split('\n').filter(line => line.startsWith('data:')).map(line => JSON.parse(line.slice(5).trim()));
+    await writeFile(path.join(output, 'original-query-events.json'), JSON.stringify(events, null, 2));
+    const done = events.find(event => event.type === 'done');
+    assert.ok(done?.medicines?.some(m => m.id === 2 && m.name === '阿莫西林'), `Actual query events: ${JSON.stringify(events.filter(e => e.type !== 'text'))}`);
+    assert.ok(!events.some(event => event.type === 'error'));
+    pass('original browser AI streaming search uses the real model and returns the actual requested medicine');
+    await page.getByRole('button', { name: '库存对话', exact: true }).click();
+    await page.getByLabel('库存指令', { exact: true }).fill('阿莫西林出库1粒，原因是转移');
+    await page.getByRole('button', { name: '解析库存指令', exact: true }).click(); await page.getByLabel('库存操作预览', { exact: true }).waitFor();
+    await page.getByRole('button', { name: '确认执行', exact: true }).click();
+    await page.getByRole('status').filter({ hasText: '本次操作后库存：19粒' }).waitFor();
+    await page.getByLabel('库存指令', { exact: true }).fill('刚才阿莫西林多扣了一粒，帮我改回来');
+    await page.getByRole('button', { name: '解析库存指令', exact: true }).click(); await page.getByLabel('更正关联的原操作').waitFor();
+    await page.getByRole('button', { name: '确认执行', exact: true }).click(); await page.getByRole('status').filter({ hasText: '本次操作后库存：20粒' }).waitFor();
+    assert.equal((await api('/medicines/2')).data.quantity, '20粒');
+    pass('V1 inventory conversation still commits and compensates with linked history through the actual browser');
   } else {
     await page.getByLabel('巡检维护指令').fill('批次2补充有效期为2099-12-31');
     await page.getByRole('button', { name: '发送巡检指令', exact: true }).click(); await page.getByLabel('巡检维护预览').waitFor();
@@ -193,9 +218,18 @@ try {
   }
   const beforeTasks = (await api('/patrol/tasks')).data.length, beforeReports = (await api('/patrol/reports')).data.total;
   await stop(); await start();
+  await new Promise(resolve => setTimeout(resolve, 2200));
   assert.equal((await api('/patrol/tasks')).data.length, beforeTasks); assert.ok((await api('/patrol/reports')).data.total >= beforeReports);
   await until(async () => (await api('/patrol/reports')).data.entries.some(x => x.source === 'scheduled'), 'Scheduler did not survive restart');
   pass('production restart preserves reports, task states and confirmed maintenance');
+  if (notifications) {
+    await until(async () => { const rows = (await api('/patrol/deliveries')).data; return rows.length === 9 && rows.every(x => x.status !== 'sending'); }, 'Pending local SMTP delivery did not complete');
+    const attempts = smtpAttempts; assert.equal(attempts, 9);
+    await stop(); await start(); await new Promise(resolve => setTimeout(resolve, 2200));
+    assert.equal(smtpAttempts, attempts);
+    assert.equal((await api('/patrol/deliveries')).data.length, 9);
+    pass('local SMTP delivery claims survive real process restart without duplicate sends or reminders for resolved tasks');
+  }
   assert.deepEqual(errors, []); pass('no uncaught browser JavaScript errors');
   await writeFile(path.join(output, 'results.json'), JSON.stringify({ verifiedAt: new Date().toISOString(), browser: await browser.version(), checks, modelCases,
     realModel: real ? { tested: true, model: ai.AI_MODEL } : { tested: false }, localSmtp: { enabled: notifications, attempts: smtpAttempts, externalRecipients: false },

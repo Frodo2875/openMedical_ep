@@ -38,6 +38,8 @@ patrolRouter.post('/ai-chat', async c => {
 intent可选inspect全面巡检、reports历史报告、tasks查询维护任务、edit补齐字段、cleanup将已过期药品标记待清理、clarify追问。
 tasks返回filter，type可选expired/expiring/expiry_unknown/low_stock/missing_information/duplicate，status可选active/pending/verify/resolved/deferred；不返回数据库ID。
 edit返回medicineName（原文药名，不添加剂型）和patch，仅expires_at(YYYY-MM-DD)、spec、location、notes；字段值必须原文明确，不推测日期/规格；不确定返回clarify。
+严格使用上述intent枚举：用户要求将包装上的明确到期日记入已有药品台账时，intent必须为edit，不使用update、add或maintenance等其他名称。只生成待确认方案，不自行执行。
+例如“阿莫西林包装写2028-12-31到期，请录进去”返回{"intent":"edit","medicineName":"阿莫西林","patch":{"expires_at":"2028-12-31"}}。
 cleanup只在用户明确要求标记待清理时返回；仅查询不能修改。多步骤维护或含歧义的任务返回clarify。` }, { role: 'user', content: b.text }]);
   return c.json({ data: modelPatrolProposal(getDb(), b.text, parsed, b.medicineId, b.requestKey), parser: 'model' });
 });

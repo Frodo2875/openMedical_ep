@@ -423,7 +423,7 @@ aiRouter.post('/query-stream', async (c) => {
 
       return new Response(sseStream, {
         headers: {
-          'Content-Type': 'text/event-stream',
+          'Content-Type': 'text/event-stream; charset=utf-8',
           'Cache-Control': 'no-cache',
           Connection: 'keep-alive',
         },
@@ -575,7 +575,7 @@ aiRouter.post('/query-stream', async (c) => {
 
     return new Response(sseStream, {
       headers: {
-        'Content-Type': 'text/event-stream',
+        'Content-Type': 'text/event-stream; charset=utf-8',
         'Cache-Control': 'no-cache',
         Connection: 'keep-alive',
       },

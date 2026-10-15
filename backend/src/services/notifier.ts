@@ -77,7 +77,8 @@ export async function sendPatrolMessage(db: SqliteDatabase, channelType: string,
   const sender = senders[channelType];
   if (!channel || !sender) throw new Error('巡检提醒渠道未启用或不存在');
   const body = sender.format === 'html' ? message.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>') : message;
-  await sender.send(JSON.parse(channel.config), body);
+  if (channelType === 'email') await email.sendEmail(JSON.parse(channel.config), '药箱巡检维护提醒 — OpenMedKit', wrapEmailHtml(body));
+  else await sender.send(JSON.parse(channel.config), body);
 }
 
 // ---------------------------------------------------------------------------

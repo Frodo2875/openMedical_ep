@@ -4,13 +4,15 @@
 
 适用范围：当前仓库的后续需求分析、搜索、方案、开发、测试与交付。
 
-需求入口：[V1 需求文档](../expanding/v1_requirements.md)。
+需求入口：[V1需求](../expanding/v1_requirements.md)、[V2需求](../expanding/v2_requirements.md)。
 
 环境补充说明：[LOCAL_SETUP.md](../../LOCAL_SETUP.md)。
 
 ## 1. 当前阶段和文档分工
 
 原版基线已冻结。V1 已按照用户授权完成分阶段设计、前后端开发和本地验收，结果见 [V1总结](06_V1_SUMMARY.md) 和 [验收报告](05_V1_TEST_REPORT.md)。后续任务继续遵守本规则，并记录实际验证范围。
+
+V2已按用户明确授权增量开发，见[V2总结](V2/06_SUMMARY.md)、[测试报告](V2/05_TEST_REPORT.md)和[运行手册](V2/07_RUNBOOK.md)。当前开发分支 `develop/proactive-patrol-v2`；V1固定恢复标签 `v1-verified-2026-10-15` 指向 `b048805`。第4节V1范围约束保留其历史含义，不阻止已授权的V2巡检、任务和维护范围；数据保护、确认、幂等、流水及分阶段验收约束继续适用。
 
 - `.docs/expanding/`：用户提出的业务方向与需求，作为业务依据。现有 V1 需求文档保留原文；发现歧义时在分析文档记录，不擅自更改需求。
 - `.docs/DevelopingFiles/`：源码分析、资料来源、设计、任务计划、开发记录和测试报告。
@@ -32,7 +34,7 @@
 | V1 开发主分支 | `develop/inventory-history-v1` |
 | 本地备份目录 | `tmp/baselines/baseline-original-2026-10-15/` |
 
-原版基线分支和标签保留作为恢复点，日常开发不向其提交，不移动或覆盖标签。`main` 保留上游状态；二次开发在 V1 分支或其任务分支进行。
+原版基线分支和标签保留作为恢复点，日常开发不向其提交，不移动或覆盖标签。`main` 保留上游状态；当前二次开发在V2分支或其任务分支进行。
 
 冻结前于 2026-10-15 验证：`npm test` 后端 232 项、前端 37 项，共 269 项全部通过；`npm run build` 成功。测试总数后续可随新增用例增加，不能通过删除或跳过原有用例维持通过。
 
@@ -49,6 +51,8 @@
 5. 在 `03_V1_PLAN.md` 按 V1-01 至 V1-10 拆解任务与验收用例；优先完成 P0，明确 P1、P2 的范围和依赖。
 6. 在用户已授权实现的范围内按小任务开发，每项记录修改目的、涉及文件、数据库变化、验证结果和提交编号。
 7. 在 `05_V1_TEST_REPORT.md` 汇总真实结果和限制；只有实际完成且验证通过的功能才能标记完成。
+
+上述V1文件名是已完成示例。V2及后续版本在对应版本子目录中建立 `01_ANALYSIS.md`、`02_DESIGN.md`、`03_PLAN.md`、`04_CHANGELOG.md`、`05_TEST_REPORT.md`、`06_SUMMARY.md`、`07_RUNBOOK.md`，使用该版本需求编号；上一阶段通过后才进入下一阶段。不要将新版本证据覆盖到历史V1报告。
 
 每份方案应能回答：解决哪个需求、复用了什么、改动什么、如何验证、如何恢复。未进行的测试写“未验证”，未开发的功能写“待实现”。
 
@@ -104,7 +108,7 @@ V1 至少验证：
 ```bash
 git status --short --branch
 git log -5 --oneline --decorate
-git switch develop/inventory-history-v1
+git switch develop/proactive-patrol-v2
 # 有具体开发任务时再创建任务分支，例如：
 git switch -c feature/v1-inventory-ledger
 ```
@@ -291,7 +295,7 @@ git clone --branch baseline/original-2026-10-15 tmp/baselines/baseline-original-
 ## 10. 已知限制与待验收项
 
 - 原版冻结时未验证真实模型；V1现已使用用户配置的本机 `.env.local` 完成分轮真实文字模型与页面验收，证据和限制见 `09_V1_REAL_MODEL_ACCEPTANCE.md`。图片能力仍未覆盖，不能从文字验收推断。
-- 通知渠道的实际送达需要相应测试账号和凭据；现有通知测试并非完整的每日调度真实送达测试。
+- V2已验证真实HTTP进程启动调度和原有邮件发送器至本地SMTP接收端的传输、失败隔离和去重，没有验证外部邮箱或其他平台实际送达。
 - 既有代理实现未应用 README 中的 `NO_PROXY` 规则，应在相关任务中处理并验证。
 - 上次安装时 npm 审计报告 31 项漏洞，含 3 项严重；升级是后续独立任务，不在本轮执行强制升级。
 - `.dockerignore` 尚未排除本机 `.conda`、`.npm-cache` 等目录，Docker 验收前应审查构建上下文。

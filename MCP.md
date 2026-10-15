@@ -2,6 +2,8 @@
 
 # MCP Server 使用指南
 
+V2在原13个工具上新增6个巡检工具：`inspect_medkit`、`patrol_reports`、`maintenance_tasks`、`preview_maintenance`、`commit_maintenance`、`patrol_conversation`。维护遵守预览确认与V1流水规则；MCP独立运行不启动自动巡检定时器，调度由HTTP服务提供。详见[V2运行手册](.docs/DevelopingFiles/V2/07_RUNBOOK.md)。
+
 > 本仓库 V1 的写工具已增加预览确认：首次调用 add/update/delete 不直接写库，先展示预览，获得用户确认后提交。新增库存对话、历史、预览和提交工具，完整协议见 [V1运行手册](.docs/DevelopingFiles/07_V1_RUNBOOK.md)。下文原工具示例的业务含义保留，执行时应增加确认步骤。
 
 OpenMedKit 内置了一个 [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) 服务器，通过 stdio 传输协议暴露药箱的增删改查操作。任何支持 MCP 的 AI 客户端（Claude Code、Cursor、Claude Desktop、OpenClaw 等）都可以直接调用这些 tool 来管理你的家庭药箱数据，无需打开网页。

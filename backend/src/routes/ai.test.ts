@@ -254,6 +254,17 @@ describe('POST /api/ai/parse-image', () => {
 });
 
 describe('streaming connection failures', () => {
+  it('declares UTF-8 and preserves Chinese in successful streaming results', async () => {
+    const { fetchStream, getStreamChunkText } = await import('../ai/client');
+    vi.mocked(fetchStream).mockResolvedValueOnce(new Response('data: content\n\ndata: [DONE]\n\n'));
+    vi.mocked(getStreamChunkText).mockReturnValueOnce('{"name":"布洛芬","spec":"300mg"}');
+    const res = await createApp().request('/api/ai/parse-stream', {
+      method: 'POST', headers: AI_HEADERS, body: JSON.stringify({ text: '布洛芬300mg' }),
+    });
+    expect(res.headers.get('content-type')).toContain('charset=utf-8');
+    expect(await res.text()).toContain('布洛芬');
+  });
+
   it.each([
     ['/parse-stream', { text: '布洛芬 300mg' }],
     ['/parse-batch-stream', { text: '布洛芬 300mg\n维生素C' }],

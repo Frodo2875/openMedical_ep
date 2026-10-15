@@ -69,6 +69,8 @@ Open MedKit 让你用**一句话**把药品录入药箱，用**一句话**从药
 
 本仓库的 V1 二次开发新增库存流水、预览确认、批次追溯、补偿更正、CSV 导出和库存对话。入口为“库存对话”或“药品详情 → 库存历史与调整”。明确指令可离线解析。
 
+V2新增“药箱巡检”工作台：确定性异常检查、维护任务、写后核验、巡检历史/CSV、对话维护，以及可配置的每日/每周巡检与提醒去重。所有维护先预览再确认，自动巡检默认关闭；启用后需保持后端运行。[V2总结与验收](.docs/DevelopingFiles/V2/06_SUMMARY.md) · [V2运行手册](.docs/DevelopingFiles/V2/07_RUNBOOK.md)。
+
 开发与验收见 [.docs/DevelopingFiles](.docs/DevelopingFiles/README.md)，启动、Demo和迁移见 [V1运行手册](.docs/DevelopingFiles/07_V1_RUNBOOK.md)。首次使用真实药箱前先备份；旧 HTTP/MCP 写客户端需要适配确认协议。
 
 | 层 | 技术 |
