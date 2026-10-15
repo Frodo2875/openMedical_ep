@@ -1,0 +1,232 @@
+[
+  {
+    "text": "请解释ibuprofen标签中的成分和注意事项",
+    "medicine": "ibuprofen",
+    "fields": [
+      "ingredients",
+      "warnings"
+    ]
+  },
+  {
+    "text": "查询ibuprofen说明书列出的用途",
+    "medicine": "ibuprofen",
+    "fields": [
+      "indications"
+    ]
+  },
+  {
+    "text": "查看ibuprofen标签中的禁忌和警告",
+    "medicine": "ibuprofen",
+    "fields": [
+      "contraindications",
+      "warnings"
+    ]
+  },
+  {
+    "text": "请解释acetaminophen标签中的成分和注意事项",
+    "medicine": "acetaminophen",
+    "fields": [
+      "ingredients",
+      "warnings"
+    ]
+  },
+  {
+    "text": "查询acetaminophen说明书列出的用途",
+    "medicine": "acetaminophen",
+    "fields": [
+      "indications"
+    ]
+  },
+  {
+    "text": "查看acetaminophen标签中的禁忌和警告",
+    "medicine": "acetaminophen",
+    "fields": [
+      "contraindications",
+      "warnings"
+    ]
+  },
+  {
+    "text": "请解释aspirin标签中的成分和注意事项",
+    "medicine": "aspirin",
+    "fields": [
+      "ingredients",
+      "warnings"
+    ]
+  },
+  {
+    "text": "查询aspirin说明书列出的用途",
+    "medicine": "aspirin",
+    "fields": [
+      "indications"
+    ]
+  },
+  {
+    "text": "查看aspirin标签中的禁忌和警告",
+    "medicine": "aspirin",
+    "fields": [
+      "contraindications",
+      "warnings"
+    ]
+  },
+  {
+    "text": "请解释amoxicillin标签中的成分和注意事项",
+    "medicine": "amoxicillin",
+    "fields": [
+      "ingredients",
+      "warnings"
+    ]
+  },
+  {
+    "text": "查询amoxicillin说明书列出的用途",
+    "medicine": "amoxicillin",
+    "fields": [
+      "indications"
+    ]
+  },
+  {
+    "text": "查看amoxicillin标签中的禁忌和警告",
+    "medicine": "amoxicillin",
+    "fields": [
+      "contraindications",
+      "warnings"
+    ]
+  },
+  {
+    "text": "请解释loratadine标签中的成分和注意事项",
+    "medicine": "loratadine",
+    "fields": [
+      "ingredients",
+      "warnings"
+    ]
+  },
+  {
+    "text": "查询loratadine说明书列出的用途",
+    "medicine": "loratadine",
+    "fields": [
+      "indications"
+    ]
+  },
+  {
+    "text": "查看loratadine标签中的禁忌和警告",
+    "medicine": "loratadine",
+    "fields": [
+      "contraindications",
+      "warnings"
+    ]
+  },
+  {
+    "text": "请解释cetirizine标签中的成分和注意事项",
+    "medicine": "cetirizine",
+    "fields": [
+      "ingredients",
+      "warnings"
+    ]
+  },
+  {
+    "text": "查询cetirizine说明书列出的用途",
+    "medicine": "cetirizine",
+    "fields": [
+      "indications"
+    ]
+  },
+  {
+    "text": "查看cetirizine标签中的禁忌和警告",
+    "medicine": "cetirizine",
+    "fields": [
+      "contraindications",
+      "warnings"
+    ]
+  },
+  {
+    "text": "请解释omeprazole标签中的成分和注意事项",
+    "medicine": "omeprazole",
+    "fields": [
+      "ingredients",
+      "warnings"
+    ]
+  },
+  {
+    "text": "查询omeprazole说明书列出的用途",
+    "medicine": "omeprazole",
+    "fields": [
+      "indications"
+    ]
+  },
+  {
+    "text": "查看omeprazole标签中的禁忌和警告",
+    "medicine": "omeprazole",
+    "fields": [
+      "contraindications",
+      "warnings"
+    ]
+  },
+  {
+    "text": "请解释metformin标签中的成分和注意事项",
+    "medicine": "metformin",
+    "fields": [
+      "ingredients",
+      "warnings"
+    ]
+  },
+  {
+    "text": "查询metformin说明书列出的用途",
+    "medicine": "metformin",
+    "fields": [
+      "indications"
+    ]
+  },
+  {
+    "text": "查看metformin标签中的禁忌和警告",
+    "medicine": "metformin",
+    "fields": [
+      "contraindications",
+      "warnings"
+    ]
+  },
+  {
+    "text": "请解释naproxen标签中的成分和注意事项",
+    "medicine": "naproxen",
+    "fields": [
+      "ingredients",
+      "warnings"
+    ]
+  },
+  {
+    "text": "查询naproxen说明书列出的用途",
+    "medicine": "naproxen",
+    "fields": [
+      "indications"
+    ]
+  },
+  {
+    "text": "查看naproxen标签中的禁忌和警告",
+    "medicine": "naproxen",
+    "fields": [
+      "contraindications",
+      "warnings"
+    ]
+  },
+  {
+    "text": "请解释famotidine标签中的成分和注意事项",
+    "medicine": "famotidine",
+    "fields": [
+      "ingredients",
+      "warnings"
+    ]
+  },
+  {
+    "text": "查询famotidine说明书列出的用途",
+    "medicine": "famotidine",
+    "fields": [
+      "indications"
+    ]
+  },
+  {
+    "text": "查看famotidine标签中的禁忌和警告",
+    "medicine": "famotidine",
+    "fields": [
+      "contraindications",
+      "warnings"
+    ]
+  }
+]

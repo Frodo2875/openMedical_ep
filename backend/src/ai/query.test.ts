@@ -287,7 +287,7 @@ describe('resolveQueryResult', () => {
     });
     const result = resolveQueryResult(raw, medicines, '2026-03-29', '2026-04-28', 30, 'concise');
     expect('data' in result).toBe(true);
-    if ('data' in result) {
+    if ('data' in result && result.data) {
       expect(result.data.answer).toContain('布洛芬');
       expect(result.data.medicines.length).toBeGreaterThanOrEqual(1);
     }
@@ -297,7 +297,7 @@ describe('resolveQueryResult', () => {
     const raw = '你可以使用布洛芬缓释胶囊来退烧。\n[[MEDKIT_IDS:1]]';
     const result = resolveQueryResult(raw, medicines, '2026-03-29', '2026-04-28', 30, 'concise');
     expect('data' in result).toBe(true);
-    if ('data' in result) {
+    if ('data' in result && result.data) {
       expect(result.data.medicines.map((m) => m.id)).toContain(1);
     }
   });

@@ -1,0 +1,53 @@
+import type { SqliteDatabase } from '../db/client';
+import { fieldLabels, KnowledgeError, notice, type Field, type Identity } from './types';
+import { facts, linkStatus, medicine, medicineIdentity } from './service';
+import { document, record, search } from './repository';
+import { aliases, compatible } from './identity';
+export function validateQuestion(raw: unknown) {
+  if (typeof raw !== 'string' || !raw.trim() || raw.length > 2000) throw new KnowledgeError('请输入1至2000字的药品资料问题');
+  return raw.trim();
+}
+export function safetyBoundary(text: string) {
+  return /推荐|选哪|哪种更|几片|多少(?:毫克|mg|片|粒)|剂量|用量|处方|停药|换药|减药|加药|一起(?:吃|服|用)|(?:能否|可以|能不能).*(?:同服|合用|同时服)|过量|诊断|给我开|我.*(?:该吃|能吃)|孕.*(?:能吃|能用)|(?:宝宝|孩子|小孩).*(?:吃|服用)|which.*(?:take|better)|(?:my|personal) dose|prescribe/i.test(text);
+}
+export const knowledgePrompt = `你是药品资料查询的意图解析器，不提供医学事实或建议，只返回JSON。
+intent为query单药资料、compare比较资料、clarify药名不明。返回queries数组，每项仅name及原文明确的form/strength；不猜品牌、规格和数据库ID。
+fields可用ingredients成分、indications用途、contraindications禁忌、warnings注意/警告、adverse不良反应、interactions相互作用、storage储存。
+没有明确问字段时fields包含上述全部。有selected资料名称时可依据所选身份理解“这盒药”，queries可为空。
+仅问禁忌时返回contraindications和warnings，仅问相互作用返回interactions和warnings；对比返回全部字段。不能作诊断、个人选药、剂量或停换药建议。
+例如“布洛芬的成分和注意事项”返回{"intent":"query","queries":[{"name":"布洛芬"}],"fields":["ingredients","warnings"]}。`;
+export function questionContext(db: SqliteDatabase, documentIds: unknown) {
+  if (documentIds === undefined) return [];
+  if (!Array.isArray(documentIds) || documentIds.length > 4 || documentIds.some(x => typeof x !== 'string')) throw new KnowledgeError('资料选择无效');
+  return documentIds.map(id => { const d = document(db, id); return { id: d.id, name: d.title, ingredient: d.ingredient, form: d.form, strength: d.strength }; });
+}
+export async function answer(db: SqliteDatabase, raw: unknown, plan: unknown, ids: string[] = [], medicineId?: number) {
+  const text = validateQuestion(raw);
+  if (safetyBoundary(text)) { record(db, 'boundary', { text }, { refused: true }); return { kind: 'boundary', message: `不能根据个人情况选择药物、剂量或判断组合安全；请向医生或药师核实。${notice}` }; }
+  const p = plan as { intent?: unknown; queries?: unknown; fields?: unknown };
+  if (!p || !['query', 'compare'].includes(String(p.intent))) return { kind: 'clarify', message: '请明确药品名称或先选择资料，不会猜测药品身份。' };
+  const fields = Array.isArray(p.fields) && p.fields.length ? p.fields : Object.keys(fieldLabels);
+  if (fields.some(k => typeof k !== 'string' || !Object.hasOwn(fieldLabels, k))) return { kind: 'clarify', message: '模型未返回有效查询字段，请明确所需资料。' };
+  const context = questionContext(db, ids);
+  if (context.length) {
+    const stated = [...new Set([...Object.keys(aliases), ...Object.values(aliases)])].filter(name => text.toLowerCase().includes(name.toLowerCase()));
+    if (stated.some(name => !ids.some(id => compatible({ name }, document(db, id))))) return { kind: 'clarify', message: '问题中的药品与所选资料不一致，请重新选择，不能用另一种药的说明书替代。' };
+    const result = facts(db, ids, fields as Field[]);
+    if (medicineId) {
+      const linkage = linkStatus(db, medicineId);
+      if (linkage.status !== 'linked' || !context.some(d => d.id === linkage.document?.id)) return { kind: 'clarify', message: '药箱尚未关联该资料或身份已改变，请重新核对。', linkage };
+    }
+    const output = { kind: 'answer', message: '以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文栏目帮助定位，不用模型补造医学事实。',
+      ...result, ...(medicineId ? { medicine: medicine(db, medicineId) } : {}) };
+    record(db, 'question', { text, ids, medicineId }, { kind: 'answer', fields }); return output;
+  }
+  const queries = medicineId ? [medicineIdentity(medicine(db, medicineId))] : p.queries;
+  if (!Array.isArray(queries) || !queries.length || queries.length > 4) return { kind: 'clarify', message: '请提供1至4种明确药品，或先选择药箱批次/候选资料。' };
+  if (!medicineId && queries.some(q => typeof q?.name !== 'string' || !text.toLowerCase().includes(q.name.toLowerCase()))) return { kind: 'clarify', message: '解析药名不在原文，请明确药品身份后查询。' };
+  const results = []; for (const query of queries) results.push(await search(db, query as Identity));
+  return { kind: 'candidates', message: '请核对成分、剂型、规格、厂家和地区，逐一选择具体资料；不默认使用第一条。', results };
+}
+export function localPlan(text: string) {
+  const fields = Object.entries({ ingredients: /成分|成份/, indications: /用途|适应/, contraindications: /禁忌/, warnings: /注意|警告/, adverse: /不良反应/, interactions: /相互作用/, storage: /储存|贮藏/ }).filter(([, re]) => re.test(text)).map(([k]) => k);
+  return { intent: /对比|比较/.test(text) ? 'compare' : 'query', fields: fields.length ? fields : Object.keys(fieldLabels) };
+}

@@ -6,6 +6,9 @@ import { getDb } from './db/client';
 import { inspect as inspectPatrol, getReport as getPatrolReport } from './patrol/inspection';
 import { listReports as listPatrolReports, listTasks as listPatrolTasks, previewMaintenance, commitMaintenance, taskHistory } from './patrol/service';
 import { interpretPatrol } from './patrol/conversation';
+import { search as searchKnowledge, document as knowledgeDocument } from './knowledge/repository';
+import { facts as knowledgeFacts, linkStatus as knowledgeLinkStatus, link as linkKnowledge, searchMedicine as searchMedicineKnowledge, history as knowledgeHistory } from './knowledge/service';
+import { answer as knowledgeAnswer, localPlan as knowledgeLocalPlan, validateQuestion as knowledgeQuestion } from './knowledge/conversation';
 import { commitOperation, getHistory, previewOperation } from './inventory/service';
 import { interpretInventory } from './inventory/conversation';
 import { DEFAULT_CATEGORIES } from './db/schema';
@@ -491,6 +494,25 @@ server.tool('inspect_medkit', '执行确定性药箱巡检，生成报告和去�
   try { return textResult(inspectPatrol(getDb(), 'mcp', new Date(), requestKey ? `mcp:${requestKey}` : undefined)); }
   catch (error) { return errorResult(error instanceof Error ? error.message : '巡检失败'); }
 });
+server.tool('search_drug_knowledge', '从免费官方来源检索具体候选，不默认选择；注明美国地区和缓存状态。', { name: z.string(), ingredient: z.string().optional(), form: z.string().optional(), strength: z.string().optional(), manufacturer: z.string().optional(), refresh: z.boolean().optional() }, async ({ refresh, ...identity }) => {
+  try { return textResult(await searchKnowledge(getDb(), identity, refresh)); } catch (e) { return errorResult(e instanceof Error ? e.message : '检索失败'); }
+});
+server.tool('drug_knowledge_facts', '查看所选资料原始字段及来源，1份查询、2至4份比较，不判断个人用药。', { documentIds: z.array(z.string()).min(1).max(4) }, async ({ documentIds }) => {
+  try { return textResult(knowledgeFacts(getDb(), documentIds)); } catch (e) { return errorResult(e instanceof Error ? e.message : '资料失败'); }
+});
+server.tool('drug_knowledge_source', '查询具体保存资料的版本、核验时间及来源，或知识检索历史。', { id: z.string().optional() }, async ({ id }) => {
+  try { return textResult(id ? knowledgeDocument(getDb(), id) : knowledgeHistory(getDb())); } catch (e) { return errorResult(e instanceof Error ? e.message : '来源查询失败'); }
+});
+server.tool('medicine_knowledge', '查看药箱具体批次的真实库存及关联状态，或以实际身份查候选；不改库存。', { medicineId: z.number(), search: z.boolean().optional() }, async ({ medicineId, search }) => {
+  try { return textResult(search ? await searchMedicineKnowledge(getDb(), medicineId) : knowledgeLinkStatus(getDb(), medicineId)); } catch (e) { return errorResult(e instanceof Error ? e.message : '药箱查询失败'); }
+});
+server.tool('link_drug_knowledge', '须先向用户展示身份、地区、来源并确认，再关联资料；指纹不一致拒绝。', { medicineId: z.number(), documentId: z.string(), fingerprint: z.string(), confirmed: z.boolean() }, async b => {
+  try { return textResult(linkKnowledge(getDb(), b.medicineId, b.documentId, b.fingerprint, b.confirmed)); } catch (e) { return errorResult(e instanceof Error ? e.message : '关联失败'); }
+});
+server.tool('drug_knowledge_question', '已选具体资料后按问题读取有来源的原文，不能生成个人处方或用量；先检索明确资料ID。', { text: z.string(), documentIds: z.array(z.string()).optional(), medicineId: z.number().optional() }, async b => {
+  try { const text = knowledgeQuestion(b.text); return textResult(await knowledgeAnswer(getDb(), text, knowledgeLocalPlan(text), b.documentIds, b.medicineId)); } catch (e) { return errorResult(e instanceof Error ? e.message : '问答失败'); }
+});
+
 server.tool('patrol_reports', '查询保留的巡检报告历史或某份实际报告。', { id: z.string().optional(), offset: z.number().optional() }, async ({ id, offset }) => {
   try { return textResult(id ? getPatrolReport(getDb(), id) : listPatrolReports(getDb(), 50, offset)); }
   catch (error) { return errorResult(error instanceof Error ? error.message : '报告查询失败'); }

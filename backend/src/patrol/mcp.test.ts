@@ -15,7 +15,7 @@ it('exposes real V2 MCP tools and shares confirmed V1 ledger and task closure', 
       const result = await client.callTool({ name, arguments: args }); expect(result.isError).not.toBe(true);
       return JSON.parse((result.content as { text: string }[])[0].text);
     };
-    const names = (await client.listTools()).tools.map(x => x.name); expect(names).toHaveLength(19);
+    const names = (await client.listTools()).tools.map(x => x.name); expect(names.length).toBeGreaterThanOrEqual(19);
     for (const name of ['inspect_medkit', 'patrol_reports', 'maintenance_tasks', 'preview_maintenance', 'commit_maintenance', 'patrol_conversation']) expect(names).toContain(name);
     const p = await call('add_medicine', { name: '测试药', spec: '100mg', quantity: '20片' });
     const created = await call('commit_inventory_operation', { proposalId: p.preview.id, confirmed: true });

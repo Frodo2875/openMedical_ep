@@ -16,6 +16,7 @@ import { notificationsRouter } from './routes/notifications';
 import { settingsRouter } from './routes/settings';
 import { inventoryRouter } from './routes/inventory';
 import { patrolRouter } from './routes/patrol';
+import { knowledgeRouter } from './routes/knowledge';
 import { authMiddleware } from './middleware/auth';
 import { startNotificationScheduler } from './services/notifier';
 import { startPatrolScheduler } from './patrol/scheduler';
@@ -119,6 +120,7 @@ app.route('/api/notifications', notificationsRouter);
 app.route('/api/settings', settingsRouter);
 app.route('/api/inventory', inventoryRouter);
 app.route('/api/patrol', patrolRouter);
+app.route('/api/knowledge', knowledgeRouter);
 
 if (isProduction) {
   const frontendDist = getFrontendDistPath();
