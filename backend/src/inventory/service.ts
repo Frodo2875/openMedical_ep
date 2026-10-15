@@ -3,6 +3,8 @@ import type { SqliteDatabase } from '../db/client';
 import { initializeInventory, withInventoryContext } from './database';
 import { formatQuantity, InventoryError, normalizeUnit, readQuantity, toMilli, validateLegacyQuantity } from './quantity';
 import { getStoredTimezone } from '../utils/timezone';
+import { initializePatrol } from '../patrol/database';
+import { recheckAfterWrite } from '../patrol/reconcile';
 
 const fields = ['name', 'brand', 'name_en', 'spec', 'quantity', 'expires_at', 'category', 'usage_desc', 'location', 'notes'] as const;
 export type MedicineInput = Record<typeof fields[number], string>;
@@ -10,6 +12,7 @@ export type Command =
   | { type: 'create'; medicine: MedicineInput }
   | { type: 'edit'; medicineId: number; medicine: MedicineInput }
   | { type: 'delete'; medicineId: number; reason: string }
+  | { type: 'manage'; medicineId: number; status: 'normal' | 'pending_cleanup'; reason: string }
   | { type: 'import'; medicines: MedicineInput[] }
   | { type: 'stock'; medicineId: number; mode: 'inbound' | 'outbound' | 'set' | 'correction'; amount: string; unit: string; reason: string; relatedEntryId?: string };
 export interface Entry {
@@ -62,6 +65,10 @@ export function normalizeCommand(value: unknown): Command {
   const reason = text(input.reason);
   if (!reason) throw new InventoryError('请填写库存变动原因');
   if (input.type === 'delete') return { type: 'delete', medicineId, reason };
+  if (input.type === 'manage') {
+    if (!['normal', 'pending_cleanup'].includes(String(input.status))) throw new InventoryError('药品管理状态无效');
+    return { type: 'manage', medicineId, status: input.status as 'normal', reason };
+  }
   if (input.type !== 'stock' || !['inbound', 'outbound', 'set', 'correction'].includes(String(input.mode))) throw new InventoryError('库存操作类型无效');
   const amount = String(input.amount).trim();
   const milli = toMilli(amount);
@@ -101,6 +108,13 @@ function assess(db: SqliteDatabase, command: Command) {
   const common = { medicineId: medicine.id, medicineName: medicine.name, spec: medicine.spec || '', expiresAtDate: medicine.expires_at || '',
     before: medicine.quantity || '', warnings, expected };
   if (command.type === 'delete') return { ...common, after: null, summary: `删除批次：${medicine.name}；历史记录保留` };
+  if (command.type === 'manage') {
+    initializePatrol(db);
+    const row = db.prepare('SELECT status FROM medicine_maintenance WHERE medicine_id=?').get(medicine.id) as { status: string } | undefined;
+    const before = row?.status || 'normal';
+    if (before === command.status) throw new InventoryError('管理状态没有变化');
+    return { ...common, after: medicine.quantity || '', summary: `${medicine.name} 管理状态：${before === 'normal' ? '正常管理' : '待清理'} → ${command.status === 'normal' ? '正常管理' : '待清理'}；${command.reason}；库存不变` };
+  }
   if (command.type === 'edit') {
     const old = readQuantity(medicine.quantity);
     const next = readQuantity(command.medicine.quantity);
@@ -194,11 +208,22 @@ export function commitOperation(db: SqliteDatabase, id: string, confirmed: unkno
         return { imported, skipped: command.medicines.length - imported, errors: command.medicines.filter(row => !row.name).map(() => 'missing name') };
       }
       if (command.type === 'delete') { db.prepare('DELETE FROM medicines WHERE id=?').run(command.medicineId); return { deleted: true }; }
+      if (command.type === 'manage') {
+        const medicine = getBatch(db, command.medicineId), quantity = readQuantity(medicine.quantity);
+        db.prepare("INSERT INTO medicine_maintenance VALUES(?,?,?) ON CONFLICT(medicine_id) DO UPDATE SET status=excluded.status,updated_at=excluded.updated_at")
+          .run(medicine.id, command.status, new Date().toISOString());
+        db.prepare('UPDATE inventory_revisions SET version=version+1 WHERE medicine_id=?').run(medicine.id);
+        db.prepare(`INSERT INTO inventory_entries(id,medicine_id,medicine_name,brand,spec,expires_at,type,quantity_before,quantity_after,before_milli,after_milli,delta_milli,unit,reason,source,proposal_id)
+          VALUES(?,?,?,?,?,?,'metadata',?,?,?,?,0,?,?,?,?)`).run(randomUUID(), medicine.id, medicine.name, medicine.brand, medicine.spec, medicine.expires_at,
+          medicine.quantity, medicine.quantity, quantity?.milli ?? null, quantity?.milli ?? null, quantity?.unit || null, assessment.summary, proposal.source, id);
+        return { medicine };
+      }
       if (command.type === 'edit') {
         db.prepare(`UPDATE medicines SET ${fields.map(field => `${field}=?`).join(',')} WHERE id=?`).run(...fields.map(field => command.medicine[field] || null), command.medicineId);
       } else db.prepare('UPDATE medicines SET quantity=? WHERE id=?').run(assessment.after, command.medicineId);
       return { medicine: getBatch(db, command.medicineId) };
     });
+    recheckAfterWrite(db);
     const completed: OperationResult = { ...result, proposalId: id,
       entries: db.prepare('SELECT * FROM inventory_entries WHERE proposal_id=? ORDER BY rowid').all(id) as Entry[] };
     db.prepare('UPDATE inventory_proposals SET result_json=? WHERE id=?').run(JSON.stringify(completed), id);

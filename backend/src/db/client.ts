@@ -4,6 +4,7 @@ import Database from 'better-sqlite3';
 
 import { schema } from './schema';
 import { initializeInventory } from '../inventory/database';
+import { initializePatrol } from '../patrol/database';
 
 export type SqliteDatabase = Database.Database;
 
@@ -34,6 +35,7 @@ export function getDb(): SqliteDatabase {
   db.exec(schema);
   ensureMedicineColumns(db);
   initializeInventory(db, process.env.MEDKIT_ENTRY_POINT === 'mcp' ? 'mcp' : 'http');
+  initializePatrol(db);
 
   return db;
 }
