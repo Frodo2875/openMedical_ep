@@ -53,6 +53,7 @@ describe('inventory HTTP contract', () => {
     }, body: JSON.stringify({ text: '布洛芬库存添上二片' }) });
     expect(response.status).toBe(200);
     const body = await response.json();
+    expect(body.parser).toBe('model');
     expect(body.data.kind).toBe('preview'); expect(body.data.preview.after).toBe('22片');
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(db.prepare('SELECT quantity FROM medicines WHERE id=1').get()).toEqual({ quantity: '20片' });

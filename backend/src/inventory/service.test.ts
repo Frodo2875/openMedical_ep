@@ -78,6 +78,7 @@ describe('confirmed inventory transactions', () => {
   it('compensates partially, links history, and prevents over-correction', () => {
     const original = commitOperation(db, previewOperation(db, stock('2')).id, true).entries[0];
     const p = previewOperation(db, stock('1', 'correction', { relatedEntryId: original.id, reason: '多扣一片' }));
+    expect(p.originalEntry).toEqual(original);
     const result = commitOperation(db, p.id, true);
     expect(quantity()).toBe('19片');
     expect(result.entries[0].related_entry_id).toBe(original.id);

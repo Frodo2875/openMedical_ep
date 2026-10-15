@@ -8,6 +8,7 @@ export interface InventoryPreview {
   id: string; expiresAt: number; summary: string; before: string | null; after: string | null;
   medicineId?: number; medicineName?: string; spec?: string; expiresAtDate?: string; warnings: string[];
   command: Record<string, unknown>;
+  originalEntry?: InventoryEntry;
 }
 export interface InventoryResult { medicine?: Medicine; deleted?: boolean; imported?: number; proposalId: string; entries: InventoryEntry[] }
 export interface InventoryHistory { entries: InventoryEntry[]; total: number; limit: number; offset: number }

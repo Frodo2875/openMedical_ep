@@ -21,6 +21,7 @@ export interface Entry {
 export interface Preview {
   id: string; expiresAt: number; command: Command; summary: string; before: string | null; after: string | null;
   medicineId?: number; medicineName?: string; spec?: string; expiresAtDate?: string; warnings: string[];
+  originalEntry?: Entry;
 }
 const requireRecord = (value: unknown): Record<string, unknown> => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new InventoryError('操作参数格式无效');
@@ -113,6 +114,7 @@ function assess(db: SqliteDatabase, command: Command) {
   if (current?.unit && current.unit !== command.unit) throw new InventoryError(`单位不一致：当前为${current.unit}，不自动换算为${command.unit}`);
   const amount = toMilli(command.amount);
   let next: number;
+  let originalEntry: Entry | undefined;
   if (command.mode === 'set') next = amount;
   else if (command.mode === 'inbound') next = current!.milli + amount;
   else if (command.mode === 'outbound') next = current!.milli - amount;
@@ -124,13 +126,14 @@ function assess(db: SqliteDatabase, command: Command) {
     const corrected = db.prepare('SELECT coalesce(SUM(abs(delta_milli)),0) total FROM inventory_entries WHERE related_entry_id=?').get(original.id) as { total: number };
     if (amount + corrected.total > Math.abs(original.delta_milli)) throw new InventoryError('补偿数量超过原操作尚未更正的数量');
     next = current!.milli + (original.delta_milli < 0 ? amount : -amount);
+    originalEntry = original;
   }
   if (next < 0) throw new InventoryError('库存不足，不能扣减为负数');
   if (!Number.isSafeInteger(next) || next > 1e12) throw new InventoryError('库存超出允许范围');
   if (current?.milli === next && current.unit === command.unit) throw new InventoryError('库存没有变化');
   if (!current || !current.unit) warnings.push('本次盘点将明确旧库存的数量与单位，不推测此前历史');
   const after = formatQuantity(next, command.unit);
-  return { ...common, after, summary: `${({ inbound: '入库', outbound: '出库', set: '盘点', correction: '补偿更正' })[command.mode]}：${medicine.name}，${medicine.quantity || '未知'} → ${after}；${command.reason}` };
+  return { ...common, after, ...(originalEntry ? { originalEntry } : {}), summary: `${({ inbound: '入库', outbound: '出库', set: '盘点', correction: '补偿更正' })[command.mode]}：${medicine.name}，${medicine.quantity || '未知'} → ${after}；${command.reason}` };
 }
 
 export function previewOperation(db: SqliteDatabase, value: unknown, source = 'http', requestKey?: string): Preview {

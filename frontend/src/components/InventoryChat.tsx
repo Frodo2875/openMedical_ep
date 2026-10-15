@@ -6,6 +6,7 @@ import type { Settings } from '../types';
 import type { InventoryConversation } from '../types/inventory';
 import { InventoryPreviewCard } from './InventoryPreviewCard';
 import { inventoryTypes } from './InventoryPanel';
+import { inventoryDelta } from '../lib/inventory-display';
 
 export function InventoryChat({ settings, onChanged }: { settings: Settings; onChanged: () => void | Promise<void> }) {
   const { timezone } = useTimezone();
@@ -62,6 +63,7 @@ export function InventoryChat({ settings, onChanged }: { settings: Settings; onC
         {response.history.entries.map(entry => <article key={entry.id} className="rounded-xl border border-border p-4 text-sm text-ink">
           <strong>{entry.medicine_name} · #{entry.medicine_id} · {inventoryTypes[entry.type] || entry.type}</strong>
           <p className="mt-2">{entry.quantity_before || '未知'} → {entry.quantity_after || '未知'} · {entry.reason}</p>
+          <p className="mt-1 text-xs text-ink2">{inventoryDelta(entry)}</p>
           <p className="mt-1 text-xs text-ink2">{new Date(entry.created_at).toLocaleString('zh-CN', { timeZone: timezone })} · {entry.source}</p>
           {entry.related_entry_id && <p className="break-all text-xs text-ink3">关联原流水：{entry.related_entry_id}</p>}
         </article>)}

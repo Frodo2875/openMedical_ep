@@ -4,6 +4,7 @@ import { useTimezone } from '../hooks/useTimezone';
 import type { Medicine } from '../types';
 import type { InventoryHistory, InventoryPreview } from '../types/inventory';
 import { InventoryPreviewCard } from './InventoryPreviewCard';
+import { inventoryDelta } from '../lib/inventory-display';
 
 export const inventoryTypes: Record<string, string> = { opening: '期初', inbound: '入库', outbound: '出库', adjustment: '盘点调整', correction: '补偿更正', delete: '删除批次', metadata: '资料修改' };
 const sourceLabels: Record<string, string> = { http: '页面', mcp: 'MCP', agent: '库存对话', migration: '迁移期初' };
@@ -14,7 +15,7 @@ export function InventoryPanel({ medicine, onChanged }: { medicine: Medicine; on
   const [history, setHistory] = useState<InventoryHistory>({ entries: [], total: 0, offset: 0, limit: 20 });
   const [mode, setMode] = useState('outbound');
   const [amount, setAmount] = useState('');
-  const [unit, setUnit] = useState(medicine.quantity?.match(/[\p{L}]+$/u)?.[0] || '片');
+  const [unit, setUnit] = useState(medicine.quantity?.match(/^\s*\d+(?:\.\d{1,3})?\s*([\p{L}]+)\s*$/u)?.[1] || '');
   const [reason, setReason] = useState('使用');
   const [relatedEntryId, setRelatedEntryId] = useState('');
   const [type, setType] = useState(''); const [from, setFrom] = useState(''); const [to, setTo] = useState('');
@@ -82,6 +83,7 @@ export function InventoryPanel({ medicine, onChanged }: { medicine: Medicine; on
       {history.entries.map(entry => <li key={entry.id} className="rounded-xl border border-border bg-surface p-3 text-sm text-ink">
         <div className="flex justify-between gap-2"><strong>{inventoryTypes[entry.type] || entry.type}</strong><time className="text-xs text-ink2">{new Date(entry.created_at).toLocaleString('zh-CN', { timeZone: timezone })}</time></div>
         <p className="mt-1">{entry.quantity_before || '未知'} → {entry.quantity_after || (entry.type === 'delete' ? '批次已删除' : '未知')}</p>
+        <p className="mt-1 text-xs text-ink2">{inventoryDelta(entry)}</p>
         <p className="mt-1 text-xs text-ink2">{entry.reason} · {sourceLabels[entry.source] || entry.source}</p>
         <p className="mt-1 break-all text-[10px] text-ink3">流水 {entry.id}{entry.related_entry_id && ` · 更正原流水 ${entry.related_entry_id}`}</p>
         {!preview && !!entry.delta_milli && ['inbound', 'outbound', 'adjustment'].includes(entry.type) && <button className="mt-2 text-xs text-accent" onClick={() => { setMode('correction'); setRelatedEntryId(entry.id); setReason('录入错误更正'); setAmount(''); }}>更正此记录</button>}

@@ -64,6 +64,6 @@ scripts/verify-v1.mjs         生产HTTP/MCP、并发、重启与恢复验收
 - 原有录入、查询、AI、时区、登录和通知逻辑保留。HTTP写入需要服务端令牌，旧脚本需适配；原MCP写工具首次返回预览，统一确认后执行。
 - 药品删除后历史保留。JSON药品导出不包含完整流水；完整历史恢复使用SQLite快照，分享历史用CSV。
 - 38条固定NL用例全部符合预期，包含追问和安全拒绝；不能当作真实模型的普遍成功率。
-- 真实模型、通知、Docker、浏览器视觉验收未完成；本次通过的是完整本地开发验收。未读浏览器Key，未改真实药箱。
+- 首轮交付未完成真实模型、通知、Docker、浏览器视觉验收。后续真实 Chromium 已补验12组页面流程并修复3处显示/单位缺口；真实模型、通知、Docker仍未验收。未读用户浏览器Key，未改真实药箱。见 [浏览器与模型复核](08_V1_BROWSER_MODEL_VERIFICATION.md)。
 
 启动、Demo与迁移见 [07_V1_RUNBOOK.md](07_V1_RUNBOOK.md)；证据见 [05_V1_TEST_REPORT.md](05_V1_TEST_REPORT.md) 和 [v1-runtime-results.json](v1-runtime-results.json)。

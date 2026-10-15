@@ -47,10 +47,10 @@ inventoryRouter.post('/ai-chat', async (c) => {
   const body = await c.req.json() || {};
   if (typeof body.text !== 'string' || !body.text.trim() || body.text.length > 3000) throw new InventoryError('请输入1至3000字的库存指令');
   const local = interpretInventory(getDb(), body.text, body.medicineId, body.requestKey);
-  if (local.kind !== 'clarify' || !local.canUseModel) return c.json({ data: local });
+  if (local.kind !== 'clarify' || !local.canUseModel) return c.json({ data: local, parser: 'local' });
   const { parsed } = await callAiJson<Record<string, unknown>>(c, [
     { role: 'system', content: `你是库存意图解析器，只提议，不执行。返回JSON：{"medicineName":"用户明确提到的药品","mode":"inbound|outbound|set|history","amount":"明确数字","unit":"明确单位","reason":"原因"}。不推测缺失数字、单位或药品，不提供用药建议。不确定则返回{}。` },
     { role: 'user', content: body.text },
   ]);
-  return c.json({ data: modelInventoryProposal(getDb(), parsed, body.medicineId, body.requestKey) });
+  return c.json({ data: modelInventoryProposal(getDb(), parsed, body.medicineId, body.requestKey), parser: 'model' });
 });

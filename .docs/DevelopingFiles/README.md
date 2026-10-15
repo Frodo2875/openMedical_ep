@@ -13,6 +13,7 @@
 | [05_V1_TEST_REPORT.md](05_V1_TEST_REPORT.md) | 回归、专项、运行验收与限制 |
 | [06_V1_SUMMARY.md](06_V1_SUMMARY.md) | V1总结、交付矩阵和文件架构 |
 | [07_V1_RUNBOOK.md](07_V1_RUNBOOK.md) | 启动、Demo、迁移备份、接口与回退 |
+| [08_V1_BROWSER_MODEL_VERIFICATION.md](08_V1_BROWSER_MODEL_VERIFICATION.md) | 真实浏览器复核、补齐的缺口及真实模型验收条件 |
 | [fixtures/v1-nl-cases.json](fixtures/v1-nl-cases.json) | 38条预声明自然语言输入与预期 |
 | [v1-runtime-results.json](v1-runtime-results.json) | 12组真实HTTP/MCP运行验收结果 |
 

@@ -13,6 +13,25 @@ beforeEach(() => {
   vi.mocked(commitInventory).mockResolvedValue({ medicine: { ...medicine, quantity: '18片' }, proposalId: preview.id, entries: [] });
 });
 describe('InventoryPanel', () => {
+  it('requires an explicit unit for unstructured legacy quantities', () => {
+    render(<InventoryPanel medicine={{ ...medicine, quantity: '大概还有半盒' }} />);
+    expect(screen.getByLabelText('库存单位')).toHaveValue('');
+  });
+  it('shows the original operation before confirming a compensation', async () => {
+    vi.mocked(previewInventory).mockResolvedValue({ ...preview, originalEntry: {
+      id: 'original-entry', medicine_id: 1, medicine_name: '布洛芬', spec: null, expires_at: null,
+      type: 'outbound', quantity_before: '20片', quantity_after: '18片', delta_milli: -2000,
+      unit: '片', reason: '错误扣减', source: 'agent', related_entry_id: null, created_at: '2026-10-15T00:00:00Z',
+    } });
+    render(<InventoryPanel medicine={medicine} />);
+    fireEvent.change(screen.getByLabelText('调整数量'), { target: { value: '1' } });
+    fireEvent.click(screen.getByRole('button', { name: '预览库存变更' }));
+    const original = await screen.findByLabelText('更正关联的原操作');
+    expect(original).toHaveTextContent('错误扣减');
+    expect(original).toHaveTextContent('变动 -2片');
+    expect(original).toHaveTextContent('original-entry');
+    expect(commitInventory).not.toHaveBeenCalled();
+  });
   it('does not commit before confirmation and cancel never commits', async () => {
     render(<InventoryPanel medicine={medicine} />);
     fireEvent.change(screen.getByLabelText('调整数量'), { target: { value: '2' } });
