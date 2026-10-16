@@ -5,6 +5,7 @@ import Database from 'better-sqlite3';
 import { schema } from './schema';
 import { initializeInventory } from '../inventory/database';
 import { initializePatrol } from '../patrol/database';
+import { initializeFamily } from '../family/database';
 import { initializeKnowledge } from '../knowledge/database';
 
 export type SqliteDatabase = Database.Database;
@@ -38,6 +39,7 @@ export function getDb(): SqliteDatabase {
   initializeInventory(db, process.env.MEDKIT_ENTRY_POINT === 'mcp' ? 'mcp' : 'http');
   initializePatrol(db);
   initializeKnowledge(db);
+  initializeFamily(db);
 
   return db;
 }

@@ -1,5 +1,5 @@
 export class InventoryError extends Error {
-  constructor(message: string, public status: 400 | 404 | 409 = 400) { super(message); }
+  constructor(message: string, public status: 400 | 403 | 404 | 409 = 400) { super(message); }
 }
 
 export function toMilli(value: unknown): number {
