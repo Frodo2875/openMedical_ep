@@ -7,7 +7,7 @@ import { scanRules, type Finding, type PatrolMedicine, type Threshold } from './
 export interface PatrolTask { id: string; signature: string; medicine_id: number; type: string; status: string; details_json: string; first_seen: string; last_seen: string; resolved_at: string | null; deferred_until: string | null; version: number }
 export function currentFindings(db: SqliteDatabase, now = new Date()): { medicines: PatrolMedicine[]; findings: Finding[] } {
   const hasOwners = !!db.prepare("SELECT 1 FROM sqlite_master WHERE name='family_ownership'").get();
-  const medicines = db.prepare(hasOwners ? 'SELECT m.id,m.name,m.brand,m.spec,m.expires_at,m.quantity,m.location,o.owner_id ownerId,f.name ownerName FROM medicines m JOIN family_ownership o ON o.medicine_id=m.id JOIN family_owners f ON f.id=o.owner_id ORDER BY m.id' : 'SELECT id,name,brand,spec,expires_at,quantity,location FROM medicines ORDER BY id').all() as PatrolMedicine[];
+  const medicines = db.prepare(hasOwners ? 'SELECT m.id,m.name,m.brand,m.spec,m.expires_at,m.quantity,m.location,o.owner_id ownerId,f.name ownerName FROM medicines m JOIN family_ownership o ON o.medicine_id=m.id JOIN family_owners f ON f.id=o.owner_id WHERE f.archived=0 ORDER BY m.id' : 'SELECT id,name,brand,spec,expires_at,quantity,location FROM medicines ORDER BY id').all() as PatrolMedicine[];
   const thresholds = db.prepare('SELECT * FROM patrol_thresholds').all() as Threshold[];
   const groups = new Map<string, PatrolMedicine[]>();
   for (const medicine of medicines) { const key = medicine.ownerId || 'legacy'; groups.set(key, [...(groups.get(key) || []), medicine]); }
@@ -20,6 +20,7 @@ export function taskEvent(db: SqliteDatabase, task: PatrolTask, status: string, 
   db.prepare('INSERT INTO patrol_events VALUES(?,?,?,?,?,?,?)').run(randomUUID(), task.id, actor, task.status, status, reason, now);
 }
 export function reconcileTasks(db: SqliteDatabase, findings: Finding[], create = false, now = new Date(), scopeIds?: number[]) {
+  if(!scopeIds && db.prepare("SELECT 1 FROM sqlite_master WHERE name='family_ownership'").get())scopeIds=(db.prepare("SELECT t.medicine_id id FROM patrol_tasks t LEFT JOIN family_ownership o ON o.medicine_id=t.medicine_id LEFT JOIN family_owners f ON f.id=o.owner_id WHERE coalesce(f.archived,0)=0 UNION SELECT m.id FROM medicines m JOIN family_ownership o ON o.medicine_id=m.id JOIN family_owners f ON f.id=o.owner_id WHERE f.archived=0").all() as {id:number}[]).map(x=>x.id);
   const time = now.toISOString(), active = db.prepare("SELECT * FROM patrol_tasks WHERE status!='resolved'").all() as PatrolTask[];
   for (const task of active) {
     if (scopeIds && !scopeIds.includes(task.medicine_id)) continue;

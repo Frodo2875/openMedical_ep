@@ -54,6 +54,7 @@ export default function App() {
   } = useMedicines(settings.expiringDays);
   const [family, setFamily] = useState<FamilyContext>();
   const [familyRows, setFamilyRows] = useState<FamilyMedicine[]>([]);
+  const [workScope,setWorkScope]=useState('');
   const [familyFilter, setFamilyFilter] = useState('');
   const [addOwnerId, setAddOwnerId] = useState('legacy');
   async function refreshFamily() { try { const c = await familyContext(); setFamily(c); if(c.canManage) setFamilyRows(await familyMedicines()); } catch { /* Original single-user workflows stay available. */ } }
@@ -237,9 +238,10 @@ export default function App() {
         onOpenSidebar={() => setSidebarOpen(true)}
         onAddMedicine={handleOpenAddModal}
       >
-        {activeTab === 'family' && <FamilyPanel settings={settings} onChanged={async () => { await refresh(); await refreshFamily(); }} onKnowledge={m => { setKnowledgeMedicineId(m.id); setActiveTab('knowledge'); }} onMaintenance={() => setActiveTab('patrol')} />}
+        {activeTab === 'family' && <FamilyPanel scopeValue={workScope} onScopeChange={setWorkScope} settings={settings} onChanged={async () => { await refresh(); await refreshFamily(); }} onKnowledge={m => { setKnowledgeMedicineId(m.id); setActiveTab('knowledge'); }} onMaintenance={scope => {setWorkScope(scope);setActiveTab('patrol');}} />}
         {activeTab === 'inventory' && <InventoryChat settings={settings} onChanged={refresh} />}
-        {activeTab === 'patrol' && <PatrolPanel settings={settings} onChanged={refresh} />}
+        {activeTab === 'patrol' && <PatrolPanel key={workScope} ownerId={workScope||undefined} scopeLabel={family?.owners.find(o=>o.id===workScope)?.name} onClearScope={()=>setWorkScope('')} settings={settings} onChanged={refresh} />}
+        {workScope&&activeTab!=='family'&&<div className="mb-2 flex flex-wrap gap-2 text-sm" aria-label="家庭范围导航"><span>家庭上下文：{family?.owners.find(o=>o.id===workScope)?.name}</span><button onClick={()=>setActiveTab('family')}>返回当前成员药箱</button><button onClick={()=>setWorkScope('')}>明确切换全家庭</button></div>}
         {activeTab === 'knowledge' && <KnowledgePanel settings={settings} medicines={allMedicines} initialMedicineId={knowledgeMedicineId} />}
         <section
           className={activeTab === 'ai' ? 'flex min-h-0 flex-1 overflow-hidden' : 'hidden'}

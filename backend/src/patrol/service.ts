@@ -5,6 +5,7 @@ import { InventoryError, normalizeUnit, toMilli } from '../inventory/quantity';
 import { getPatrolConfig, initializePatrol, normalizeConfig, type PatrolConfig } from './database';
 import { currentFindings, recheckAfterWrite, taskEvent, type PatrolTask } from './reconcile';
 import { inspect } from './inspection';
+import {scopeIds,assertScopeActions,ownershipVersions,type PatrolScope} from './scope';
 
 export type MaintenanceAction =
   | { kind: 'edit'; medicineId: number; patch: Record<string, string> }
@@ -13,10 +14,11 @@ export type MaintenanceAction =
   | { kind: 'task_status'; taskId: string; status: 'pending' | 'verify' | 'resolved' | 'deferred'; deferDays?: number }
   | { kind: 'config'; config: PatrolConfig }
   | { kind: 'threshold'; medicineId: number; amount: string | null; unit: string };
-export interface TaskFilter { type?: string; status?: string; medicineId?: number }
+export interface TaskFilter { type?: string; status?: string; medicineId?: number; ownerId?: string; includeArchived?: boolean }
 export interface MaintenancePreview {
   id: string; expiresAt: number; summary: string; actions: MaintenanceAction[]; inventory: Preview[];
   taskVersions: Record<string, number>; configVersion: number; medicineVersions: Record<string, number>;
+  scope?: PatrolScope; ownership?: unknown[];
   followup?: TaskFilter; warnings: string[]; source: string;
 }
 const id = (v: unknown) => { if (!Number.isSafeInteger(v) || Number(v) < 1) throw new InventoryError('请明确药品批次ID'); return Number(v); };
@@ -30,9 +32,18 @@ export function listTasks(db: SqliteDatabase, filter: TaskFilter = {}) {
   if (filter.status === 'active') clauses.push("t.status!='resolved'");
   else if (filter.status) { clauses.push('t.status=?'); args.push(filter.status); }
   if (filter.medicineId !== undefined) { clauses.push('t.medicine_id=?'); args.push(id(filter.medicineId)); }
+  const allowed = scopeIds(db,filter);
   const rows = db.prepare(`SELECT t.*,coalesce(m.status,'normal') management_status FROM patrol_tasks t LEFT JOIN medicine_maintenance m ON m.medicine_id=t.medicine_id
     ${clauses.length ? `WHERE ${clauses.join(' AND ')}` : ''} ORDER BY t.first_seen DESC,t.id`).all(...args) as (PatrolTask & { management_status: string })[];
-  return rows.map(row => ({ ...row, details: JSON.parse(row.details_json) }));
+  return rows.filter(row=>allowed.includes(row.medicine_id)||(!filter.ownerId&&filter.includeArchived&&!db.prepare('SELECT 1 FROM medicines WHERE id=?').get(row.medicine_id))).map(row => {
+    const details=JSON.parse(row.details_json);
+    if(row.status!=='resolved'&&db.prepare("SELECT 1 FROM sqlite_master WHERE name='family_ownership'").get()){
+      const current=db.prepare('SELECT o.owner_id ownerId,f.name ownerName FROM family_ownership o JOIN family_owners f ON f.id=o.owner_id WHERE o.medicine_id=?').get(row.medicine_id);
+      if(current)details.medicine={...details.medicine,...current};
+    }
+    const ownership=db.prepare("SELECT 1 FROM sqlite_master WHERE name='family_ownership'").get()?db.prepare('SELECT f.archived FROM family_ownership o JOIN family_owners f ON f.id=o.owner_id WHERE o.medicine_id=?').get(row.medicine_id) as {archived:number}|undefined:undefined;
+    return {...row,details,owner_archived:ownership?.archived||0};
+  });
 }
 export function taskHistory(db: SqliteDatabase, taskId: string) { return db.prepare('SELECT * FROM patrol_events WHERE task_id=? ORDER BY rowid').all(taskId); }
 export function listReports(db: SqliteDatabase, limit = 50, offset = 0) {
@@ -70,16 +81,17 @@ function normalizeAction(raw: unknown): MaintenanceAction {
   if (a.kind === 'stock' && ['inbound', 'outbound', 'set'].includes(String(a.mode))) return { kind: 'stock', medicineId, mode: a.mode as 'inbound', amount: String(a.amount), unit: normalizeUnit(a.unit), reason: typeof a.reason === 'string' ? a.reason : '' };
   throw new InventoryError('不支持的维护操作');
 }
-export function previewMaintenance(db: SqliteDatabase, input: unknown, requestKey?: string, followup?: TaskFilter, source = 'agent'): MaintenancePreview {
+export function previewMaintenance(db: SqliteDatabase, input: unknown, requestKey?: string, followup?: TaskFilter, source = 'agent', scope:PatrolScope = {}): MaintenancePreview {
   initializePatrol(db);
   if (!Array.isArray(input) || input.length < 1 || input.length > 200) throw new InventoryError('维护计划需要1至200项操作');
   if (requestKey !== undefined && !/^[a-zA-Z0-9_-]{8,128}$/.test(requestKey)) throw new InventoryError('幂等请求标识无效');
   const actions = input.map(normalizeAction);
+  assertScopeActions(db,scope,actions);
   // A single batch cannot be edited twice using two conflicting before-snapshots.
   const medicines = actions.filter(a => 'medicineId' in a && a.kind !== 'threshold').map(a => (a as { medicineId: number }).medicineId);
   if (new Set(medicines).size !== medicines.length) throw new InventoryError('同一批次请分步维护，避免相互覆盖');
   if (followup) listTasks(db, followup);
-  const hash = createHash('sha256').update(JSON.stringify({ actions, followup, source })).digest('hex');
+  const hash = createHash('sha256').update(JSON.stringify({ actions, followup, source, scope })).digest('hex');
   return db.transaction(() => {
     const cached = requestKey ? db.prepare('SELECT * FROM patrol_proposals WHERE request_key=?').get(requestKey) as { fingerprint: string; preview_json: string; expires_at: number; result_json: string | null } | undefined : undefined;
     if (cached) {
@@ -89,7 +101,7 @@ export function previewMaintenance(db: SqliteDatabase, input: unknown, requestKe
     }
     const p: MaintenancePreview = { id: randomUUID(), expiresAt: Date.now() + 600000, actions, inventory: [], taskVersions: {},
       medicineVersions: {}, configVersion: (db.prepare('SELECT version FROM patrol_config WHERE id=1').get() as { version: number }).version,
-      summary: '', source, warnings: ['确认后执行；巡检和待清理标记不扣减库存。'], ...(followup ? { followup } : {}) };
+      summary: '', source, scope, ownership:ownershipVersions(db,actions), warnings: ['确认后执行；巡检和待清理标记不扣减库存。'], ...(followup ? { followup } : {}) };
     const summaries: string[] = [];
     for (const action of actions) {
       if ('medicineId' in action) {
@@ -127,6 +139,8 @@ export function commitMaintenance(db: SqliteDatabase, proposalId: string, confir
     if (row.result_json) return JSON.parse(row.result_json);
     if (row.expires_at < Date.now()) throw new InventoryError('维护预览已过期', 409);
     const p = JSON.parse(row.preview_json) as MaintenancePreview;
+    assertScopeActions(db,p.scope||{},p.actions);
+    if(p.ownership&&JSON.stringify(p.ownership)!==JSON.stringify(ownershipVersions(db,p.actions)))throw new InventoryError('药品归属已变化，请重新核对维护范围',409);
     if ((db.prepare('SELECT version FROM patrol_config WHERE id=1').get() as { version: number }).version !== p.configVersion) throw new InventoryError('巡检配置已变化，请重新预览', 409);
     for (const [medicineId, version] of Object.entries(p.medicineVersions)) if (getBatch(db, Number(medicineId)).version !== version) throw new InventoryError('药品已变化，请重新预览', 409);
     for (const [taskId, version] of Object.entries(p.taskVersions)) if ((db.prepare('SELECT version FROM patrol_tasks WHERE id=?').get(taskId) as { version: number })?.version !== version) throw new InventoryError('任务已变化，请重新预览', 409);
@@ -151,7 +165,7 @@ export function commitMaintenance(db: SqliteDatabase, proposalId: string, confir
     }
     for (const child of p.inventory) outcomes.push(commitOperation(db, child.id, true));
     recheckAfterWrite(db);
-    const result = { proposalId, outcomes, tasks: listTasks(db, p.followup || { status: 'active' }) };
+    const result = { proposalId, outcomes, tasks: listTasks(db, {...(p.followup || { status: 'active' }),...p.scope}) };
     db.prepare('UPDATE patrol_proposals SET result_json=? WHERE id=?').run(JSON.stringify(result), proposalId);
     return result;
   }).immediate();

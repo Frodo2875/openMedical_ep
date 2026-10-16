@@ -11,7 +11,9 @@ const fieldLabels: Record<string, string> = { name: '名称', spec: '规格', qu
 const input = 'w-full rounded-lg border border-border bg-bg p-2 text-sm text-ink';
 const button = 'theme-button-secondary rounded-lg border px-3 py-2 text-sm disabled:opacity-50';
 
-export function PatrolPanel({ settings, onChanged }: { settings: Settings; onChanged: () => void | Promise<void> }) {
+export function PatrolPanel({ settings, onChanged, ownerId,scopeLabel,onClearScope }: { settings: Settings; onChanged: () => void | Promise<void>;ownerId?:string;scopeLabel?:string;onClearScope?:()=>void }) {
+  const [includeArchived,setIncludeArchived]=useState(false);
+  const scope={ownerId,includeArchived};
   const { timezone } = useTimezone();
   const [data, setData] = useState<PatrolSettings | null>(null), [config, setConfig] = useState<PatrolConfig | null>(null);
   const [tasks, setTasks] = useState<PatrolTask[]>([]), [reports, setReports] = useState<PatrolReportList>({ entries: [], total: 0 });
@@ -26,15 +28,15 @@ export function PatrolPanel({ settings, onChanged }: { settings: Settings; onCha
   const [deliveries, setDeliveries] = useState<Awaited<ReturnType<typeof getPatrolDeliveries>> | null>(null);
   const formatTime = (value: string) => new Date(value).toLocaleString('zh-CN', { timeZone: timezone });
   const refresh = async () => {
-    const [s, t, r] = await Promise.all([getPatrolSettings(), getPatrolTasks({ type, status }), getPatrolReports(offset)]);
+    const [s, t, r] = await Promise.all([getPatrolSettings(scope), getPatrolTasks({ type, status,...scope }), getPatrolReports(offset,scope)]);
     setData(s); setConfig(s.config); setTasks(t); setReports(r);
   };
-  useEffect(() => { let active = true; void Promise.all([getPatrolSettings(), getPatrolTasks({ type, status }), getPatrolReports(offset)])
+  useEffect(() => { let active = true; void Promise.all([getPatrolSettings(scope), getPatrolTasks({ type, status,...scope }), getPatrolReports(offset,scope)])
     .then(([s, t, r]) => { if (active) { setData(s); setConfig(s.config); setTasks(t); setReports(r); } })
-    .catch(e => { if (active) setError(e.message); }); return () => { active = false; }; }, [type, status, offset]);
+    .catch(e => { if (active) setError(e.message); }); return () => { active = false; }; }, [type, status, offset,ownerId,includeArchived]);
   const run = async (action: () => Promise<void>) => { if (busy) return; setBusy(true); setError(''); setNotice('');
     try { await action(); } catch (e) { setError(e instanceof Error ? e.message : '巡检操作失败'); } finally { setBusy(false); } };
-  const prepare = (actions: Record<string, unknown>[]) => run(async () => { setPreview(await previewPatrolMaintenance(actions)); });
+  const prepare = (actions: Record<string, unknown>[]) => run(async () => { setPreview(await previewPatrolMaintenance(actions,undefined,scope)); });
   const confirm = () => run(async () => {
     if (!preview) return; const result = await commitPatrolMaintenance(preview.id);
     setPreview(null); setEditing(null); setReply(null); setChatKey(null);
@@ -43,21 +45,21 @@ export function PatrolPanel({ settings, onChanged }: { settings: Settings; onCha
   });
   const send = (medicineId?: number) => run(async () => {
     const keyText = `${text}:${medicineId || ''}:${model}`, key = chatKey?.input === keyText ? chatKey.key : newRequestKey(); setChatKey({ input: keyText, key });
-    const result = await patrolConversation(text, settings, model, medicineId, key); setReply(result);
+    const result = await patrolConversation(text, settings, model, medicineId, key,scope); setReply(result);
     if (result.kind === 'preview') setPreview(result.preview);
     if (result.kind === 'report') setReport(result.report);
     await refresh();
   });
   const renderTasks = (list: PatrolTask[]) => <div className="space-y-3">{list.map(task => <article key={task.id} className="rounded-xl border border-border bg-surface p-4 text-sm" aria-label={`维护任务 ${task.id}`}>
     <div className="flex flex-wrap justify-between gap-2"><strong>{task.details.medicine.name || '名称待核实'} · 批次 #{task.medicine_id} · {patrolTypeLabels[task.type]}</strong><span>{stateLabels[task.status]}</span></div>
-    <p className="mt-2 text-ink2">{task.details.medicine.spec || '规格未填'} · 到期 {task.details.medicine.expires_at || '未知'} · 数量 {task.details.medicine.quantity || '未知'} · {task.details.medicine.location || '位置未填'}</p>
+    <p className="mt-1 text-ink2">归属：{task.details.medicine.ownerName||'待分配'}{task.owner_archived?'（已归档，保留未解决状态）':''}</p><p className="mt-2 text-ink2">{task.details.medicine.spec || '规格未填'} · 到期 {task.details.medicine.expires_at || '未知'} · 数量 {task.details.medicine.quantity || '未知'} · {task.details.medicine.location || '位置未填'}</p>
     <p className="mt-2">{task.details.message}</p>
     {task.details.fields && <p className="mt-1 text-xs text-ink2">需核实：{task.details.fields.map(x => fieldLabels[x] || x).join('、')}</p>}
     {task.details.relatedIds && <p className="mt-1 text-xs text-ink2">相关独立批次：{task.details.relatedIds.map(x => `#${x}`).join('、')}</p>}
     <p className="mt-2 text-xs text-ink3">首次 {formatTime(task.first_seen)} · 最近核验 {formatTime(task.last_seen)}{task.management_status === 'pending_cleanup' && ' · 已标记待清理（库存未扣减）'}</p>
     {task.deferred_until && task.status === 'deferred' && <p className="text-xs text-ink2">暂缓至 {formatTime(task.deferred_until)}</p>}
     <div className="mt-3 flex flex-wrap gap-2">
-      {task.status !== 'resolved' && <>
+      {task.status !== 'resolved' && !task.owner_archived && <>
         <button disabled={busy || !!preview} className={button} onClick={() => { setEditing(task); setExpiry(task.details.medicine.expires_at || ''); setSpec(task.details.medicine.spec || ''); setLocation(task.details.medicine.location || ''); }}>补齐或修改信息</button>
         {task.type === 'expired' && task.management_status !== 'pending_cleanup' && <button disabled={busy || !!preview} className={button} onClick={() => void prepare([{ kind: 'mark_cleanup', medicineId: task.medicine_id }])}>标记待清理</button>}
         <button disabled={busy || !!preview} className={button} onClick={() => void prepare([{ kind: 'task_status', taskId: task.id, status: 'deferred', deferDays: 7 }])}>暂不处理7天</button>
@@ -69,8 +71,9 @@ export function PatrolPanel({ settings, onChanged }: { settings: Settings; onCha
   </article>)}{!list.length && <p className="rounded-xl bg-surface2 p-4 text-sm text-ink2">当前筛选没有任务。可发起巡检获取最新药箱状态。</p>}</div>;
   return <section aria-label="药箱巡检工作台" className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-border bg-surface p-4 text-ink sm:p-6">
     <div className="mx-auto max-w-5xl space-y-5">
+      <div aria-label="当前维护范围" className="rounded-xl border border-border p-3 text-sm">当前范围：{scopeLabel||'整个家庭'} · {includeArchived?'含归档历史（归档成员不可日常维护）':'日常范围（不含归档成员）'}{ownerId&&<button className={button} onClick={onClearScope}>明确切换全家庭</button>}<label className="ml-3"><input aria-label="包含归档任务历史" type="checkbox" checked={includeArchived} onChange={e=>setIncludeArchived(e.target.checked)}/>包含归档历史</label></div>
       <header className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-2xl font-semibold">主动药箱巡检</h2><p className="mt-2 text-sm text-ink2">发现异常、维护记录、重新核验。巡检不会扣库存、自动删除或购买药品。</p></div>
-        <button disabled={busy || !!preview} className="rounded-lg bg-accent px-4 py-2 text-sm text-white disabled:opacity-50" onClick={() => void run(async () => { const r = await runPatrol(); setReport(r); setNotice(`巡检完成：${r.medicines.length}个批次，${r.findings.length}项问题`); await refresh(); })}>{busy ? '处理中…' : '立即全面巡检'}</button></header>
+        <button disabled={busy || !!preview} className="rounded-lg bg-accent px-4 py-2 text-sm text-white disabled:opacity-50" onClick={() => void run(async () => { const r = await runPatrol(undefined,scope); setReport(r); setNotice(`巡检完成：${r.medicines.length}个批次，${r.findings.length}项问题`); await refresh(); })}>{busy ? '处理中…' : '立即全面巡检'}</button></header>
       {error && <p role="alert" className="rounded-lg bg-status-danger-bg p-3 text-sm text-status-danger">{error}</p>}
       {notice && <p role="status" className="rounded-lg bg-status-ok-bg p-3 text-sm text-status-ok">{notice}</p>}
       <nav className="flex flex-wrap gap-2" aria-label="巡检功能">{[['tasks', '维护任务'], ['reports', '巡检报告'], ['chat', '巡检对话'], ['settings', '巡检规则']].map(([key, label]) => <button key={key} className={`${button} ${section === key ? 'border-accent text-accent' : ''}`} onClick={() => setSection(key)}>{label}</button>)}</nav>
@@ -89,11 +92,11 @@ export function PatrolPanel({ settings, onChanged }: { settings: Settings; onCha
       {section === 'tasks' && <><div className="grid gap-3 sm:grid-cols-2"><select aria-label="巡检问题类型" className={input} value={type} onChange={e => setType(e.target.value)}><option value="">全部问题类型</option>{Object.entries(patrolTypeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <select aria-label="维护状态筛选" className={input} value={status} onChange={e => setStatus(e.target.value)}><option value="active">未解决任务</option><option value="">全部状态</option>{Object.entries(stateLabels).map(([k, v]) => <option value={k} key={k}>{v}</option>)}</select></div>{renderTasks(tasks)}</>}
       {section === 'reports' && <section className="space-y-3"><p className="text-sm text-ink2">共{reports.total}份巡检记录；报告是当时快照，当前任务可能已发生变化。</p>
-        {reports.entries.map(r => <button key={r.id} className={`${button} block w-full text-left`} onClick={() => void run(async () => { setReport(await getPatrolReport(r.id)); })}>{formatTime(r.created_at)} · {r.source === 'scheduled' ? '自动巡检' : r.source === 'manual' ? '手动巡检' : 'Agent巡检'} · {r.status === 'success' ? '成功' : `失败：${r.error}`}</button>)}
+        {reports.entries.map(r => <button key={r.id} className={`${button} block w-full text-left`} onClick={() => void run(async () => { setReport(await getPatrolReport(r.id,scope)); })}>{formatTime(r.created_at)} · {r.source === 'scheduled' ? '自动巡检' : r.source === 'manual' ? '手动巡检' : 'Agent巡检'} · {r.status === 'success' ? '成功' : `失败：${r.error}`}</button>)}
         <div className="flex justify-between"><button className={button} disabled={offset === 0 || busy} onClick={() => setOffset(x => x - 50)}>上一页报告</button><button className={button} disabled={offset + 50 >= reports.total || busy} onClick={() => setOffset(x => x + 50)}>下一页报告</button></div>
       </section>}
       {(section === 'reports' || !report && section === 'tasks') && !reports.total && <p className="text-sm text-ink2">还没有巡检报告，请先发起一次巡检。</p>}
-      {report && section !== 'settings' && <section aria-label="当前巡检报告" className="space-y-3 rounded-xl border border-border p-4"><div className="flex flex-wrap justify-between gap-2"><h3 className="font-semibold">巡检报告 · {formatTime(report.createdAt)}</h3><button className={button} disabled={busy} onClick={() => void run(async () => { await downloadPatrolReport(report.id); })}>导出巡检 CSV</button></div>
+      {report && section !== 'settings' && <section aria-label="当前巡检报告" className="space-y-3 rounded-xl border border-border p-4"><div className="flex flex-wrap justify-between gap-2"><h3 className="font-semibold">巡检报告 · {formatTime(report.createdAt)}</h3><button className={button} disabled={busy} onClick={() => void run(async () => { await downloadPatrolReport(report.id,scope); })}>导出巡检 CSV</button></div>
         <p className="text-sm text-ink2">{report.status === 'success' ? `共检查${report.medicines.length}个批次，发现${report.findings.length}项问题` : `巡检失败：${report.error}`}</p>
         <div className="flex flex-wrap gap-2">{Object.entries(patrolTypeLabels).map(([t, label]) => <span className="rounded-lg bg-surface2 px-3 py-2 text-xs" key={t}>{label} {report.findings.filter(f => f.type === t).length}</span>)}</div>
         {report.findings.map(f => <p className="rounded-lg bg-surface2 p-3 text-sm" key={`${f.medicineId}:${f.type}`}><strong>{f.medicine.name || '未填名称'} · #{f.medicineId} · {patrolTypeLabels[f.type]}</strong><span className="mt-1 block text-ink2">{f.message}</span></p>)}
@@ -106,7 +109,7 @@ export function PatrolPanel({ settings, onChanged }: { settings: Settings; onCha
         {reply && <p className="text-sm text-ink2">{reply.message}</p>}
         {reply?.kind === 'clarify' && <div className="grid gap-2 sm:grid-cols-2">{reply.candidates.map(m => <button disabled={busy} className={`${button} text-left`} key={m.id} onClick={() => void send(m.id)}>{m.name} · 批次 #{m.id} · {m.spec || '规格未填'} · {m.expires_at || '有效期未知'} · 选择此批次</button>)}</div>}
         {reply?.kind === 'tasks' && renderTasks(reply.tasks)}
-        {reply?.kind === 'reports' && reply.reports.entries.map(r => <button className={`${button} block`} key={r.id} onClick={() => void run(async () => { setReport(await getPatrolReport(r.id)); })}>{formatTime(r.created_at)} · 查看报告</button>)}
+        {reply?.kind === 'reports' && reply.reports.entries.map(r => <button className={`${button} block`} key={r.id} onClick={() => void run(async () => { setReport(await getPatrolReport(r.id,scope)); })}>{formatTime(r.created_at)} · 查看报告</button>)}
       </section>}
       {section === 'settings' && config && data && <section className="space-y-5" aria-label="巡检配置">
         <form onSubmit={e => { e.preventDefault(); void prepare([{ kind: 'config', config }]); }} className="space-y-3 rounded-xl border border-border p-4">
