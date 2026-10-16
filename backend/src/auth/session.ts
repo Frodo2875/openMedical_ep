@@ -1,4 +1,6 @@
 import crypto from 'node:crypto';
+import { getAuthConfig } from './password';
+const authFingerprint = () => crypto.createHash('sha256').update(JSON.stringify(getAuthConfig())).digest('hex');
 
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const CLEANUP_INTERVAL_MS = 60 * 60 * 1000; // 1 hour
@@ -7,6 +9,7 @@ const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 
 interface SessionEntry {
   expiresAt: number;
+  authFingerprint: string;
 }
 
 interface RateLimitEntry {
@@ -23,14 +26,14 @@ const rateLimits = new Map<string, RateLimitEntry>();
 
 export function createSession(): string {
   const token = crypto.randomUUID();
-  sessions.set(token, { expiresAt: Date.now() + SESSION_TTL_MS });
+  sessions.set(token, { expiresAt: Date.now() + SESSION_TTL_MS, authFingerprint: authFingerprint() });
   return token;
 }
 
 export function validateSession(token: string): boolean {
   const entry = sessions.get(token);
   if (!entry) return false;
-  if (Date.now() > entry.expiresAt) {
+  if (Date.now() > entry.expiresAt || entry.authFingerprint !== authFingerprint()) {
     sessions.delete(token);
     return false;
   }

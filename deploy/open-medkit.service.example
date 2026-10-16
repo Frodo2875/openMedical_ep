@@ -1,0 +1,16 @@
+[Unit]
+Description=OpenMedKit household service
+After=network.target
+[Service]
+Type=simple
+WorkingDirectory=/home/gxh/Projects/Agents_pro/open-medkit
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+EnvironmentFile=/home/gxh/Projects/Agents_pro/open-medkit/.env
+ExecStart=/home/gxh/Projects/Agents_pro/open-medkit/.conda/open-medkit/bin/node backend/dist/index.js
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target

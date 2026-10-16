@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { ProxyAgent, setGlobalDispatcher } from 'undici';
+import { EnvHttpProxyAgent, setGlobalDispatcher } from 'undici';
+import { allowedOrigin, browserProtection, listenHost, staticPath } from './runtime/security';
 import { serve } from '@hono/node-server';
 import { cors } from 'hono/cors';
 import { Hono } from 'hono';
@@ -52,11 +53,11 @@ function loadProjectEnv() {
 
 loadProjectEnv();
 
-const proxyUrl = process.env.HTTPS_PROXY || process.env.HTTP_PROXY || process.env.https_proxy || process.env.http_proxy;
-if (proxyUrl) {
-  setGlobalDispatcher(new ProxyAgent(proxyUrl));
-  console.log(`Using proxy: ${proxyUrl}`);
+if (process.env.HTTPS_PROXY || process.env.HTTP_PROXY || process.env.https_proxy || process.env.http_proxy) {
+  setGlobalDispatcher(new EnvHttpProxyAgent());
+  console.log('Environment proxy configured (NO_PROXY honored)');
 }
+const hostname = listenHost();
 
 const port = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
@@ -111,7 +112,8 @@ async function serveFile(filePath: string) {
   });
 }
 
-app.use('*', cors());
+app.use('/api/*', browserProtection);
+app.use('/api/*', cors({ origin: (origin, c) => allowedOrigin(origin, c.req.url) ? origin : '', credentials: true }));
 
 app.route('/api/auth', authRouter);
 app.get('/api/health', (c) => c.json({ status: 'ok' }));
@@ -131,47 +133,21 @@ if (isProduction) {
   const frontendDist = getFrontendDistPath();
   const indexFile = path.join(frontendDist, 'index.html');
 
-  app.get('/assets/*', async (c) => {
-    try {
-      const relativePath = c.req.path.replace(/^\//, '');
-      const filePath = path.join(frontendDist, relativePath);
-      return await serveFile(filePath);
-    } catch {
-      return c.notFound();
-    }
-  });
-
   app.get('/*', async (c) => {
-    try {
-      const relativePath = c.req.path === '/' ? 'index.html' : c.req.path.replace(/^\//, '');
-      const filePath = path.join(frontendDist, relativePath);
-
-      if (existsSync(filePath)) {
-        return await serveFile(filePath);
-      }
-
-      return await serveFile(indexFile);
-    } catch {
-      return c.json({ error: 'Not Found' }, 404);
-    }
+    if (c.req.path.startsWith('/api/')) return c.json({ error: 'Not Found' }, 404);
+    const file = staticPath(frontendDist, c.req.path);
+    if (file) return serveFile(file);
+    if (c.req.path.includes('.') || c.req.path.includes('%') || c.req.path.includes('\\')) return c.notFound();
+    return serveFile(indexFile);
   });
 }
 
-app.notFound(async (c) => {
-  if (isProduction && !c.req.path.startsWith('/api/')) {
-    const indexFile = path.join(getFrontendDistPath(), 'index.html');
-
-    if (existsSync(indexFile)) {
-      return serveFile(indexFile);
-    }
-  }
-
-  return c.json({ error: 'Not Found' }, 404);
-});
+app.notFound(c => c.json({ error: 'Not Found' }, 404));
 
 serve({
   fetch: app.fetch,
   port,
+  hostname,
 });
 
 logAuthMode();

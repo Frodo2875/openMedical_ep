@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "name": "anonymous, origin and private static boundaries",
+      "status": "passed"
+    },
+    {
+      "name": "login -> logout immediately revokes API access; forwarded identity cannot bypass",
+      "status": "passed"
+    },
+    {
+      "name": "real HTTP login throttling cannot be bypassed with forwarded IP",
+      "status": "passed"
+    },
+    {
+      "name": "password-free legacy local mode works; family management remains protected",
+      "status": "passed"
+    },
+    {
+      "name": "online backup -> distinct restored database integrity and equality",
+      "status": "passed"
+    },
+    {
+      "name": "NO_PROXY bypasses invalid proxy for actual local request",
+      "status": "passed"
+    }
+  ],
+  "realHttp": true,
+  "personalDataAccessed": false
+}

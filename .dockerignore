@@ -17,3 +17,11 @@ tmp
 !.env.example
 *.log
 .DS_Store
+
+.conda
+.npm-cache
+.agents
+.codex
+*.db
+*.db-wal
+*.db-shm

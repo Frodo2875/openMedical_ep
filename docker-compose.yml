@@ -7,6 +7,8 @@ services:
     volumes:
       - medkit-data:/data
     environment:
+      - HOST=0.0.0.0
+      - CORS_ORIGINS=${CORS_ORIGINS:-}
       - AUTH_PASSWORD_HASH=${AUTH_PASSWORD_HASH:-}
       - AUTH_PASSWORD=${AUTH_PASSWORD:-}
       - AI_API_KEY=${AI_API_KEY:-}

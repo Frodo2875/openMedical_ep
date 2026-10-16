@@ -1,4 +1,4 @@
-FROM node:20-alpine AS deps
+FROM node:22-alpine AS deps
 WORKDIR /app
 
 RUN apk add --no-cache python3 make g++
@@ -16,7 +16,7 @@ COPY frontend ./frontend
 
 RUN npm run build
 
-FROM node:20-alpine AS prod-deps
+FROM node:22-alpine AS prod-deps
 WORKDIR /app
 
 RUN apk add --no-cache python3 make g++
@@ -27,7 +27,7 @@ COPY frontend/package.json ./frontend/package.json
 
 RUN npm ci --omit=dev --workspace backend
 
-FROM node:20-alpine AS runtime
+FROM node:22-alpine AS runtime
 WORKDIR /app
 
 COPY --from=prod-deps /app/node_modules ./node_modules
@@ -38,6 +38,7 @@ COPY --from=build /app/frontend/dist ./frontend/dist
 RUN mkdir -p /data
 
 ENV PORT=3000
+ENV HOST=0.0.0.0
 ENV DB_PATH=/data/medicine.db
 ENV NODE_ENV=production
 
