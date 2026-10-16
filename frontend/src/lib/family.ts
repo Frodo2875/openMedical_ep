@@ -1,0 +1,15 @@
+import {request,buildAiHeaders} from './api';
+import type {Settings} from '../types';
+import type {FamilyContext,FamilyMedicine,FamilyPreview,FamilyEvent,FamilyPlan} from '../types/family';
+export const familyGet=<T>(path:string)=>request<{data:T}>(`/family${path}`).then(r=>r.data);
+export const familyPost=<T>(path:string,body:unknown,headers:Record<string,string>={})=>request<{data:T}>(`/family${path}`,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)}).then(r=>r.data);
+export const familyContext=()=>familyGet<FamilyContext>('/context');
+const scope=(ownerId?:string)=>ownerId?`?ownerId=${encodeURIComponent(ownerId)}`:'';
+export const familyMedicines=(ownerId?:string)=>familyGet<FamilyMedicine[]>('/medicines'+scope(ownerId));
+export const familyHistory=(ownerId?:string)=>familyGet<FamilyEvent[]>('/history'+scope(ownerId));
+export const familyPlans=(ownerId?:string)=>familyGet<FamilyPlan[]>('/plans'+scope(ownerId));
+export const familyPreview=(command:unknown)=>familyPost<FamilyPreview>('/preview',{command,requestKey:crypto.randomUUID()});
+export const familyCommit=<T=Record<string,unknown>>(id:string)=>familyPost<T>('/commit',{proposalId:id,confirmed:true});
+export const familyCancel=(id:string)=>familyPost('/cancel',{proposalId:id});
+export const familyInspect=(ownerId?:string)=>familyPost<{id:string;scope:string;medicines:FamilyMedicine[];findings:{medicineId:number;type:string;message:string;medicine:{name:string;ownerName:string}}[];tasks:{id:string;status:string;medicine_id:number}[]}>('/inspect',{ownerId});
+export const familyAsk=(text:string,settings:Settings,selection:{ownerId?:string;medicineId?:number})=>familyPost<Record<string,unknown>>('/ai-chat',{text,selection,requestKey:crypto.randomUUID()},buildAiHeaders(settings));

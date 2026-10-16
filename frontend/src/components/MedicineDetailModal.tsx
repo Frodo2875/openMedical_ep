@@ -14,6 +14,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 import { InventoryPanel } from './InventoryPanel';
 
 interface MedicineDetailModalProps {
+  familyOwnerLabel?: string;
   medicine: Medicine | null;
   expiringDays: number;
   onClose: () => void;
@@ -95,6 +96,7 @@ export function MedicineDetailModal({
   onDelete,
   onInventoryChanged,
   onKnowledge,
+  familyOwnerLabel,
 }: MedicineDetailModalProps) {
   const { timezone } = useTimezone();
   const [deleting, setDeleting] = useState(false);
@@ -226,6 +228,7 @@ export function MedicineDetailModal({
 
           <Section title="用途 / 适应症" value={medicine.usage_desc} />
           <Section title="备注" value={medicine.notes} />
+          {familyOwnerLabel && <p className="text-sm text-ink2">管理归属：{familyOwnerLabel}（不代表用药适用人群）</p>}
           {onKnowledge && <button type="button" onClick={() => onKnowledge(medicine)} className="theme-button-secondary rounded-lg border px-4 py-2 text-sm">查询可信药品资料</button>}
           <button type="button" onClick={() => setInventoryOpen(value => !value)} className="theme-button-secondary rounded-lg border px-4 py-2 text-sm">
             {inventoryOpen ? '收起库存记录' : '库存历史与调整'}

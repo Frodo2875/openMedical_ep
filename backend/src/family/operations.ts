@@ -21,7 +21,6 @@ export function previewFamily(db:SqliteDatabase,actor:Actor,raw:unknown,key?:str
  }
  if(c.kind==='inventory'){
   const command={kind:'inventory',command:normalizeCommand(c.command),ownerId:String(c.ownerId||'legacy')};
-  if(command.command.type==='import')throw new InventoryError('批量导入请沿用原入口，确认后批量分配归属');
   return makePreview(db,command,()=>{owner(db,command.ownerId,true);const child=previewOperation(db,command.command,'family');if('medicineId'in child.command){const o=medicineOwner(db,child.command.medicineId);owner(db,o.id,true);if(o.id!==command.ownerId)throw new InventoryError('药品归属与当前选择不一致',409)}return {summary:`${owner(db,command.ownerId).name}：${child.summary}`,inventory:[child]}},key);
  }
  if(['plan_create','plan_edit','plan_status'].includes(c.kind)){const command=normalizePlan(c);return makePreview(db,command,()=>({summary:assessPlan(db,command)}),key)}
@@ -40,7 +39,7 @@ export function commitFamily(db:SqliteDatabase,actor:Actor,id:string,confirmed:u
  if(c.kind==='inventory'){
   owner(database,c.ownerId,true);if('medicineId'in c.command&&medicineOwner(database,c.command.medicineId).id!==c.ownerId)throw new InventoryError('药品归属已变化',409);
   const p=JSON.parse((database.prepare('SELECT preview_json FROM family_proposals WHERE id=?').get(id) as any).preview_json);
-  const r=commitOperation(database,p.inventory[0].id,true);if(c.command.type==='create')database.prepare('UPDATE family_ownership SET owner_id=?,version=version+1 WHERE medicine_id=?').run(c.ownerId,r.medicine!.id);
+  const r=commitOperation(database,p.inventory[0].id,true);if(c.command.type==='create'||c.command.type==='import')for(const medicineId of c.command.type==='create'?[r.medicine!.id]:r.entries.map(e=>e.medicine_id))database.prepare('UPDATE family_ownership SET owner_id=?,version=version+1 WHERE medicine_id=?').run(c.ownerId,medicineId);
   event(database,who,'inventory',{command:c.command,inventoryEntries:r.entries.map(e=>e.id),ownerIds:[c.ownerId]},c.ownerId,r.medicine?.id||c.command.medicineId);return r;
  }
  if(['plan_create','plan_edit','plan_status'].includes(c.kind))return executePlan(database,who,c);

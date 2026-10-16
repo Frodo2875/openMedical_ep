@@ -10,13 +10,14 @@ import {
   BotIcon,
   ClipboardCheck,
   BookOpen,
+  Users,
 } from 'lucide-react';
 
 interface LayoutProps {
   children: ReactNode;
-  activeTab: 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge';
+  activeTab: 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge' | 'family';
   resolvedTheme: 'light' | 'dark';
-  onTabChange: (tab: 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge') => void;
+  onTabChange: (tab: 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge' | 'family') => void;
   onToggleTheme: () => void;
   onOpenSettings: () => void;
   onOpenSidebar: () => void;
@@ -29,8 +30,9 @@ const tabs = [
   { id: 'inventory', label: '库存对话', icon: SlidersHorizontal },
   { id: 'patrol', label: '药箱巡检', icon: ClipboardCheck },
   { id: 'knowledge', label: '药品知识', icon: BookOpen },
+  { id: 'family', label: '家庭药箱', icon: Users },
 ] as const satisfies ReadonlyArray<{
-  id: 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge';
+  id: 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge' | 'family';
   label: string;
   icon: LucideIcon;
 }>;

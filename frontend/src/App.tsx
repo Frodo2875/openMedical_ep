@@ -22,9 +22,12 @@ import { StatsRow } from './components/StatsRow';
 import { InventoryChat } from './components/InventoryChat';
 import { PatrolPanel } from './components/PatrolPanel';
 import { KnowledgePanel } from './components/KnowledgePanel';
+import { FamilyPanel } from './components/FamilyPanel';
+import { familyContext, familyMedicines, familyPreview, familyCommit } from './lib/family';
+import type { FamilyContext, FamilyMedicine } from './types/family';
 import { searchMedicineKnowledge } from './lib/knowledge';
 
-type MainTab = 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge';
+type MainTab = 'ai' | 'manual' | 'inventory' | 'patrol' | 'knowledge' | 'family';
 const AI_SETUP_PROMPT_STORAGE_KEY = 'medkit_ai_setup_prompt_seen';
 
 function hasLocalAiSettings(settings: Settings) {
@@ -49,6 +52,12 @@ export default function App() {
     updateMedicine,
     deleteMedicine,
   } = useMedicines(settings.expiringDays);
+  const [family, setFamily] = useState<FamilyContext>();
+  const [familyRows, setFamilyRows] = useState<FamilyMedicine[]>([]);
+  const [familyFilter, setFamilyFilter] = useState('');
+  const [addOwnerId, setAddOwnerId] = useState('legacy');
+  async function refreshFamily() { try { const c = await familyContext(); setFamily(c); if(c.canManage) setFamilyRows(await familyMedicines()); } catch { /* Original single-user workflows stay available. */ } }
+  useEffect(() => { void refreshFamily(); }, [allMedicines]);
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
   const [editingMedicine, setEditingMedicine] = useState<Medicine | null>(null);
@@ -114,13 +123,16 @@ export default function App() {
   }, [settings.aiApiKey, settings.aiBaseUrl, settings.aiModel]);
 
   const handleCreate = async (data: MedicineDraft) => {
-    const created = await addMedicine(data);
+    let created: Medicine;
+    if (family?.canManage && addOwnerId !== 'legacy') { const p = await familyPreview({ kind: 'inventory', ownerId: addOwnerId, command: { type: 'create', medicine: data } }); created = (await familyCommit<{medicine:Medicine}>(p.id)).medicine; await refresh(); }
+    else created = await addMedicine(data);
     // Enrichment is independent: failure never rolls back a confirmed inventory entry.
     void searchMedicineKnowledge(created.id).catch(() => {});
   };
 
   const handleCreateBatch = async (items: MedicineDraft[]) => {
-    await createMedicinesBatch(items);
+    if (family?.canManage && addOwnerId !== 'legacy') { const p = await familyPreview({ kind: 'inventory', ownerId: addOwnerId, command: { type: 'import', medicines: items } }); await familyCommit(p.id); }
+    else await createMedicinesBatch(items);
     await refresh();
   };
 
@@ -161,6 +173,7 @@ export default function App() {
   };
 
   const filteredMedicines = medicines.filter((medicine) => {
+    if (familyFilter && !familyRows.some(m => m.id === medicine.id && m.owner_id === familyFilter)) return false;
     const query = manualQuery.trim().toLowerCase();
 
     if (!query) {
@@ -186,11 +199,12 @@ export default function App() {
     return haystack.includes(query);
   });
 
-  const hasActiveFilters = Boolean(filter.category || filter.status || manualQuery.trim());
+  const hasActiveFilters = Boolean(filter.category || filter.status || manualQuery.trim() || familyFilter);
 
   const handleClearListFilters = () => {
     setFilter((current) => ({ ...current, category: undefined, status: undefined }));
     setManualQuery('');
+    setFamilyFilter('');
   };
 
   const renderSidebar = (onClose?: () => void) => (
@@ -223,6 +237,7 @@ export default function App() {
         onOpenSidebar={() => setSidebarOpen(true)}
         onAddMedicine={handleOpenAddModal}
       >
+        {activeTab === 'family' && <FamilyPanel settings={settings} onChanged={async () => { await refresh(); await refreshFamily(); }} onKnowledge={m => { setKnowledgeMedicineId(m.id); setActiveTab('knowledge'); }} onMaintenance={() => setActiveTab('patrol')} />}
         {activeTab === 'inventory' && <InventoryChat settings={settings} onChanged={refresh} />}
         {activeTab === 'patrol' && <PatrolPanel settings={settings} onChanged={refresh} />}
         {activeTab === 'knowledge' && <KnowledgePanel settings={settings} medicines={allMedicines} initialMedicineId={knowledgeMedicineId} />}
@@ -247,6 +262,7 @@ export default function App() {
               <h2 className="text-[26px] font-semibold leading-none text-ink md:text-[30px]">
                 药品列表
               </h2>
+              {family?.canManage && <label className="mt-3 block text-sm">成员/公共药箱筛选<select aria-label="原列表归属筛选" className="ml-2 max-w-full rounded-lg border border-border bg-surface p-2" value={familyFilter} onChange={e => setFamilyFilter(e.target.value)}><option value="">全部归属</option>{family.owners.map(o => <option key={o.id} value={o.id}>{o.name}{o.archived ? '（已归档）' : ''} #{o.id}</option>)}</select></label>}
               <div className="mt-2.5">
                 <StatsRow stats={stats} expiringDays={settings.expiringDays} />
               </div>
@@ -321,6 +337,9 @@ export default function App() {
         initialData={editingMedicine || undefined}
         medicineId={editingMedicine?.id}
         settings={settings}
+        familyOwners={family?.canManage ? family.owners.filter(o => !o.archived) : undefined}
+        familyOwnerId={addOwnerId}
+        onFamilyOwnerChange={setAddOwnerId}
         onCreate={handleCreate}
         onCreateBatch={handleCreateBatch}
         onUpdate={handleUpdate}
@@ -329,6 +348,7 @@ export default function App() {
 
       <MedicineDetailModal
         medicine={detailMedicine}
+        familyOwnerLabel={familyRows.find(m => m.id === detailMedicine?.id)?.owner_name}
         onKnowledge={medicine => { setKnowledgeMedicineId(medicine.id); setDetailMedicine(null); setActiveTab('knowledge'); }}
         expiringDays={settings.expiringDays}
         onInventoryChanged={async medicine => { setDetailMedicine(await getMedicine(medicine.id)); await refresh(); }}

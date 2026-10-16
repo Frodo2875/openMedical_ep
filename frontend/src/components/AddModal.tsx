@@ -28,7 +28,12 @@ import { SelectMenu } from './SelectMenu';
 // Types
 // ---------------------------------------------------------------------------
 
+import type { FamilyOwner } from '../types/family';
+
 interface AddModalProps {
+  familyOwners?: FamilyOwner[];
+  familyOwnerId?: string;
+  onFamilyOwnerChange?: (id: string) => void;
   open: boolean;
   onClose: () => void;
   initialData?: Partial<Medicine>;
@@ -927,6 +932,9 @@ export function AddModal({
   onCreateBatch,
   onUpdate,
   onCreateSuccess,
+  familyOwners,
+  familyOwnerId = 'legacy',
+  onFamilyOwnerChange,
 }: AddModalProps) {
   const isEditMode = typeof medicineId === 'number';
 
@@ -1514,6 +1522,7 @@ export function AddModal({
           className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-5 sm:px-6"
           style={{ scrollBehavior: 'smooth' }}
         >
+          {!isEditMode && familyOwners && <label className="text-sm">录入药品归属<select aria-label="录入药品归属" className="mt-1 w-full rounded-lg border border-border bg-surface p-2" value={familyOwnerId} onChange={e => onFamilyOwnerChange?.(e.target.value)}>{familyOwners.map(o => <option key={o.id} value={o.id}>{o.name} #{o.id}</option>)}</select><span className="mt-1 block text-ink3">确认添加时一并保存所选归属；不代表医学适用人群。编辑已有药品的归属请到家庭药箱核对调整。</span></label>}
           {/* Step 1: Textarea + Image */}
           {!isEditMode && step === 1 && (
             <>
