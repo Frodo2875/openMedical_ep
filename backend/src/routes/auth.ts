@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import {bodyLimit} from 'hono/body-limit';
 import { getConnInfo } from '@hono/node-server/conninfo';
 
 import { isAuthEnabled, verifyPassword } from '../auth/password';
@@ -12,6 +13,7 @@ import {
 } from '../auth/session';
 
 export const authRouter = new Hono();
+authRouter.use('/login',bodyLimit({maxSize:16384}));
 
 function parseCookie(header: string | undefined, name: string): string | undefined {
   if (!header) return undefined;
@@ -88,10 +90,11 @@ authRouter.post('/login', async (c) => {
     return c.json({ error: 'Password is required' }, 400);
   }
 
+  // Reserve before asynchronous Argon2 verification so parallel guesses share the limit.
+  recordFailure(rateLimitKey);
   const valid = await verifyPassword(password);
 
   if (!valid) {
-    recordFailure(rateLimitKey);
     return c.json({ error: '密码错误' }, 401);
   }
 

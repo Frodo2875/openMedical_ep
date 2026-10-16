@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-16T08:16:43.130Z",
+  "checks": [
+    {
+      "name": "ownership task projection is immediate, historical report remains original",
+      "status": "passed",
+      "detail": {
+        "taskIdStable": true
+      }
+    },
+    {
+      "name": "unrelated stock allowed; related ownership invalidates pending family/maintenance preview",
+      "status": "passed"
+    },
+    {
+      "name": "server rejects cross-scope previews and task lookup excludes other members",
+      "status": "passed"
+    },
+    {
+      "name": "real browser member -> maintenance -> explicit all preserves context",
+      "status": "passed"
+    },
+    {
+      "name": "archiving hides daily tasks but preserves unresolved historical tasks; restore retains IDs",
+      "status": "passed"
+    }
+  ],
+  "realBrowser": true,
+  "personalDataAccessed": false
+}

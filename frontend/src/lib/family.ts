@@ -5,7 +5,7 @@ export const familyGet=<T>(path:string)=>request<{data:T}>(`/family${path}`).the
 export const familyPost=<T>(path:string,body:unknown,headers:Record<string,string>={})=>request<{data:T}>(`/family${path}`,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)}).then(r=>r.data);
 export const familyContext=()=>familyGet<FamilyContext>('/context');
 const scope=(ownerId?:string)=>ownerId?`?ownerId=${encodeURIComponent(ownerId)}`:'';
-export const familyMedicines=(ownerId?:string)=>familyGet<FamilyMedicine[]>('/medicines'+scope(ownerId));
+export const familyMedicines=(ownerId?:string,includeArchived=false)=>familyGet<FamilyMedicine[]>('/medicines'+(ownerId?scope(ownerId)+'&':'?')+'includeArchived='+String(includeArchived));
 export const familyHistory=(ownerId?:string)=>familyGet<FamilyEvent[]>('/history'+scope(ownerId));
 export const familyPlans=(ownerId?:string)=>familyGet<FamilyPlan[]>('/plans'+scope(ownerId));
 export const familyPreview=(command:unknown)=>familyPost<FamilyPreview>('/preview',{command,requestKey:crypto.randomUUID()});

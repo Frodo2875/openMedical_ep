@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "name": "actual production startup timer performs configured deterministic inspection and creates seven deduplicated tasks",
+      "status": "passed"
+    },
+    {
+      "name": "existing email transport reaches local SMTP sink; one failure preserves successful report and tasks",
+      "status": "passed"
+    },
+    {
+      "name": "browser manual inspection displays classifications and neither duplicates tasks nor changes inventory ledger",
+      "status": "passed"
+    },
+    {
+      "name": "browser repair confirms, cancels safely and replays a lost commit response once; V1 metadata and automatic task closure agree",
+      "status": "passed"
+    },
+    {
+      "name": "browser cannot falsely resolve an active issue; cleanup marking is confirmed and leaves stock unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "browser defer, resolved filter and immutable processing history work",
+      "status": "passed"
+    },
+    {
+      "name": "browser batch threshold and automatic schedule settings are previewed and persist only after confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "browser historical immutable report and actual CSV download work",
+      "status": "passed"
+    },
+    {
+      "name": "browser multi-intent dialogue confirms cleanup marking then displays actual missing-expiry results",
+      "status": "passed"
+    },
+    {
+      "name": "real model through mobile browser only proposes explicit field repair, confirms and records actual result",
+      "status": "passed"
+    }
+  ],
+  "modelCases": [],
+  "error": "Original SSE response did not finish within 130 seconds"
+}

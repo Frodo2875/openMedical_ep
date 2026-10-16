@@ -1,0 +1,60 @@
+{
+  "state": "running",
+  "startedAt": "2026-10-16T04:20:46.277Z",
+  "plannedEnd": "2026-10-17T04:20:46.277Z",
+  "updatedAt": "2026-10-16T04:22:51.303Z",
+  "hoursRequested": 24,
+  "elapsedSeconds": 125.026,
+  "requests": 1460,
+  "checks": [
+    {
+      "tick": 0,
+      "at": "2026-10-16T04:20:47.988Z",
+      "milliseconds": 1121,
+      "requests": 491,
+      "p95": 22.787248999999974,
+      "rssKiB": 112020,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 1
+    },
+    {
+      "at": "2026-10-16T04:20:48.896Z",
+      "backupRestoredThroughRealHttp": true,
+      "restartPreserved": true
+    },
+    {
+      "tick": 1,
+      "at": "2026-10-16T04:21:50.159Z",
+      "milliseconds": 1208,
+      "requests": 980,
+      "p95": 25.637816999995266,
+      "rssKiB": 96300,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 2
+    },
+    {
+      "tick": 2,
+      "at": "2026-10-16T04:22:51.302Z",
+      "milliseconds": 1091,
+      "requests": 1460,
+      "p95": 21.77254799999355,
+      "rssKiB": 98152,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 2
+    }
+  ],
+  "syntheticOnly": true,
+  "externalNotifications": false,
+  "modelCalls": 0,
+  "review": {
+    "effectiveState": "interrupted",
+    "reason": "No process or heartbeat after old tool session; cause not proven",
+    "notCountedAs24Hours": true
+  }
+}

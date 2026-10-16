@@ -152,7 +152,7 @@ python --version
 npm run dev
 ```
 
-前端访问 `http://localhost:5173`，后端为 `http://localhost:3000`；Ctrl+C 停止。当前机器的 Vite 可能绑定 IPv6 localhost，因此优先使用 `localhost:5173`。前端代理在 `frontend/vite.config.ts` 固定指向 3000，改变后端端口时需同步调整。
+前端访问 `http://localhost:5173`，后端为 `http://localhost:3000`；Ctrl+C 停止。当前机器的 Vite 可能绑定 IPv6 localhost，因此优先使用 `localhost:5173`。前端代理默认指向127.0.0.1:3000；改变后端端口时可同步设置MEDKIT_BACKEND_URL，见V4.1手册。
 
 ### 8.3 测试和生产构建
 
@@ -165,7 +165,7 @@ npm run build
 NODE_ENV=production npm start
 ```
 
-构建后访问 `http://localhost:3000`，该端口同时提供前端和 API。只执行 `npm start` 不会自动开启前端静态服务，需要 `NODE_ENV=production`。验证生产模式前停止占用 3000 的开发后端。
+构建后访问 `http://127.0.0.1:3000`，该端口同时提供前端和 API。只执行 `npm start` 不会自动开启前端静态服务，需要 `NODE_ENV=production`。验证生产模式前停止占用 3000 的开发后端。
 
 在另一个终端检查健康状态：
 
@@ -300,9 +300,15 @@ git clone --branch baseline/original-2026-10-15 tmp/baselines/baseline-original-
 
 - 原版冻结时未验证真实模型；V1现已使用用户配置的本机 `.env.local` 完成分轮真实文字模型与页面验收，证据和限制见 `09_V1_REAL_MODEL_ACCEPTANCE.md`。图片能力仍未覆盖，不能从文字验收推断。
 - V2已验证真实HTTP进程启动调度和原有邮件发送器至本地SMTP接收端的传输、失败隔离和去重，没有验证外部邮箱或其他平台实际送达。
-- 既有代理实现未应用 README 中的 `NO_PROXY` 规则，应在相关任务中处理并验证。
-- 上次安装时 npm 审计报告 31 项漏洞，含 3 项严重；升级是后续独立任务，不在本轮执行强制升级。
-- `.dockerignore` 尚未排除本机 `.conda`、`.npm-cache` 等目录，Docker 验收前应审查构建上下文。
+- V4.1已落实NO_PROXY，并验证后端实际全局代理的本地绕过；安装Undici6仍有实验性提示，范围见V4.1报告。
+- 历史安装审计31项含3严重；V4.1已授权专项升级，生产树0项，完整构建树仍8项告警，处理边界见V4_1/09_DEPENDENCY_REVIEW.md；不使用force掩盖兼容风险。
+- V4.1已排除本机Conda/npm缓存、嵌套SQLite/环境文件与密钥；Compose配置校验通过，实际镜像和daemon仍未验收。
 - 单瓶多行说明会被现有批量入口按换行拆分；这属于已有行为，后续如改变交互需明确回归范围。
 
 发现这些事项不意味着暂停所有二次开发；将其记录为实际限制，按后续授权任务和交付目标处理。
+
+## 11. V4.1综合优化授权与状态
+
+用户已授权完成综合评测提出的O-01～O-13优化，记录在[V4.1目录](V4_1/README.md)。功能回归831项、真实模型/浏览器与本地SMTP分轮通过，见[验收](V4_1/05_TEST_REPORT.md)、[总结](V4_1/06_SUMMARY.md)、[运行](V4_1/07_RUNBOOK.md)。新工作在maintenance/v4-1-hardening或合入后的develop/family-medkit-v4开展，不移动V4及以前固定标签。
+
+分步任务写入逐项确认；未关联或身份失效的说明书步骤仍未完成，不能用关联状态替代原文查询。归档不把异常假解决；当前范围与版本在服务端重验。24小时观察须检查实际进程/心跳和完成时间，不凭旧running记录判断；真人效率对照、专业药品审校/中文官方资料扩充仍待完成。未开展V5，未向真实药箱写测试数据，未公开部署或发外部通知。

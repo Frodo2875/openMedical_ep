@@ -1,0 +1,114 @@
+{
+  "acceptance": "pending_24_hour_window",
+  "directory": "/home/gxh/Projects/Agents_pro/open-medkit/tmp/v41-soak-24h-accepted",
+  "statusCommand": "node scripts/status-v41-observation.mjs /home/gxh/Projects/Agents_pro/open-medkit/tmp/v41-soak-24h-accepted",
+  "capturedAt": "2026-10-16T08:22:49.810854+00:00",
+  "snapshot": {
+    "state": "running",
+    "artifactSha256": "b6df62764765ab313ed2a952011a908078a2f63711c60a39dca934c2c2571283",
+    "startedAt": "2026-10-16T08:15:44.967Z",
+    "plannedEnd": "2026-10-17T08:15:44.967Z",
+    "updatedAt": "2026-10-16T08:21:54.416Z",
+    "hoursRequested": 24,
+    "elapsedSeconds": 369.449,
+    "requests": 3380,
+    "checks": [
+      {
+        "tick": 0,
+        "at": "2026-10-16T08:15:46.922Z",
+        "milliseconds": 1150,
+        "requests": 491,
+        "p95": 31.36925199999996,
+        "rssKiB": 112028,
+        "integrity": "ok",
+        "ledgerMismatches": 0,
+        "quantity": "20片",
+        "patrolReports": 1
+      },
+      {
+        "at": "2026-10-16T08:15:47.870Z",
+        "backupRestoredThroughRealHttp": true,
+        "restartPreserved": true
+      },
+      {
+        "tick": 1,
+        "at": "2026-10-16T08:16:49.000Z",
+        "milliseconds": 1078,
+        "requests": 980,
+        "p95": 25.418032999994466,
+        "rssKiB": 95616,
+        "integrity": "ok",
+        "ledgerMismatches": 0,
+        "quantity": "20片",
+        "patrolReports": 2
+      },
+      {
+        "tick": 2,
+        "at": "2026-10-16T08:17:50.102Z",
+        "milliseconds": 1084,
+        "requests": 1460,
+        "p95": 23.909289999995963,
+        "rssKiB": 96396,
+        "integrity": "ok",
+        "ledgerMismatches": 0,
+        "quantity": "20片",
+        "patrolReports": 2
+      },
+      {
+        "tick": 3,
+        "at": "2026-10-16T08:18:51.175Z",
+        "milliseconds": 1019,
+        "requests": 1940,
+        "p95": 21.714204999996582,
+        "rssKiB": 99132,
+        "integrity": "ok",
+        "ledgerMismatches": 0,
+        "quantity": "20片",
+        "patrolReports": 2
+      },
+      {
+        "tick": 4,
+        "at": "2026-10-16T08:19:52.244Z",
+        "milliseconds": 1015,
+        "requests": 2420,
+        "p95": 20.48560000001453,
+        "rssKiB": 101636,
+        "integrity": "ok",
+        "ledgerMismatches": 0,
+        "quantity": "20片",
+        "patrolReports": 2
+      },
+      {
+        "tick": 5,
+        "at": "2026-10-16T08:20:53.365Z",
+        "milliseconds": 1086,
+        "requests": 2900,
+        "p95": 24.688711999973748,
+        "rssKiB": 103736,
+        "integrity": "ok",
+        "ledgerMismatches": 0,
+        "quantity": "20片",
+        "patrolReports": 2
+      },
+      {
+        "tick": 6,
+        "at": "2026-10-16T08:21:54.415Z",
+        "milliseconds": 996,
+        "requests": 3380,
+        "p95": 20.498130000021774,
+        "rssKiB": 105460,
+        "integrity": "ok",
+        "ledgerMismatches": 0,
+        "quantity": "20片",
+        "patrolReports": 2
+      }
+    ],
+    "syntheticOnly": true,
+    "externalNotifications": false,
+    "modelCalls": 0,
+    "effectiveState": "running",
+    "processAlive": true,
+    "heartbeatStale": false
+  },
+  "notCountedAs24HourPass": true
+}

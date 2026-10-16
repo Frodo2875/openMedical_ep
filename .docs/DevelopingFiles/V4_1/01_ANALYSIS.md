@@ -1,6 +1,6 @@
 # V4.1 优化分析
 
-2026-10-16，用户明确授权完成综合评测提出的O-01～O-13并真实复验。原需求见../expanding（实际相对路径../../expanding/v4_requirements.md），不开展V5。
+2026-10-16，用户明确授权完成综合评测提出的O-01～O-13并真实复验。原需求见[V4需求](../../expanding/v4_requirements.md)，不开展V5。
 
 基线74d3d13，分支maintenance/v4-1-hardening；V4固定标签不移动。使用隔离SQLite、测试管理员和本机.env.local真实文字模型；不写真实药箱、不发送外部通知。
 

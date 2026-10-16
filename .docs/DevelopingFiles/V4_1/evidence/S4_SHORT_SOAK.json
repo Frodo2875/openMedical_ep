@@ -1,0 +1,116 @@
+{
+  "state": "passed",
+  "artifactSha256": "b6df62764765ab313ed2a952011a908078a2f63711c60a39dca934c2c2571283",
+  "startedAt": "2026-10-16T08:15:44.955Z",
+  "plannedEnd": "2026-10-16T08:16:02.955Z",
+  "updatedAt": "2026-10-16T08:16:02.956Z",
+  "hoursRequested": 0.005,
+  "elapsedSeconds": 18.001,
+  "requests": 3860,
+  "checks": [
+    {
+      "tick": 0,
+      "at": "2026-10-16T08:15:46.759Z",
+      "milliseconds": 1101,
+      "requests": 491,
+      "p95": 26.050562999999897,
+      "rssKiB": 110724,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 1
+    },
+    {
+      "at": "2026-10-16T08:15:47.673Z",
+      "backupRestoredThroughRealHttp": true,
+      "restartPreserved": true
+    },
+    {
+      "tick": 1,
+      "at": "2026-10-16T08:15:49.867Z",
+      "milliseconds": 1191,
+      "requests": 980,
+      "p95": 26.19154299999991,
+      "rssKiB": 114080,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 2
+    },
+    {
+      "tick": 2,
+      "at": "2026-10-16T08:15:51.959Z",
+      "milliseconds": 1088,
+      "requests": 1460,
+      "p95": 21.59210399999938,
+      "rssKiB": 116364,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 2
+    },
+    {
+      "tick": 3,
+      "at": "2026-10-16T08:15:53.833Z",
+      "milliseconds": 870,
+      "requests": 1940,
+      "p95": 19.237977999999202,
+      "rssKiB": 117892,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 2
+    },
+    {
+      "tick": 4,
+      "at": "2026-10-16T08:15:55.739Z",
+      "milliseconds": 903,
+      "requests": 2420,
+      "p95": 18.855428000000757,
+      "rssKiB": 120452,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 2
+    },
+    {
+      "tick": 5,
+      "at": "2026-10-16T08:15:58.230Z",
+      "milliseconds": 1489,
+      "requests": 2900,
+      "p95": 96.40143700000044,
+      "rssKiB": 121288,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 2
+    },
+    {
+      "tick": 6,
+      "at": "2026-10-16T08:16:00.220Z",
+      "milliseconds": 987,
+      "requests": 3380,
+      "p95": 19.67696799999976,
+      "rssKiB": 123524,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 2
+    },
+    {
+      "tick": 7,
+      "at": "2026-10-16T08:16:02.118Z",
+      "milliseconds": 896,
+      "requests": 3860,
+      "p95": 20.48381099999824,
+      "rssKiB": 123744,
+      "integrity": "ok",
+      "ledgerMismatches": 0,
+      "quantity": "20片",
+      "patrolReports": 2
+    }
+  ],
+  "syntheticOnly": true,
+  "externalNotifications": false,
+  "modelCalls": 0
+}

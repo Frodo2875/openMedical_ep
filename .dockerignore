@@ -14,7 +14,6 @@ tmp
 .docs
 .env
 .env.*
-!.env.example
 *.log
 .DS_Store
 
@@ -25,3 +24,14 @@ tmp
 *.db
 *.db-wal
 *.db-shm
+backend/data
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite
+**/*.sqlite3
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
+!.env.example

@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 
 import type { AiEnv } from '../middleware/apiKey';
 import { apiKeyMiddleware } from '../middleware/apiKey';
-import { buildChatCompletionsUrl, callAiJson, callAiText } from '../ai/client';
+import { fetchStream, callAiJson, callAiText } from '../ai/client';
 import { isRecord, parseAiJsonResponse } from '../ai/json-utils';
 import {
   type Medicine,
@@ -29,7 +29,7 @@ import {
   resolveQueryResult,
   stripQueryMetadata,
 } from '../ai/query';
-import { createSseProxyResponse } from '../ai/stream';
+import { createSseProxyResponse,streamErrorMessage } from '../ai/stream';
 import type { ChatMessage } from '../ai/types';
 
 export const aiRouter = new Hono<AiEnv>();
@@ -441,22 +441,7 @@ aiRouter.post('/query-stream', async (c) => {
       );
     }
 
-    const aiApiKey = c.get('aiApiKey');
-    const aiBaseUrl = c.get('aiBaseUrl');
-    const aiModel = c.get('aiModel');
-
-    const upstreamResponse = await fetch(buildChatCompletionsUrl(aiBaseUrl), {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${aiApiKey}`,
-      },
-      body: JSON.stringify({
-        model: aiModel,
-        messages: buildQueryMessages(question, medicines, todayStr, in30daysStr, expiringDays, responseStyle),
-        stream: true,
-      }),
-    });
+    const upstreamResponse = await fetchStream(c,buildQueryMessages(question, medicines, todayStr, in30daysStr, expiringDays, responseStyle),false);
 
     if (!upstreamResponse.ok) {
       let detail = `AI request failed with status ${upstreamResponse.status}`;
@@ -473,14 +458,15 @@ aiRouter.post('/query-stream', async (c) => {
     }
 
     const decoder = new TextDecoder();
+    let cancelled=false;
+    const reader=(upstreamResponse.body as ReadableStream<Uint8Array>).getReader();
     const sseStream = new ReadableStream({
       async start(controller) {
         let accumulated = '';
         let pendingText = '';
         let buffer = '';
-        const reader = (upstreamResponse.body as ReadableStream<Uint8Array>).getReader();
         const sendEvent = (payload: Record<string, unknown>) => {
-          controller.enqueue(encoder.encode(`data: ${JSON.stringify(payload)}\n\n`));
+          if(!cancelled)controller.enqueue(encoder.encode(`data: ${JSON.stringify(payload)}\n\n`));
         };
         const appendContent = (content: string) => {
           accumulated += content;
@@ -494,7 +480,7 @@ aiRouter.post('/query-stream', async (c) => {
         };
 
         try {
-          for (;;) {
+          upstream: for (;;) {
             const { done, value } = await reader.read();
             if (done) break;
 
@@ -506,7 +492,7 @@ aiRouter.post('/query-stream', async (c) => {
               const trimmed = line.trim();
               if (!trimmed || !trimmed.startsWith('data:')) continue;
               const payload = trimmed.slice(trimmed.indexOf(':') + 1).trim();
-              if (payload === '[DONE]') continue;
+              if (payload === '[DONE]') {await reader.cancel();break upstream;}
 
               try {
                 const chunk = JSON.parse(payload) as {
@@ -565,12 +551,14 @@ aiRouter.post('/query-stream', async (c) => {
         } catch (err) {
           sendEvent({
             type: 'error',
-            message: err instanceof Error ? err.message : 'Stream error',
+            message: streamErrorMessage(err),
           });
         } finally {
-          controller.close();
+          await reader.cancel().catch(()=>{});reader.releaseLock();
+          if(!cancelled)controller.close();
         }
       },
+      async cancel(reason){cancelled=true;await reader.cancel(reason).catch(()=>{})},
     });
 
     return new Response(sseStream, {

@@ -373,6 +373,9 @@ export async function parseMedicineStream(
           return;
         }
         reject(err);
+      } finally {
+        await reader.cancel().catch(() => {});
+        reader.releaseLock();
       }
     };
 
@@ -461,6 +464,9 @@ export async function parseMedicineImageStream(
           return;
         }
         reject(err);
+      } finally {
+        await reader.cancel().catch(() => {});
+        reader.releaseLock();
       }
     };
 
@@ -562,6 +568,9 @@ export async function parseMedicineBatchStream(
           return;
         }
         reject(err);
+      } finally {
+        await reader.cancel().catch(() => {});
+        reader.releaseLock();
       }
     };
 
@@ -674,6 +683,9 @@ export async function queryMedicinesStream(
           return;
         }
         reject(err);
+      } finally {
+        await reader.cancel().catch(() => {});
+        reader.releaseLock();
       }
     };
 

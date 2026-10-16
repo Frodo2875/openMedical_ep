@@ -1,62 +1,366 @@
-import {FamilyWorkflow} from './FamilyWorkflow';
-import type {FamilyWorkflow as Workflow} from '../types/family';
-import {useEffect,useState} from 'react';
-import type {Medicine,Settings} from '../types';
-import type {FamilyContext,FamilyMedicine,FamilyPreview,FamilyEvent,FamilyPlan} from '../types/family';
-import {familyContext,familyMedicines,familyHistory,familyPlans,familyPreview,familyCommit,familyCancel,familyInspect,familyAsk} from '../lib/family';
-const box='rounded-2xl border border-border bg-surface p-4 space-y-3';
-const input='w-full min-w-0 rounded-lg border border-border bg-bg px-3 py-2 text-ink';
-const button='theme-button-secondary rounded-lg border px-3 py-2 text-sm disabled:opacity-40';
-const kinds:Record<string,string>={member_create:'新增成员',member_edit:'修改称呼',member_archive:'归档/恢复',assign:'整批归属',transfer:'部分库存转移',inventory:'库存管理',plan_create:'创建既定计划',plan_edit:'修改计划',plan_status:'服药状态'};
-export function FamilyPanel({settings,onChanged,onKnowledge,onMaintenance,scopeValue,onScopeChange}:{settings:Settings;onChanged:()=>Promise<void>;onKnowledge:(m:Medicine)=>void;onMaintenance:(scope:string)=>void;scopeValue?:string;onScopeChange?:(scope:string)=>void}){
- const [createdWorkflow,setCreatedWorkflow]=useState<Workflow>();
- const [context,setContext]=useState<FamilyContext>(),[scope,setScope]=useState(scopeValue||''),[rows,setRows]=useState<FamilyMedicine[]>([]),[events,setEvents]=useState<FamilyEvent[]>([]),[plans,setPlans]=useState<FamilyPlan[]>([]);
- const [busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[pending,setPending]=useState<FamilyPreview>(),[selected,setSelected]=useState<number[]>([]);
- const [memberName,setMemberName]=useState(''),[duplicate,setDuplicate]=useState(false),[target,setTarget]=useState('public'),[reason,setReason]=useState('家庭管理员核对归属'),[amount,setAmount]=useState(''),[unit,setUnit]=useState('片');
- const [text,setText]=useState(''),[answer,setAnswer]=useState<Record<string,unknown>>(),[report,setReport]=useState<Awaited<ReturnType<typeof familyInspect>>>();
- const [planOwner,setPlanOwner]=useState(''),[planMedicine,setPlanMedicine]=useState(''),[planRows,setPlanRows]=useState<FamilyMedicine[]>([]),[editPlan,setEditPlan]=useState('');
- const [directions,setDirections]=useState(''),[startDate,setStartDate]=useState(''),[endDate,setEndDate]=useState(''),[times,setTimes]=useState(''),[weekdays,setWeekdays]=useState('daily'),[professional,setProfessional]=useState(false),[active,setActive]=useState(true),[reminders,setReminders]=useState(false),[channel,setChannel]=useState('email');
- const [statusPlan,setStatusPlan]=useState(''),[statusDate,setStatusDate]=useState(''),[statusTime,setStatusTime]=useState(''),[doseStatus,setDoseStatus]=useState('taken');
- async function load(){const c=await familyContext();setContext(c);if(c.canManage){const [ms,es,ps]=await Promise.all([familyMedicines(scope||undefined),familyHistory(scope||undefined),familyPlans(scope||undefined)]);setRows(ms);setEvents(es);setPlans(ps)}setSelected([])}
- async function task(fn:()=>Promise<unknown>){if(busy)return;setBusy(true);setError('');setMessage('');try{await fn()}catch(e){setError(e instanceof Error?e.message:'家庭操作失败，请核对')}finally{setBusy(false)}}
- useEffect(()=>{void task(load)},[scope]);
- useEffect(()=>{let cancelled=false;const old=plans.find(p=>p.id===editPlan&&p.owner_id===planOwner);setPlanMedicine(old?String(old.medicine_id):'');if(planOwner)void familyMedicines(planOwner).then(rows=>{if(!cancelled)setPlanRows(rows)}).catch(()=>{if(!cancelled)setPlanRows([])});else setPlanRows([]);return()=>{cancelled=true}},[planOwner,editPlan]);
- async function propose(command:unknown){setPending(await familyPreview(command))}
- async function save(){if(!pending)return;await familyCommit(pending.id);setPending(undefined);setMessage('家庭操作已确认完成');await load();await onChanged()}
- async function stop(){if(pending)await familyCancel(pending.id);setPending(undefined);setMessage('已取消，不执行家庭操作')}
- async function ask(){setAnswer(undefined);const r=await familyAsk(text,settings,{ownerId:scope||undefined,medicineId:selected.length===1?selected[0]:undefined});if(r.kind==='preview')setPending(r.preview as FamilyPreview);else if(r.kind==='workflow'){setCreatedWorkflow(r.workflow as Workflow);setMessage('已列出完整分步任务，请逐步核对');}else setAnswer(r)}
- async function download(){const r=await fetch(`/api/family/export${scope?'?ownerId='+encodeURIComponent(scope):''}`,{credentials:'include'});if(!r.ok)throw Error('导出失败或权限已撤销');const u=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=u;a.download='family-medkit.csv';a.click();URL.revokeObjectURL(u)}
- const members=context?.owners.filter(o=>o.kind==='member'&&!o.archived)||[];
- function edit(p:FamilyPlan){setEditPlan(p.id);setPlanOwner(p.owner_id);setPlanMedicine(String(p.medicine_id));setDirections(p.plan.directions);setStartDate(p.plan.startDate);setEndDate(p.plan.endDate);setTimes(p.plan.times.join(','));setWeekdays(p.plan.weekdays.join(','));setProfessional(false);setActive(Boolean(p.active));setReminders(p.plan.reminders);setChannel(p.plan.channels[0]||'email')}
- const ownerOptions=context?.owners.map(o=><option key={o.id} value={o.id}>{o.name}{o.archived?'（已归档）':''} #{o.id}</option>);
- const renderMedicines=(items:FamilyMedicine[])=><div className="overflow-x-auto"><table className="w-full min-w-[620px] text-left text-sm"><thead><tr><th>选择</th><th>药品/归属</th><th>规格/库存</th><th>有效期/位置</th><th>资料</th></tr></thead><tbody>{items.map(m=><tr key={m.id} className="border-t border-border"><td className="p-2"><input aria-label={`选择家庭批次 ${m.id}`} type="checkbox" checked={selected.includes(m.id)} onChange={e=>setSelected(e.target.checked?[...selected,m.id]:selected.filter(id=>id!==m.id))}/></td><td className="p-2">{m.name} #{m.id}<div className="text-ink3">{m.owner_name}</div></td><td className="p-2">{m.spec||'未填写'} / {m.quantity||'待核实'}</td><td className="p-2">{m.expires_at||'未知'}<div>{m.location||'未填写位置'}</div></td><td><button className={button} onClick={()=>onKnowledge(m)}>查看知识</button></td></tr>)}</tbody></table></div>;
- return <section className="min-h-0 flex-1 overflow-y-auto space-y-4 pb-6" aria-label="家庭药箱工作台">
-  <h2 className="text-2xl font-semibold">家庭药箱</h2>
-  <p className="text-sm text-ink2">家庭管理员模式：登录管理员可管理全部成员、公共及待分配药箱；成员称呼不授予权限。药品归属不表示适合该成员服用。</p>
-  {error&&<p role="alert" className="text-accent">{error}</p>}{message&&<p role="status">{message}</p>}
-  {context&&!context.canManage?<div className={box}>请先在服务端配置登录密码 AUTH_PASSWORD_HASH 并重启、登录，再管理家庭数据。原单用户药箱可继续使用；已有家庭数据时移除密码会关闭数据访问。</div>:context&&<>
-  <div className={box}><h3 className="font-semibold">家庭成员</h3><div className="grid gap-2 sm:grid-cols-2"><label>成员称呼<input aria-label="家庭成员称呼" className={input} value={memberName} onChange={e=>setMemberName(e.target.value)}/></label><div className="flex items-end gap-2"><button className={button} disabled={busy} onClick={()=>void task(()=>propose({kind:'member_create',name:memberName,allowDuplicate:duplicate}))}>预览新增成员</button><label className="text-sm"><input type="checkbox" checked={duplicate} onChange={e=>setDuplicate(e.target.checked)}/>已核对，仍创建同名成员</label></div></div>
-   <div className="space-y-2">{context.owners.filter(o=>o.kind==='member').map(o=><div key={o.id} className="flex flex-wrap items-center gap-2 border-t border-border pt-2"><span>{o.name} {o.archived?'（已归档）':''}<small className="ml-2 break-all text-ink3">#{o.id}</small></span><button className={button} disabled={busy||!memberName.trim()||Boolean(o.archived)} onClick={()=>void task(()=>propose({kind:'member_edit',ownerId:o.id,name:memberName}))} aria-label={`修改成员 ${o.id}`}>用上方称呼改名</button><button className={button} disabled={busy} onClick={()=>void task(()=>propose({kind:'member_archive',ownerId:o.id,archived:!o.archived}))} aria-label={`归档恢复成员 ${o.id}`}>{o.archived?'恢复':'归档'}</button></div>)}</div>
-  </div>
-  <div className={box}><h3 className="font-semibold">个人与公共药品清单</h3><div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]"><label className="min-w-0">药箱归属筛选<select aria-label="家庭归属筛选" disabled={busy} className={input} value={scope} onChange={e=>{setScope(e.target.value);onScopeChange?.(e.target.value);setReport(undefined);setAnswer(undefined)}}><option value="">整个家庭（管理员有权范围）</option>{ownerOptions}</select></label><button className={button} disabled={busy} onClick={()=>void task(download)}>导出当前家庭清单</button><button className={button} disabled={busy} onClick={()=>void task(load)}>刷新家庭药箱</button></div>
-   {renderMedicines(rows)}{!rows.length&&<p>当前范围没有药品。</p>}
-   <div className="grid gap-2 sm:grid-cols-3"><label>目标归属<select aria-label="归属调整目标" className={input} value={target} onChange={e=>setTarget(e.target.value)}>{context.owners.filter(o=>!o.archived).map(o=><option key={o.id} value={o.id}>{o.name} #{o.id}</option>)}</select></label><label>调整原因<input aria-label="家庭调整原因" className={input} value={reason} onChange={e=>setReason(e.target.value)}/></label><button className={button} disabled={busy||!selected.length} onClick={()=>void task(()=>propose({kind:'assign',ownerId:target,medicineIds:selected,reason}))}>预览整批归属调整（{selected.length}批）</button></div>
-   <div className="grid gap-2 sm:grid-cols-3"><label>部分转移数量<input aria-label="部分转移数量" className={input} value={amount} onChange={e=>setAmount(e.target.value)}/></label><label>原单位<input aria-label="部分转移单位" className={input} value={unit} onChange={e=>setUnit(e.target.value)}/></label><button className={button} disabled={busy||selected.length!==1} onClick={()=>void task(()=>propose({kind:'transfer',medicineId:selected[0],ownerId:target,amount,unit,reason}))}>预览部分库存转移</button></div><p className="text-sm text-ink3">整批调整不改库存；部分转移新建目标批次，不换算、不合并、不表示服药。</p>
-  </div>
-  <div className={box}><h3 className="font-semibold">家庭管理对话</h3><label>管理指令<textarea aria-label="家庭管理指令" className={input} value={text} onChange={e=>setText(e.target.value)} placeholder="例如：检查妈妈的药箱；把妈妈的布洛芬整批归入公共药箱"/></label><p className="text-sm text-ink3">只将你提交的指令发送至已配置模型，不发送成员档案或完整药箱。原文含私人信息时请先核对。</p><button className={button} disabled={busy||!text.trim()} onClick={()=>void task(ask)}>解析家庭管理指令</button>
-   {answer&&<div aria-label="家庭对话结果"><p role="status">{String(answer.message||`已查询：${answer.kind}`)}</p>{Array.isArray(answer.medicines)&&renderMedicines(answer.medicines as FamilyMedicine[])}{Array.isArray(answer.members)&&(answer.members as {id:string;name:string}[]).map(m=><p key={m.id}>{m.name} #{m.id}</p>)}{answer.kind==='inspection'&&<button className={button} onClick={()=>setReport(answer.report as Awaited<ReturnType<typeof familyInspect>>)}>查看对话巡检报告</button>}{answer.kind==='history'&&<p>已查到{Array.isArray(answer.events)?answer.events.length:0}条归属记录，可在下方审计查看。</p>}{answer.kind==='knowledge'&&<button className={button} onClick={()=>onKnowledge(answer.medicine as Medicine)}>打开该批次知识资料</button>}</div>}
-  </div>
-  <FamilyWorkflow created={createdWorkflow} settings={settings} ownerId={scope||undefined} medicineId={selected.length===1?selected[0]:undefined} onChanged={async()=>{await load();await onChanged()}} onKnowledge={onKnowledge}/>
-  <div className={box}><h3 className="font-semibold">成员与家庭巡检</h3><button className={button} disabled={busy} onClick={()=>void task(async()=>setReport(await familyInspect(scope||undefined)))}>巡检当前家庭范围</button><button className={button} onClick={()=>onMaintenance(scope)}>处理维护任务</button>{report&&<div aria-label="家庭巡检报告"><p>已检查{report.medicines.length}批，发现{report.findings.length}项异常，当前范围待办{report.tasks.length}项。</p>{report.findings.map((f,i)=><p key={i} className="border-t border-border py-2 text-sm">{f.medicine.ownerName} / {f.medicine.name} #{f.medicineId}：{f.message}</p>)}</div>}</div>
-  <div className={box}><h3 className="font-semibold">既定医嘱计划</h3><p className="text-sm text-ink3">只记录已经明确的医嘱/药师安排。空缺不推测；提醒不等于服药，服药记录不自动扣库存。</p>
-   <div className="grid gap-3 sm:grid-cols-2"><label>计划成员<select aria-label="计划成员" className={input} value={planOwner} onChange={e=>setPlanOwner(e.target.value)}><option value="">请选择</option>{members.map(o=><option key={o.id} value={o.id}>{o.name} #{o.id}</option>)}</select></label><label>计划药品<select aria-label="计划药品" className={input} value={planMedicine} onChange={e=>setPlanMedicine(e.target.value)}><option value="">请选择已归属批次</option>{planRows.map(m=><option key={m.id} value={m.id}>{m.name} #{m.id} {m.spec}</option>)}</select></label><label>开始日期<input aria-label="计划开始日期" className={input} type="date" value={startDate} onChange={e=>setStartDate(e.target.value)}/></label><label>结束日期<input aria-label="计划结束日期" className={input} type="date" value={endDate} onChange={e=>setEndDate(e.target.value)}/></label><label>明确时间（HH:mm，逗号分隔）<input aria-label="计划时间" className={input} value={times} onChange={e=>setTimes(e.target.value)} placeholder="08:00,20:00"/></label><label>星期安排<select aria-label="计划星期" className={input} value={weekdays} onChange={e=>setWeekdays(e.target.value)}><option value="daily">每天</option><option value="1,2,3,4,5">周一至周五</option><option value="0,6">周末</option>{weekdays!=='daily'&&weekdays!=='1,2,3,4,5'&&weekdays!=='0,6'&&<option value={weekdays}>原计划：{weekdays}</option>}</select></label></div>
-   <label>已确认的医嘱原文<textarea aria-label="既定医嘱原文" className={input} value={directions} onChange={e=>setDirections(e.target.value)}/></label><div className="flex flex-wrap gap-3"><label><input aria-label="已确认专业指导" type="checkbox" checked={professional} onChange={e=>setProfessional(e.target.checked)}/>已核对医嘱/药师安排及所有计划字段</label><label><input type="checkbox" checked={active} onChange={e=>setActive(e.target.checked)}/>计划启用</label><label><input aria-label="启用计划提醒" type="checkbox" checked={reminders} onChange={e=>setReminders(e.target.checked)}/>发送定时提醒</label><select aria-label="计划提醒渠道" className={input+' max-w-44'} value={channel} onChange={e=>setChannel(e.target.value)}>{['email','telegram','discord','feishu'].map(c=><option key={c}>{c}</option>)}</select></div>
-   <button className={button} disabled={busy} onClick={()=>void task(()=>propose({kind:editPlan?'plan_edit':'plan_create',...(editPlan?{planId:editPlan}:{}),ownerId:planOwner,medicineId:Number(planMedicine),directions,startDate,endDate,times:times.split(/[,，]/).map(t=>t.trim()).filter(Boolean),weekdays:weekdays==='daily'?[0,1,2,3,4,5,6]:weekdays.split(',').map(Number),professionalConfirmed:professional,active,reminders,channels:reminders?[channel]:[]}))}>{editPlan?'预览计划修改':'预览既定计划'}</button>{editPlan&&<button className={button} onClick={()=>{setEditPlan('');setProfessional(false)}}>取消编辑，改为新建</button>}
-   <div aria-label="已保存服药计划">{plans.map(p=><article key={p.id} className="border-t border-border pt-3 text-sm"><p>{p.owner_name} / {p.medicine_name} #{p.medicine_id}：{p.plan.directions}</p><p>{p.plan.startDate}至{p.plan.endDate} {p.plan.times.join('、')}；{p.archived?'成员已归档，停止提醒':p.active?'计划启用':'计划停用'}</p><button className={button} disabled={Boolean(p.archived)} onClick={()=>edit(p)}>编辑既定计划</button><p>服药记录{p.records.length}条；提醒记录{p.deliveries.length}条</p>{p.records.map(r=><p key={r.id}>{r.date} {r.time}：{{taken:'已服用',not_taken:'未服用',skipped:'跳过'}[r.status]||r.status}</p>)}{p.deliveries.map(d=><p key={d.id}>{d.date} {d.time} {d.channel}：{{sent:'已发送',failed:'发送失败',sending:'发送中',pending:'待发送'}[d.status]||d.status}{d.error?'；'+d.error:''}</p>)}</article>)}</div>
-   <h4 className="font-semibold">明确记录服药状态</h4><div className="grid gap-2 sm:grid-cols-2"><select aria-label="服药记录计划" className={input} value={statusPlan} onChange={e=>setStatusPlan(e.target.value)}><option value="">请选择</option>{plans.filter(p=>!p.archived).map(p=><option key={p.id} value={p.id}>{p.owner_name} / {p.medicine_name}</option>)}</select><input aria-label="服药记录日期" className={input} type="date" value={statusDate} onChange={e=>setStatusDate(e.target.value)}/><input aria-label="服药记录时间" className={input} type="time" value={statusTime} onChange={e=>setStatusTime(e.target.value)}/><select aria-label="服药记录状态" className={input} value={doseStatus} onChange={e=>setDoseStatus(e.target.value)}><option value="taken">已服用</option><option value="not_taken">未服用</option><option value="skipped">跳过</option></select></div><button className={button} disabled={busy} onClick={()=>void task(()=>propose({kind:'plan_status',planId:statusPlan,date:statusDate,time:statusTime,status:doseStatus}))}>预览服药状态记录</button>
-  </div>
-  <div className={box} aria-label="家庭操作历史"><h3 className="font-semibold">归属与成员操作历史</h3>{events.map(e=><p key={e.id} className="border-t border-border py-2 text-sm">{e.created_at} · {kinds[e.kind]||e.kind} · {context.owners.find(o=>o.id===e.owner_id)?.name||'家庭'}{e.medicine_id?` / 批次#${e.medicine_id}`:''}{typeof e.details.reason==='string'?` · ${e.details.reason}`:''}</p>)}</div>
-  </>}
-  {pending&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"><div role="dialog" aria-modal="true" aria-label="核对家庭操作" className="max-h-[85dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-surface p-5 space-y-4"><h3 className="text-lg font-semibold">核对家庭操作</h3><p className="whitespace-pre-wrap break-words">{pending.summary}</p>{pending.warnings.map(w=><p key={w} className="text-sm text-ink3">{w}</p>)}{error&&<p role="alert" className="text-accent">{error}</p>}<div className="flex justify-end gap-3"><button className={button} disabled={busy} onClick={()=>void task(stop)}>取消家庭操作</button><button className="rounded-lg bg-accent px-4 py-2 text-white disabled:opacity-40" disabled={busy} onClick={()=>void task(save)}>确认家庭操作</button></div></div></div>}
- </section>
+import { FamilyMembers } from "./family/FamilyMembers";
+import { FamilyOwnership } from "./family/FamilyOwnership";
+import { FamilyMedicineTable } from "./family/FamilyMedicineTable";
+import { FamilyPatrol } from "./family/FamilyPatrol";
+import { FamilyPlans } from "./family/FamilyPlans";
+import { FamilyWorkflow } from "./FamilyWorkflow";
+import type { FamilyWorkflow as Workflow } from "../types/family";
+import { useEffect, useState } from "react";
+import type { Medicine, Settings } from "../types";
+import type {
+  FamilyContext,
+  FamilyMedicine,
+  FamilyPreview,
+  FamilyEvent,
+  FamilyPlan,
+} from "../types/family";
+import {
+  familyContext,
+  familyMedicines,
+  familyHistory,
+  familyPlans,
+  familyPreview,
+  familyCommit,
+  familyCancel,
+  familyInspect,
+  familyAsk,
+} from "../lib/family";
+const box = "rounded-2xl border border-border bg-surface p-4 space-y-3";
+const input =
+  "w-full min-w-0 rounded-lg border border-border bg-bg px-3 py-2 text-ink";
+const button =
+  "theme-button-secondary rounded-lg border px-3 py-2 text-sm disabled:opacity-40";
+const kinds: Record<string, string> = {
+  member_create: "新增成员",
+  member_edit: "修改称呼",
+  member_archive: "归档/恢复",
+  assign: "整批归属",
+  transfer: "部分库存转移",
+  inventory: "库存管理",
+  plan_create: "创建既定计划",
+  plan_edit: "修改计划",
+  plan_status: "服药状态",
+};
+export function FamilyPanel({
+  settings,
+  onChanged,
+  onKnowledge,
+  onMaintenance,
+  scopeValue,
+  onScopeChange,
+  onInventory,
+}: {
+  settings: Settings;
+  onChanged: () => Promise<void>;
+  onKnowledge: (m: Medicine) => void;
+  onMaintenance: (scope: string) => void;
+  scopeValue?: string;
+  onScopeChange?: (scope: string) => void;
+  onInventory?: (m: Medicine) => void;
+}) {
+  const [includeArchived, setIncludeArchived] = useState(false);
+  const [createdWorkflow, setCreatedWorkflow] = useState<Workflow>();
+  const [context, setContext] = useState<FamilyContext>(),
+    [scope, setScope] = useState(scopeValue || ""),
+    [rows, setRows] = useState<FamilyMedicine[]>([]),
+    [events, setEvents] = useState<FamilyEvent[]>([]),
+    [plans, setPlans] = useState<FamilyPlan[]>([]);
+  const [busy, setBusy] = useState(false),
+    [error, setError] = useState(""),
+    [message, setMessage] = useState(""),
+    [pending, setPending] = useState<FamilyPreview>(),
+    [selected, setSelected] = useState<number[]>([]);
+  const [text, setText] = useState(""),
+    [answer, setAnswer] = useState<Record<string, unknown>>(),
+    [report, setReport] = useState<Awaited<ReturnType<typeof familyInspect>>>();
+  async function load() {
+    const c = await familyContext();
+    setContext(c);
+    if (c.canManage) {
+      const [ms, es, ps] = await Promise.all([
+        familyMedicines(scope || undefined, includeArchived),
+        familyHistory(scope || undefined),
+        familyPlans(scope || undefined),
+      ]);
+      setRows(ms);
+      setEvents(es);
+      setPlans(ps.filter((p) => scope || includeArchived || !p.archived));
+    }
+    setSelected([]);
+  }
+  async function task(fn: () => Promise<unknown>) {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      await fn();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "家庭操作失败，请核对");
+    } finally {
+      setBusy(false);
+    }
+  }
+  useEffect(() => {
+    void task(load);
+  }, [scope, includeArchived]);
+  async function propose(command: unknown) {
+    setPending(await familyPreview(command));
+  }
+  async function save() {
+    if (!pending) return;
+    await familyCommit(pending.id);
+    setPending(undefined);
+    setMessage("家庭操作已确认完成");
+    await load();
+    await onChanged();
+  }
+  async function stop() {
+    if (pending) await familyCancel(pending.id);
+    setPending(undefined);
+    setMessage("已取消，不执行家庭操作");
+  }
+  async function ask() {
+    setAnswer(undefined);
+    const r = await familyAsk(text, settings, {
+      ownerId: scope || undefined,
+      medicineId: selected.length === 1 ? selected[0] : undefined,
+    });
+    if (r.kind === "preview") setPending(r.preview as FamilyPreview);
+    else if (r.kind === "workflow") {
+      setCreatedWorkflow(r.workflow as Workflow);
+      setMessage("已列出完整分步任务，请逐步核对");
+    } else setAnswer(r);
+  }
+  async function download() {
+    const r = await fetch(
+      `/api/family/export${scope ? "?ownerId=" + encodeURIComponent(scope)+"&" : "?"}includeArchived=${includeArchived}`,
+      { credentials: "include" },
+    );
+    if (!r.ok) throw Error("导出失败或权限已撤销");
+    const u = URL.createObjectURL(await r.blob()),
+      a = document.createElement("a");
+    a.href = u;
+    a.download = "family-medkit.csv";
+    a.click();
+    URL.revokeObjectURL(u);
+  }
+  const renderMedicines = (items: FamilyMedicine[]) => (
+    <FamilyMedicineTable
+      items={items}
+      selected={selected}
+      setSelected={setSelected}
+      onKnowledge={onKnowledge}
+      onInventory={onInventory}
+    />
+  );
+  return (
+    <section
+      className="min-h-0 flex-1 overflow-y-auto space-y-4 pb-6"
+      aria-label="家庭药箱工作台"
+    >
+      <h2 className="text-2xl font-semibold">家庭药箱</h2>
+      <p className="text-sm text-ink2">
+        家庭管理员模式：登录管理员可管理全部成员、公共及待分配药箱；成员称呼不授予权限。药品归属不表示适合该成员服用。
+      </p>
+      {error && (
+        <p role="alert" className="text-accent">
+          {error}
+        </p>
+      )}
+      {message && <p role="status">{message}</p>}
+      {context && !context.canManage ? (
+        <div className={box}>
+          请先在服务端配置登录密码 AUTH_PASSWORD_HASH
+          并重启、登录，再管理家庭数据。原单用户药箱可继续使用；已有家庭数据时移除密码会关闭数据访问。
+        </div>
+      ) : (
+        context && (
+          <>
+            <FamilyMembers
+              owners={context.owners}
+              busy={busy}
+              onPropose={(c) => task(() => propose(c))}
+            />
+            <FamilyOwnership
+              includeArchived={includeArchived}
+              onIncludeArchived={setIncludeArchived}
+              owners={context.owners}
+              rows={rows}
+              scope={scope}
+              selected={selected}
+              setSelected={setSelected}
+              busy={busy}
+              onScopeChange={(id) => {
+                setScope(id);
+                onScopeChange?.(id);
+                setReport(undefined);
+                setAnswer(undefined);
+              }}
+              onExport={() => task(download)}
+              onRefresh={() => task(load)}
+              onPropose={(c) => task(() => propose(c))}
+              onKnowledge={onKnowledge}
+              onInventory={onInventory}
+            />
+            <div className={box}>
+              <h3 className="font-semibold">家庭管理对话</h3>
+              <label>
+                管理指令
+                <textarea
+                  aria-label="家庭管理指令"
+                  className={input}
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  placeholder="例如：检查妈妈的药箱；把妈妈的布洛芬整批归入公共药箱"
+                />
+              </label>
+              <p className="text-sm text-ink3">
+                只将你提交的指令发送至已配置模型，不发送成员档案或完整药箱。原文含私人信息时请先核对。
+              </p>
+              <button
+                className={button}
+                disabled={busy || !text.trim()}
+                onClick={() => void task(ask)}
+              >
+                解析家庭管理指令
+              </button>
+              {answer && (
+                <div aria-label="家庭对话结果">
+                  <p role="status">
+                    {String(answer.message || `已查询：${answer.kind}`)}
+                  </p>
+                  {Array.isArray(answer.medicines) &&
+                    renderMedicines(answer.medicines as FamilyMedicine[])}
+                  {Array.isArray(answer.members) &&
+                    (answer.members as { id: string; name: string }[]).map(
+                      (m) => (
+                        <p key={m.id}>
+                          {m.name} #{m.id}
+                        </p>
+                      ),
+                    )}
+                  {answer.kind === "inspection" && (
+                    <button
+                      className={button}
+                      onClick={() =>
+                        setReport(
+                          answer.report as Awaited<
+                            ReturnType<typeof familyInspect>
+                          >,
+                        )
+                      }
+                    >
+                      查看对话巡检报告
+                    </button>
+                  )}
+                  {answer.kind === "history" && (
+                    <p>
+                      已查到
+                      {Array.isArray(answer.events) ? answer.events.length : 0}
+                      条归属记录，可在下方审计查看。
+                    </p>
+                  )}
+                  {answer.kind === "knowledge" && (
+                    <button
+                      className={button}
+                      onClick={() => onKnowledge(answer.medicine as Medicine)}
+                    >
+                      打开该批次知识资料
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+            <FamilyWorkflow
+              created={createdWorkflow}
+              settings={settings}
+              ownerId={scope || undefined}
+              medicineId={selected.length === 1 ? selected[0] : undefined}
+              onChanged={async () => {
+                await load();
+                await onChanged();
+              }}
+              onKnowledge={onKnowledge}
+            />
+            <FamilyPatrol
+              busy={busy}
+              report={report}
+              onInspect={() =>
+                task(async () =>
+                  setReport(await familyInspect(scope || undefined)),
+                )
+              }
+              onMaintenance={() => onMaintenance(scope)}
+            />
+            <FamilyPlans
+              onOwnerChange={(id) => {
+                setScope(id);
+                onScopeChange?.(id);
+                setReport(undefined);
+                setAnswer(undefined);
+              }}
+              owners={context.owners}
+              plans={plans}
+              busy={busy}
+              onPropose={(c) => task(() => propose(c))}
+            />
+            <div className={box} aria-label="家庭操作历史">
+              <h3 className="font-semibold">归属与成员操作历史</h3>
+              {events.map((e) => (
+                <p key={e.id} className="border-t border-border py-2 text-sm">
+                  {e.created_at} · {kinds[e.kind] || e.kind} ·{" "}
+                  {context.owners.find((o) => o.id === e.owner_id)?.name ||
+                    "家庭"}
+                  {e.medicine_id ? ` / 批次#${e.medicine_id}` : ""}
+                  {typeof e.details.reason === "string"
+                    ? ` · ${e.details.reason}`
+                    : ""}
+                </p>
+              ))}
+            </div>
+          </>
+        )
+      )}
+      {pending && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="核对家庭操作"
+            className="max-h-[85dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-surface p-5 space-y-4"
+          >
+            <h3 className="text-lg font-semibold">核对家庭操作</h3>
+            <p className="whitespace-pre-wrap break-words">{pending.summary}</p>
+            {pending.warnings.map((w) => (
+              <p key={w} className="text-sm text-ink3">
+                {w}
+              </p>
+            ))}
+            {error && (
+              <p role="alert" className="text-accent">
+                {error}
+              </p>
+            )}
+            <div className="flex justify-end gap-3">
+              <button
+                className={button}
+                disabled={busy}
+                onClick={() => void task(stop)}
+              >
+                取消家庭操作
+              </button>
+              <button
+                className="rounded-lg bg-accent px-4 py-2 text-white disabled:opacity-40"
+                disabled={busy}
+                onClick={() => void task(save)}
+              >
+                确认家庭操作
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }

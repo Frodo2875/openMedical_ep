@@ -10,6 +10,8 @@ const SSE_HEADERS = {
   Connection: 'keep-alive',
 } as const;
 
+export function streamErrorMessage(error:unknown){const message=error instanceof Error?error.message:'Stream error';return /timeout|timed out|aborted/i.test(message)?'模型响应超时或连接中断，请重试；此次解析未自动提交写入。':message;}
+
 type SseEvent = Record<string, unknown>;
 
 interface SseProxyOptions<TDone> {
@@ -67,18 +69,19 @@ export async function createSseProxyResponse<TDone>(
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
 
+  let cancelled=false;
+  const reader=(upstreamResponse.body as ReadableStream<Uint8Array>).getReader();
   const sseStream = new ReadableStream({
     async start(controller) {
       let accumulated = '';
       let buffer = '';
-      const reader = (upstreamResponse.body as ReadableStream<Uint8Array>).getReader();
 
       const sendEvent = (event: SseEvent) => {
-        controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
+        if(!cancelled)controller.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
       };
 
       try {
-        for (;;) {
+        upstream: for (;;) {
           const { done, value } = await reader.read();
           if (done) break;
 
@@ -90,7 +93,7 @@ export async function createSseProxyResponse<TDone>(
             const trimmed = line.trim();
             if (!trimmed || !trimmed.startsWith('data:')) continue;
             const payload = trimmed.slice(trimmed.indexOf(':') + 1).trim();
-            if (payload === '[DONE]') continue;
+            if (payload === '[DONE]') {await reader.cancel();break upstream;}
 
             const content = getStreamChunkText(payload);
             if (content) {
@@ -130,12 +133,14 @@ export async function createSseProxyResponse<TDone>(
       } catch (err) {
         sendEvent({
           type: 'error',
-          message: err instanceof Error ? err.message : 'Stream error',
+          message: streamErrorMessage(err),
         });
       } finally {
-        controller.close();
+        await reader.cancel().catch(()=>{});reader.releaseLock();
+        if(!cancelled)controller.close();
       }
     },
+    async cancel(reason){cancelled=true;await reader.cancel(reason).catch(()=>{})},
   });
 
   return new Response(sseStream, { headers: SSE_HEADERS });

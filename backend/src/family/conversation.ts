@@ -33,7 +33,7 @@ export function familyAnswer(db:SqliteDatabase,actor:Actor,textRaw:unknown,plan:
    if(p.intent==='member_edit'&&!p.newName)throw new InventoryError('请提供新的称呼',409);
    return {kind:'preview',preview:previewFamily(db,actor,p.intent==='member_edit'?{kind:'member_edit',ownerId:source.id,name:p.newName}:{kind:'member_archive',ownerId:source.id,archived:p.intent==='member_archive'},key)};
   }
-  if(p.intent==='medicines')return {kind:'medicines',medicines:medicines(db,actor,source?.id),scope:source?.id||'all'};
+  if(p.intent==='medicines')return {kind:'medicines',medicines:medicines(db,actor,source?.id).filter(m=>source||/包含归档|含归档|含历史/.test(text)||!m.owner_archived),scope:source?.id||'all'};
   if(p.intent==='inspect')return {kind:'inspection',report:inspectFamily(db,actor,source?.id)};
   if(p.intent==='history')return {kind:'history',events:history(db,actor,source?.id),message:'归属历史按原参与成员留存；库存流水可从批次详情查看。'};
   let matches=medicines(db,actor,source?.id);if(selection.medicineId)matches=matches.filter(m=>m.id===selection.medicineId);if(p.medicineName){const exact=matches.filter(m=>m.name===p.medicineName);if(exact.length)matches=exact;else {

@@ -17,10 +17,10 @@ familyRouter.onError((e,c)=>c.json({error:e instanceof InventoryError||e instanc
 familyRouter.get('/context',c=>{const canManage=sessionAdmin(c.req.header('cookie'));return c.json({data:{mode:'household-admin',authConfigured:isAuthEnabled(),canManage,scope:canManage?'all-members-public-unassigned':'none',owners:canManage?owners(getDb(),admin):[]}})});
 familyRouter.use('*',requireFamilyAdmin);
 familyRouter.get('/members',c=>c.json({data:owners(getDb(),admin)}));
-familyRouter.get('/medicines',c=>c.json({data:medicines(getDb(),admin,c.req.query('ownerId'))}));
+familyRouter.get('/medicines',c=>c.json({data:medicines(getDb(),admin,c.req.query('ownerId')).filter(m=>c.req.query('ownerId')||c.req.query('includeArchived')==='true'||!m.owner_archived)}));
 familyRouter.get('/history',c=>c.json({data:history(getDb(),admin,c.req.query('ownerId'))}));
 familyRouter.get('/plans',c=>c.json({data:plans(getDb(),admin,c.req.query('ownerId'))}));
-familyRouter.get('/export',c=>c.body(familyCsv(getDb(),admin,c.req.query('ownerId')),200,{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="family-medkit.csv"'}));
+familyRouter.get('/export',c=>c.body(familyCsv(getDb(),admin,c.req.query('ownerId'),c.req.query('includeArchived')==='true'),200,{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="family-medkit.csv"'}));
 familyRouter.post('/preview',async c=>{const b=await c.req.json();return c.json({data:previewFamily(getDb(),admin,b.command,b.requestKey)})});
 familyRouter.post('/commit',async c=>{const b=await c.req.json();return c.json({data:commitFamily(getDb(),admin,b.proposalId,b.confirmed)})});
 familyRouter.post('/cancel',async c=>{const b=await c.req.json();return c.json({data:cancel(getDb(),admin,b.proposalId)})});

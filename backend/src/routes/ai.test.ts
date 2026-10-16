@@ -281,3 +281,14 @@ describe('streaming connection failures', () => {
     });
   });
 });
+
+it('query SSE finishes at provider DONE even if upstream HTTP stays open',async()=>{
+ const {fetchStream}=await import('../ai/client');testDb.prepare("INSERT INTO medicines(name,quantity) VALUES('布洛芬','10片')").run();
+ let cancelled=false;const body=new ReadableStream({start(controller){const chunk={choices:[{delta:{content:'按名称找到布洛芬。\n[[MEDKIT_IDS:1]]'}}]};controller.enqueue(new TextEncoder().encode('data: '+JSON.stringify(chunk)+'\n\ndata: [DONE]\n\n'));},cancel(){cancelled=true}});
+ vi.mocked(fetchStream).mockResolvedValueOnce(new Response(body));const res=await createApp().request('/api/ai/query-stream',{method:'POST',headers:AI_HEADERS,body:JSON.stringify({question:'按名称查找布洛芬记录'})});
+ const text=await res.text();expect(text).toContain('"type":"done"');expect(text).toContain('布洛芬');expect(cancelled).toBe(true);
+});
+it('parse SSE also releases a still-open upstream after terminal DONE',async()=>{
+ const {fetchStream,getStreamChunkText}=await import('../ai/client');let cancelled=false;const body=new ReadableStream({start(controller){controller.enqueue(new TextEncoder().encode('data: content\n\ndata: [DONE]\n\n'));},cancel(){cancelled=true}});
+ vi.mocked(fetchStream).mockResolvedValueOnce(new Response(body));vi.mocked(getStreamChunkText).mockReturnValueOnce('{"name":"布洛芬","spec":"300mg"}');const res=await createApp().request('/api/ai/parse-stream',{method:'POST',headers:AI_HEADERS,body:JSON.stringify({text:'布洛芬300mg'})});expect(await res.text()).toContain('"type":"done"');expect(cancelled).toBe(true);
+});

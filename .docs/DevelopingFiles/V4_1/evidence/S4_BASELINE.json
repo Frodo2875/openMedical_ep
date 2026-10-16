@@ -1,0 +1,62 @@
+{
+  "at": "2026-10-16T08:06:53.794511+00:00",
+  "backendTests": 766,
+  "frontendTests": 65,
+  "totalTests": 831,
+  "backendTestFiles": 44,
+  "frontendTestFiles": 15,
+  "testLogs": [
+    "tmp/v41-archive-tests.log",
+    "tmp/v41-history-tests.log"
+  ],
+  "buildPassed": true,
+  "backendBuildLog": "tmp/v41-frozen-build.log",
+  "frontendBuildLog": "tmp/v41-frozen-build.log",
+  "assets": [
+    {
+      "file": "InventoryChat-DTl5r5t5.js",
+      "kilobytes": 5.09,
+      "estimatedGzipKilobytes": 2.34
+    },
+    {
+      "file": "KnowledgePanel-BFSVRw1U.js",
+      "kilobytes": 15.88,
+      "estimatedGzipKilobytes": 5.57
+    },
+    {
+      "file": "PatrolPanel-DD8aCXiK.js",
+      "kilobytes": 20.99,
+      "estimatedGzipKilobytes": 6.71
+    },
+    {
+      "file": "FamilyPanel-CWC9yqjv.js",
+      "kilobytes": 25.8,
+      "estimatedGzipKilobytes": 8.28
+    },
+    {
+      "file": "AiPanel-lIgfkZoM.js",
+      "kilobytes": 137.44,
+      "estimatedGzipKilobytes": 43.01
+    },
+    {
+      "file": "index-DM6ZATBq.js",
+      "kilobytes": 329.38,
+      "estimatedGzipKilobytes": 93.79
+    }
+  ],
+  "backendArtifactSha256": "b6df62764765ab313ed2a952011a908078a2f63711c60a39dca934c2c2571283",
+  "versions": {
+    "hono": "4.13.13",
+    "@hono/node-server": "1.19.17",
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "nodemailer": "10.1.1",
+    "undici": "6.29.1",
+    "vite": "6.4.4",
+    "react": "18.3.1",
+    "tailwindcss": "3.4.19"
+  },
+  "composeConfigPassed": true,
+  "dockerImageRunTested": false,
+  "model": "deepseek-flash",
+  "realPersonalDatabaseAccessed": false
+}

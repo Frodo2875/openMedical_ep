@@ -1,0 +1,79 @@
+{
+  "verifiedAt": "2026-10-16T07:49:29.118Z",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "actual production startup timer performs configured deterministic inspection and creates seven deduplicated tasks",
+      "status": "passed"
+    },
+    {
+      "name": "existing email transport reaches local SMTP sink; one failure preserves successful report and tasks",
+      "status": "passed"
+    },
+    {
+      "name": "browser manual inspection displays classifications and neither duplicates tasks nor changes inventory ledger",
+      "status": "passed"
+    },
+    {
+      "name": "browser repair confirms, cancels safely and replays a lost commit response once; V1 metadata and automatic task closure agree",
+      "status": "passed"
+    },
+    {
+      "name": "browser cannot falsely resolve an active issue; cleanup marking is confirmed and leaves stock unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "browser defer, resolved filter and immutable processing history work",
+      "status": "passed"
+    },
+    {
+      "name": "browser batch threshold and automatic schedule settings are previewed and persist only after confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "browser historical immutable report and actual CSV download work",
+      "status": "passed"
+    },
+    {
+      "name": "browser multi-intent dialogue confirms cleanup marking then displays actual missing-expiry results",
+      "status": "passed"
+    },
+    {
+      "name": "real model through mobile browser only proposes explicit field repair, confirms and records actual result",
+      "status": "passed"
+    },
+    {
+      "name": "original browser AI streaming search uses the real model and returns the actual requested medicine",
+      "status": "passed"
+    },
+    {
+      "name": "V1 inventory conversation still commits and compensates with linked history through the actual browser",
+      "status": "passed"
+    },
+    {
+      "name": "production restart preserves reports, task states and confirmed maintenance",
+      "status": "passed"
+    },
+    {
+      "name": "local SMTP delivery claims survive real process restart without duplicate sends or reminders for resolved tasks",
+      "status": "passed"
+    },
+    {
+      "name": "no uncaught browser JavaScript errors",
+      "status": "passed"
+    }
+  ],
+  "modelCases": [],
+  "realModel": {
+    "tested": true,
+    "model": "deepseek-flash"
+  },
+  "localSmtp": {
+    "enabled": true,
+    "attempts": 9,
+    "externalRecipients": false
+  },
+  "apiMocking": false,
+  "data": "disposable synthetic database",
+  "fonts": "external fonts blocked; system fallback"
+}

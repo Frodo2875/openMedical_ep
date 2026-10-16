@@ -1,0 +1,99 @@
+{
+  "verifiedAt": "2026-10-16T04:20:35.612Z",
+  "checks": [
+    {
+      "name": "authenticated production household has five members thirty private and ten public independent inventory batches",
+      "status": "passed"
+    },
+    {
+      "name": "anonymous requests cannot bypass family privacy through old inventory patrol knowledge export or real-model endpoints",
+      "status": "passed"
+    },
+    {
+      "name": "real browser member creation previews cancels safely and only creates after explicit confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "browser personal-to-public assignment preserves stock expiry and V1 ledger and leaves immutable ownership history",
+      "status": "passed"
+    },
+    {
+      "name": "browser partial transfer atomically creates destination batch and paired V1 entries without merging or claiming medicine intake",
+      "status": "passed"
+    },
+    {
+      "name": "browser member-filtered CSV includes exact owner and inventory without unrelated member rows",
+      "status": "passed"
+    },
+    {
+      "name": "browser member and whole-family inspections reuse V2 rules and do not duplicate or falsely close unrelated tasks",
+      "status": "passed"
+    },
+    {
+      "name": "real browser sends family instruction to configured model and displays actual scoped inventory",
+      "status": "passed"
+    },
+    {
+      "name": "family batch knowledge navigation retains exact V3 batch identity and existing source workflow",
+      "status": "passed"
+    },
+    {
+      "name": "original medicine add confirmation atomically saves selected member ownership without replacing original AI/manual flow",
+      "status": "passed"
+    },
+    {
+      "name": "original medicine list supports member and public ownership filters",
+      "status": "passed"
+    },
+    {
+      "name": "browser confirmed doctor-plan creation and explicit taken status remain independent of inventory deductions",
+      "status": "passed"
+    },
+    {
+      "name": "browser plan edits retain identity require reconfirmation and preserve original state history",
+      "status": "passed"
+    },
+    {
+      "name": "real Chinese desktop and mobile family navigation and forms are usable without document overflow",
+      "status": "passed"
+    },
+    {
+      "name": "real HTTP scheduler reaches local SMTP through original mail transport; sent does not mark taken or deduct inventory",
+      "status": "passed"
+    },
+    {
+      "name": "production restart preserves members ownership plans dose records V1 history and family audit",
+      "status": "passed"
+    },
+    {
+      "name": "member archive preserves inventory audit and plans while daily scoped actions stop",
+      "status": "passed"
+    },
+    {
+      "name": "removing authentication configuration after household activation fails closed across legacy and new data APIs",
+      "status": "passed"
+    },
+    {
+      "name": "no uncaught browser JavaScript errors",
+      "status": "passed"
+    }
+  ],
+  "modelCases": [],
+  "realModel": {
+    "tested": true,
+    "model": "deepseek-flash",
+    "fixedCasesSkipped": true
+  },
+  "browser": "156.0.8078.4",
+  "localSmtp": {
+    "messages": 1,
+    "externalRecipients": false
+  },
+  "apiMocking": false,
+  "personalData": "not accessed",
+  "sample": {
+    "members": 5,
+    "privateMedicines": 30,
+    "publicMedicines": 10
+  }
+}

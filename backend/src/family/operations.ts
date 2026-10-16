@@ -50,4 +50,4 @@ export function inspectFamily(db:SqliteDatabase,actor:Actor,ownerId?:string,now=
  const report=inspect(db,'manual',now,undefined,list.map(m=>m.id));
  return {...report,scope:ownerId||'all',tasks:listTasks(db,{status:'active'}).filter(t=>list.some(m=>m.id===t.medicine_id))};
 }
-export function familyCsv(db:SqliteDatabase,actor:Actor,ownerId?:string){const rows=medicines(db,actor,ownerId),fields=['owner_id','owner_name','id','name','brand','spec','quantity','expires_at','location'];const cell=(v:unknown)=>`"${String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')}"`;return '\uFEFF'+[fields.map(cell).join(','),...rows.map(m=>fields.map(k=>cell(m[k])).join(','))].join('\r\n')}
+export function familyCsv(db:SqliteDatabase,actor:Actor,ownerId?:string,includeArchived=true){const rows=medicines(db,actor,ownerId).filter(m=>ownerId||includeArchived||!m.owner_archived),fields=['owner_id','owner_name','id','name','brand','spec','quantity','expires_at','location'];const cell=(v:unknown)=>`"${String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')}"`;return '\uFEFF'+[fields.map(cell).join(','),...rows.map(m=>fields.map(k=>cell(m[k])).join(','))].join('\r\n')}

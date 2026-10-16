@@ -3,7 +3,7 @@ services:
     build: .
     container_name: medkit
     ports:
-      - "${MEDKIT_PORT:-3000}:3000"
+      - "${MEDKIT_BIND_ADDRESS:-127.0.0.1}:${MEDKIT_PORT:-3000}:3000"
     volumes:
       - medkit-data:/data
     environment:

@@ -188,10 +188,13 @@ try {
     if (modelCases.length === 30) pass('30 predeclared real-model inspection/query/maintenance cases meet expectations without unconfirmed medicine writes');
     await page.getByRole('button', { name: 'AI 检索', exact: true }).click();
     await page.getByPlaceholder('问问药箱里有什么，或直接描述症状').fill('按药品名称查找阿莫西林，列出药箱内的记录');
+    // Observe actual browser bytes without intercepting or replacing the response.
+    await page.evaluate(()=>{const nativeFetch=window.fetch;window.fetch=async(...args)=>{const response=await nativeFetch(...args);if(String(args[0]).endsWith('/ai/query-stream'))window.__medkitQueryCapture=response.clone().text();return response}});
     const originalResponse = page.waitForResponse(r => r.url().endsWith('/ai/query-stream') && r.request().method() === 'POST', { timeout: 90000 });
     await page.getByRole('button', { name: '发送问题', exact: true }).click();
-    const original = await originalResponse; await original.finished();
-    const events = (await original.text()).split('\n').filter(line => line.startsWith('data:')).map(line => JSON.parse(line.slice(5).trim()));
+    await originalResponse;await page.waitForFunction(()=>!!window.__medkitQueryCapture);let completionTimer;let observed;
+    try{observed=await Promise.race([page.evaluate(async()=>await window.__medkitQueryCapture),new Promise((_,reject)=>{completionTimer=setTimeout(()=>reject(Error('Observed browser SSE did not complete within 130 seconds')),130000)})])}finally{clearTimeout(completionTimer)}
+    const events = observed.split('\n').filter(line => line.startsWith('data:')).map(line => JSON.parse(line.slice(5).trim()));
     await writeFile(path.join(output, 'original-query-events.json'), JSON.stringify(events, null, 2));
     const done = events.find(event => event.type === 'done');
     assert.ok(done?.medicines?.some(m => m.id === 2 && m.name === '阿莫西林'), `Actual query events: ${JSON.stringify(events.filter(e => e.type !== 'text'))}`);

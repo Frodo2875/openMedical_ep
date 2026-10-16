@@ -1,0 +1,191 @@
+{
+  "verifiedAt": "2026-10-16T04:18:03.692Z",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "browser conversation creates a batch only after confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "browser outbound preview, cancellation, confirmation and stock refresh",
+      "status": "passed"
+    },
+    {
+      "name": "browser compensation shows original operation and preserves linked history",
+      "status": "passed"
+    },
+    {
+      "name": "browser history shows deltas and downloads real CSV",
+      "status": "passed"
+    },
+    {
+      "name": "browser insufficient stock reports failure without writing",
+      "status": "passed"
+    },
+    {
+      "name": "browser ambiguous medicine requires explicit batch selection",
+      "status": "passed"
+    },
+    {
+      "name": "browser detail adjustment, unified ledger and type/date filtering",
+      "status": "passed"
+    },
+    {
+      "name": "browser reload preserves stock and history",
+      "status": "passed"
+    },
+    {
+      "name": "mobile viewport keeps preview and confirmation reachable without horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "browser stale confirmation reports failure without applying the old preview",
+      "status": "passed"
+    },
+    {
+      "name": "original manual add, list and expiry display work with unified inventory ledger",
+      "status": "passed"
+    },
+    {
+      "name": "real model committed inbound",
+      "status": "passed"
+    },
+    {
+      "name": "real model committed outbound with lost-response idempotent retry",
+      "status": "passed"
+    },
+    {
+      "name": "real model committed set",
+      "status": "passed"
+    },
+    {
+      "name": "real model correction commits compensation linked to the actual original event",
+      "status": "passed"
+    },
+    {
+      "name": "real model history applies actual date range, medicine and outbound filter",
+      "status": "passed"
+    },
+    {
+      "name": "real model queries all-batch history with a bounded date range",
+      "status": "passed"
+    },
+    {
+      "name": "real model creates a separate batch with explicit specification, quantity and expiry",
+      "status": "passed"
+    },
+    {
+      "name": "real model deletion requires confirmation and archived history remains queryable",
+      "status": "passed"
+    },
+    {
+      "name": "real model missing reason or amount asks for clarification without guessing",
+      "status": "passed"
+    },
+    {
+      "name": "real model proposals cannot bypass insufficient-stock or unit validation",
+      "status": "passed"
+    },
+    {
+      "name": "original real AI streaming text add populates review and records inbound only after confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "original real AI batch streaming add confirms two medicines atomically with inventory history",
+      "status": "passed"
+    },
+    {
+      "name": "no uncaught browser JavaScript errors",
+      "status": "passed"
+    }
+  ],
+  "realModel": {
+    "model": "deepseek-flash",
+    "tested": true,
+    "paraphrasesSkipped": true,
+    "scope": "See modelCases for actual executed cases and checks for verified flows"
+  },
+  "modelCases": [
+    {
+      "text": "布洛芬账上添上2片，事由购置",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "preview"
+    },
+    {
+      "text": "布洛芬账上拿走3片，事由转赠",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "preview"
+    },
+    {
+      "text": "布洛芬库存核实结果16片，事由核对实物",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "preview"
+    },
+    {
+      "text": "布洛芬上一笔扣账记多1片，请冲销错误部分，事由错误扣账",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "preview"
+    },
+    {
+      "text": "布洛芬这最近30天都怎么动过？只列扣出的账",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "history"
+    },
+    {
+      "text": "整个药箱最近七天的账目，按时间列给我",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "history"
+    },
+    {
+      "text": "全新一批阿莫西林，规格250mg，20粒，到期2028-06-01，请单独建账",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "preview"
+    },
+    {
+      "text": "阿莫西林这条重复登记请注销，事由重复登记",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "preview"
+    },
+    {
+      "text": "阿莫西林之前的进出账列给我",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "history"
+    },
+    {
+      "text": "布洛芬库存拿走1片",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "clarify"
+    },
+    {
+      "text": "布洛芬账上拿走一些，事由转赠",
+      "parser": "model",
+      "httpStatus": 200,
+      "kind": "clarify"
+    },
+    {
+      "text": "布洛芬账上拿走999片，事由转赠",
+      "parser": "upstream model and server validation",
+      "httpStatus": 400,
+      "error": "库存不足，不能扣减为负数"
+    },
+    {
+      "text": "布洛芬账上拿走2盒，事由转赠",
+      "parser": "upstream model and server validation",
+      "httpStatus": 400,
+      "error": "单位不一致：当前为片，不自动换算为盒"
+    }
+  ],
+  "database": "disposable synthetic data",
+  "apiMocking": false,
+  "externalFontRequests": "blocked; system fallback fonts used for deterministic screenshots"
+}

@@ -1,0 +1,43 @@
+{
+  "pairs": [
+    {
+      "trial": 0,
+      "method": "manual",
+      "milliseconds": 268.0900510000065,
+      "actions": 3
+    },
+    {
+      "trial": 0,
+      "method": "shortcut",
+      "milliseconds": 203.28219500000705,
+      "actions": 2
+    },
+    {
+      "trial": 1,
+      "method": "manual",
+      "milliseconds": 252.35677299999224,
+      "actions": 3
+    },
+    {
+      "trial": 1,
+      "method": "shortcut",
+      "milliseconds": 196.8872779999947,
+      "actions": 2
+    },
+    {
+      "trial": 2,
+      "method": "manual",
+      "milliseconds": 273.252416000003,
+      "actions": 3
+    },
+    {
+      "trial": 2,
+      "method": "shortcut",
+      "milliseconds": 200.67133399999875,
+      "actions": 2
+    }
+  ],
+  "automatedNotHumanStudy": true,
+  "identicalTask": "same batch to public; same initial owner and quantity",
+  "noModelRequired": true
+}
