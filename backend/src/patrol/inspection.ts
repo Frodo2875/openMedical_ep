@@ -4,7 +4,7 @@ import { initializePatrol, getPatrolConfig } from './database';
 import { currentFindings, reconcileTasks } from './reconcile';
 import { InventoryError } from '../inventory/quantity';
 
-export function inspect(db: SqliteDatabase, source = 'manual', now = new Date(), slot?: string) {
+export function inspect(db: SqliteDatabase, source = 'manual', now = new Date(), slot?: string, scopeIds?: number[]) {
   initializePatrol(db);
   if (!['manual', 'scheduled', 'agent', 'mcp'].includes(source)) throw new InventoryError('巡检来源无效');
   const id = randomUUID(), created = now.toISOString();
@@ -14,10 +14,12 @@ export function inspect(db: SqliteDatabase, source = 'manual', now = new Date(),
         const existing = db.prepare("SELECT id FROM patrol_reports WHERE slot=? AND status='success'").get(slot) as { id: string } | undefined;
         if (existing) return getReport(db, existing.id);
       }
-      const { medicines, findings } = currentFindings(db, now);
+      const current = currentFindings(db, now);
+      const medicines = scopeIds ? current.medicines.filter(m => scopeIds.includes(m.id)) : current.medicines;
+      const findings = scopeIds ? current.findings.filter(f => scopeIds.includes(f.medicineId)) : current.findings;
       db.prepare('INSERT INTO patrol_reports VALUES(?,?,?,?,?,?,?,?,?,?)').run(id, source, slot || null, 'success', created, created,
         JSON.stringify(medicines), JSON.stringify(findings), JSON.stringify(getPatrolConfig(db)), null);
-      reconcileTasks(db, findings, true, now);
+      reconcileTasks(db, findings, true, now, scopeIds);
       return getReport(db, id);
     }).immediate();
   } catch (error) {

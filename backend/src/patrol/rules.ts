@@ -1,7 +1,7 @@
 import type { PatrolConfig } from './database';
 import { readQuantity, toMilli } from '../inventory/quantity';
 
-export interface PatrolMedicine { id: number; name: string; brand?: string | null; spec?: string | null; expires_at?: string | null; quantity?: string | null; location?: string | null }
+export interface PatrolMedicine { ownerId?: string; ownerName?: string; id: number; name: string; brand?: string | null; spec?: string | null; expires_at?: string | null; quantity?: string | null; location?: string | null }
 export interface Threshold { medicine_id: number; amount: string; unit: string }
 export type FindingType = 'expired' | 'expiring' | 'expiry_unknown' | 'low_stock' | 'missing_information' | 'duplicate';
 export interface Finding { signature: string; medicineId: number; type: FindingType; severity: 'high' | 'medium' | 'info'; message: string; medicine: PatrolMedicine; fields?: string[]; relatedIds?: number[]; threshold?: string }
