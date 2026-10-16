@@ -36,7 +36,12 @@ export function familyAnswer(db:SqliteDatabase,actor:Actor,textRaw:unknown,plan:
   if(p.intent==='medicines')return {kind:'medicines',medicines:medicines(db,actor,source?.id),scope:source?.id||'all'};
   if(p.intent==='inspect')return {kind:'inspection',report:inspectFamily(db,actor,source?.id)};
   if(p.intent==='history')return {kind:'history',events:history(db,actor,source?.id),message:'归属历史按原参与成员留存；库存流水可从批次详情查看。'};
-  let matches=medicines(db,actor,source?.id);if(selection.medicineId)matches=matches.filter(m=>m.id===selection.medicineId);if(p.medicineName)matches=matches.filter(m=>m.name===p.medicineName);if(p.spec)matches=matches.filter(m=>m.spec===p.spec);
+  let matches=medicines(db,actor,source?.id);if(selection.medicineId)matches=matches.filter(m=>m.id===selection.medicineId);if(p.medicineName){const exact=matches.filter(m=>m.name===p.medicineName);if(exact.length)matches=exact;else {
+   // Resolve only complete database names literally present in the request;
+   // never use fuzzy medical-name matching or infer a different formulation.
+   const literal=matches.filter(m=>m.name&&text.includes(m.name));
+   matches=literal.filter(m=>!literal.some(other=>other.name!==m.name&&other.name.includes(m.name)));
+  }}if(p.spec)matches=matches.filter(m=>m.spec===p.spec);
   if(matches.length!==1)throw new InventoryError(matches.length?'同名或多批次，请明确选择批次ID':'没有找到符合归属的药品',409);const m=matches[0];
   if(p.intent==='plan'){
    if(!source||source.kind!=='member'||!/已确认.*(?:医嘱|药师)|(?:医嘱|药师).*已确认/.test(text)||!text.includes(p.startDate)||!text.includes(p.endDate)||typeof p.directions!=='string'||!text.includes(p.directions)||!Array.isArray(p.times)||p.times.some((t:unknown)=>typeof t!=='string'||!text.includes(t))||!/每天/.test(text))throw new InventoryError('计划信息或专业指导确认不完整，请使用计划表逐项核对',409);

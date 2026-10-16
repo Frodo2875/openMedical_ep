@@ -116,6 +116,8 @@ function buildHeaders(apiKey: string) {
   };
 }
 
+function requestTimeout(stream=false){const configured=Number(process.env.AI_TIMEOUT_MS||60000);return AbortSignal.timeout(Math.min(120000,Math.max(1000,Number.isFinite(configured)?configured:(stream?120000:60000))));}
+
 const JSON_MODE_RETRY_STATUSES = [400, 404, 415, 422];
 const JSON_MODE_RETRY_PATTERN =
   /(response_format|json_object|unsupported|not support|invalid parameter|extra inputs)/i;
@@ -142,6 +144,7 @@ export async function fetchStream(
 
   let response = await fetch(url, {
     method: 'POST',
+    signal: requestTimeout(),
     headers,
     body: JSON.stringify(buildRequestBody(aiModel, messages, { jsonMode, stream: true })),
   });
@@ -152,6 +155,7 @@ export async function fetchStream(
     if (shouldRetryWithoutJsonMode(response.status, errorDetail)) {
       response = await fetch(url, {
         method: 'POST',
+        signal: requestTimeout(),
         headers,
         body: JSON.stringify(buildRequestBody(aiModel, messages, { stream: true })),
       });
@@ -177,6 +181,7 @@ export async function callAiJson<T>(
 
   let response = await fetch(url, {
     method: 'POST',
+    signal: requestTimeout(),
     headers,
     body: JSON.stringify(buildRequestBody(aiModel, messages, { jsonMode: true })),
   });
@@ -187,6 +192,7 @@ export async function callAiJson<T>(
     if (shouldRetryWithoutJsonMode(response.status, errorDetail)) {
       response = await fetch(url, {
         method: 'POST',
+        signal: requestTimeout(),
         headers,
         body: JSON.stringify(buildRequestBody(aiModel, messages)),
       });
@@ -218,6 +224,7 @@ export async function callAiText(
 
   const response = await fetch(buildChatCompletionsUrl(aiBaseUrl), {
     method: 'POST',
+    signal: requestTimeout(),
     headers: buildHeaders(aiApiKey),
     body: JSON.stringify(buildRequestBody(aiModel, messages)),
   });

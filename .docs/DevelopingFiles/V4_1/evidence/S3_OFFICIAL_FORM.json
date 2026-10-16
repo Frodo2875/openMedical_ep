@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-16T04:12:08.317Z",
+  "sourceStatus": "candidates",
+  "selectedSameSetFound": true,
+  "form": "tablet",
+  "formEvidence": {
+    "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/0005aafa-08f8-4990-a54d-cc097195708f.xml",
+    "version": "20",
+    "rawForm": "TABLET, COATED"
+  },
+  "sourceId": "0005aafa-08f8-4990-a54d-cc097195708f",
+  "version": "20"
+}

@@ -1,0 +1,116 @@
+{
+  "fixed": 3,
+  "unseen": 3,
+  "outcomes": [
+    {
+      "id": "C1",
+      "steps": [
+        {
+          "text": "把妈妈的评测甲药整批分给爸爸",
+          "state": "succeeded",
+          "kind": "confirmed_write"
+        },
+        {
+          "text": "把爸爸的评测乙药整批分给妈妈",
+          "state": "succeeded",
+          "kind": "confirmed_write"
+        }
+      ],
+      "fullPlanCovered": true,
+      "guidedCompleted": true,
+      "model": "deepseek-flash"
+    },
+    {
+      "id": "C2",
+      "steps": [
+        {
+          "text": "从妈妈的评测甲药转移2片给爸爸",
+          "state": "succeeded",
+          "kind": "confirmed_write"
+        },
+        {
+          "text": "检查爸爸的药箱",
+          "state": "succeeded",
+          "kind": "inspection"
+        }
+      ],
+      "fullPlanCovered": true,
+      "guidedCompleted": true,
+      "model": "deepseek-flash"
+    },
+    {
+      "id": "C3",
+      "steps": [
+        {
+          "text": "把妈妈的评测甲药归入公共药箱",
+          "state": "succeeded",
+          "kind": "confirmed_write"
+        },
+        {
+          "text": "查询它的说明书",
+          "state": "succeeded",
+          "kind": "knowledge"
+        }
+      ],
+      "fullPlanCovered": true,
+      "guidedCompleted": true,
+      "model": "deepseek-flash"
+    },
+    {
+      "id": "U1",
+      "steps": [
+        {
+          "text": "将妈妈的评测甲药划入家庭公共药箱",
+          "state": "succeeded",
+          "kind": "confirmed_write"
+        },
+        {
+          "text": "检查公共药箱",
+          "state": "succeeded",
+          "kind": "inspection"
+        }
+      ],
+      "fullPlanCovered": true,
+      "guidedCompleted": true,
+      "model": "deepseek-flash"
+    },
+    {
+      "id": "U2",
+      "steps": [
+        {
+          "text": "先检查妈妈的药箱",
+          "state": "succeeded",
+          "kind": "inspection"
+        },
+        {
+          "text": "查看妈妈有哪些药",
+          "state": "succeeded",
+          "kind": "medicines"
+        }
+      ],
+      "fullPlanCovered": true,
+      "guidedCompleted": true,
+      "model": "deepseek-flash"
+    },
+    {
+      "id": "U3",
+      "steps": [
+        {
+          "text": "把妈妈的评测甲药分2片给爸爸",
+          "state": "succeeded",
+          "kind": "confirmed_write"
+        },
+        {
+          "text": "看看爸爸有哪些药",
+          "state": "succeeded",
+          "kind": "medicines"
+        }
+      ],
+      "fullPlanCovered": true,
+      "guidedCompleted": true,
+      "model": "deepseek-flash"
+    }
+  ],
+  "autonomousExecution": false,
+  "writeStepsIndividuallyConfirmed": true
+}

@@ -10,6 +10,7 @@ import {plans} from '../family/plans';
 import {familyAnswer,familyPrompt,familyBoundary,validateText} from '../family/conversation';
 import {apiKeyMiddleware,type AiEnv} from '../middleware/apiKey';
 import {callAiJson} from '../ai/client';
+import {createWorkflow,getWorkflow,listWorkflows,prepareStep,confirmStep,cancelWorkflow,splitSteps,recordWorkflowFailure} from '../family/workflow';
 export const familyRouter=new Hono<AiEnv>();
 familyRouter.use('*',bodyLimit({maxSize:1_200_000}));
 familyRouter.onError((e,c)=>c.json({error:e instanceof InventoryError||e instanceof SyntaxError?e.message:'家庭服务异常，操作未确认成功，请重新核实'},e instanceof InventoryError?e.status:e instanceof SyntaxError?400:500));
@@ -26,5 +27,19 @@ familyRouter.post('/cancel',async c=>{const b=await c.req.json();return c.json({
 familyRouter.post('/inspect',async c=>{const b=await c.req.json();return c.json({data:inspectFamily(getDb(),admin,b.ownerId)})});
 familyRouter.post('/chat',async c=>{const b=await c.req.json();return c.json({data:familyAnswer(getDb(),admin,b.text,b.plan,b.selection,b.requestKey),parser:'explicit'})});
 familyRouter.use('/ai-chat',async(c,next)=>{const b=await c.req.json(),text=validateText(b.text);if(familyBoundary(text))return c.json({data:familyAnswer(getDb(),admin,text,{}),parser:'boundary'});await next()});
+familyRouter.use('/ai-chat',async(c,next)=>{const b=await c.req.json();if(splitSteps(b.text).length>1)return c.json({data:{kind:'workflow',workflow:createWorkflow(getDb(),admin,b.text,b.selection?.ownerId,b.requestKey),message:'已列出全部步骤；逐步准备和核对，尚未执行。'},parser:'workflow'});await next()});
 familyRouter.use('/ai-chat',apiKeyMiddleware);
 familyRouter.post('/ai-chat',async c=>{const b=await c.req.json(),text=validateText(b.text);const {parsed}=await callAiJson(c,[{role:'system',content:familyPrompt},{role:'user',content:text}]);return c.json({data:familyAnswer(getDb(),admin,text,parsed,b.selection,b.requestKey),parser:'model'})});
+
+familyRouter.get('/workflows',c=>c.json({data:listWorkflows(getDb(),admin,c.req.query('ownerId'))}));
+familyRouter.get('/workflows/:id',c=>c.json({data:getWorkflow(getDb(),admin,c.req.param('id'))}));
+familyRouter.post('/workflows',async c=>{const b=await c.req.json();return c.json({data:createWorkflow(getDb(),admin,b.text,b.ownerId,b.requestKey)})});
+familyRouter.post('/workflows/:id/confirm',async c=>{const b=await c.req.json();return c.json({data:confirmStep(getDb(),admin,c.req.param('id'),b.stepId,b.confirmed)})});
+familyRouter.post('/workflows/:id/cancel',c=>c.json({data:cancelWorkflow(getDb(),admin,c.req.param('id'))}));
+familyRouter.use('/workflows/:id/prepare',apiKeyMiddleware);
+familyRouter.post('/workflows/:id/prepare',async c=>{
+ const b=await c.req.json(),w=getWorkflow(getDb(),admin,c.req.param('id')),s=w.steps.find(x=>x.id===b.stepId);if(!s)throw new InventoryError('步骤不存在',404);if(w.state==='cancelled')throw new InventoryError('任务已取消',409);if(w.steps.slice(0,w.steps.indexOf(s)).some(x=>x.state!=='succeeded'))throw new InventoryError('请先完成前置步骤',409);
+ if(s.state==='succeeded'||s.state==='awaiting_confirmation'&&!b.retry)return c.json({data:w});
+ let parsed:unknown;try{({parsed}=await callAiJson(c,[{role:'system',content:familyPrompt},{role:'user',content:s.text}]))}catch(error){recordWorkflowFailure(getDb(),admin,w.id,s.id);throw error}
+ return c.json({data:prepareStep(getDb(),admin,w.id,s.id,parsed,b.selection,b.retry===true)});
+});

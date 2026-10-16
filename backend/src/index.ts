@@ -138,7 +138,8 @@ if (isProduction) {
     const file = staticPath(frontendDist, c.req.path);
     if (file) return serveFile(file);
     if (c.req.path.includes('.') || c.req.path.includes('%') || c.req.path.includes('\\')) return c.notFound();
-    return serveFile(indexFile);
+    const safeIndex=staticPath(frontendDist,'/index.html');
+    return safeIndex?serveFile(safeIndex):c.notFound();
   });
 }
 

@@ -37,7 +37,8 @@ export function fdaDocument(row: Record<string, any>, retrievedAt = new Date().t
   fields.warnings = [joined(row.boxed_warning), joined(row.warnings), joined(row.warnings_and_cautions), joined(row.precautions), joined(row.ask_doctor), joined(row.ask_doctor_or_pharmacist), joined(row.stop_use), joined(row.pregnancy_or_breast_feeding), joined(row.pregnancy), joined(row.pediatric_use)].filter(Boolean).join('\n\n');
   fields.adverse = joined(row.adverse_reactions); fields.interactions = joined(row.drug_interactions); fields.storage = joined(row.storage_and_handling);
   const active = joined(row.active_ingredient);
-  const formText = active.match(/(?:each\s+(?:white\s+|film.coated\s+)?)(extended.release tablet|tablet|caplet|capsule)/i)?.[1] || '';
+  const structuredForm = joined(f.dosage_form) || joined(row.dosage_form);
+  const formText = structuredForm || active.match(/(?:each\s+(?:white\s+|film.coated\s+)?)(extended.release tablet|tablet|caplet|capsule)/i)?.[1] || '';
   const strengths = [...active.matchAll(/\b\d+(?:\.\d+)?\s*(?:mcg|mg|g|%)(?:\s*\/\s*\d*(?:\.\d+)?\s*m[lL])?/g)].map(m => m[0]);
   return versionDocument({ source: 'openFDA', sourceId: row.set_id, url: `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${row.set_id}`,
     region: '美国标签；企业提交，未经FDA逐条核实，不等于中国包装说明书', title: arr(f.brand_name)[0] || names[0], names,
@@ -50,7 +51,25 @@ export async function fromFda(q: Identity, fetcher: Fetcher = officialFetch): Pr
   const url = new URL('https://api.fda.gov/drug/label.json'); url.searchParams.set('search', expression); url.searchParams.set('limit', '12');
   const response = await fetcher(url.href); if (response.status === 404) return [];
   const json = JSON.parse(await read(response)); if (!Array.isArray(json.results)) throw Error('Malformed label response');
-  return json.results.map((r: Record<string, any>) => fdaDocument(r)).filter(Boolean);
+  const docs=json.results.map((r: Record<string,any>)=>fdaDocument(r)).filter(Boolean) as Document[];
+  const result:Document[]=[];
+  for(const doc of docs){
+    if(!doc.form&&/gelcap/i.test(doc.fields.ingredients)){
+      try {
+        const url=`https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/${doc.sourceId}.xml`,xml=await read(await fetcher(url));
+        const tree=xmlTree(xml),root=all(tree,'document')[0];
+        const version=root?.children.find(n=>n.tag==='versionNumber')?.attrs.value;
+        const setId=root?.children.find(n=>n.tag==='setId')?.attrs.root;
+        // Same set_id alone is insufficient: do not mix different label revisions.
+        if(version===doc.version&&setId?.toLowerCase()===doc.sourceId.toLowerCase()){
+          const spl=splDocument(xml,{setid:doc.sourceId,title:doc.title,published_date:doc.updated,spl_version:Number(version)});
+          if(spl.form){const {id,...base}=doc;result.push(versionDocument({...base,form:spl.form,formEvidence:{url,version,rawForm:all(tree,'formCode')[0]?.attrs.displayName||spl.form}}));continue;}
+        }
+      }catch{/* Keep unknown form and original label if structured identity cannot be verified. */}
+    }
+    result.push(doc);
+  }
+  return result;
 }
 // SPL XML: parse without resolving external entities, scripts, or HTML rendering.
 type XmlNode = { tag: string; attrs: Record<string, string>; children: XmlNode[]; parts: (string | XmlNode)[] };

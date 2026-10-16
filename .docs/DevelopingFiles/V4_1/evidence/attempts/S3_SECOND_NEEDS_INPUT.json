@@ -1,0 +1,30 @@
+{
+  "id": "ec932fe7-e15e-4463-a5f1-14a32ea33d7c",
+  "text": "从妈妈的评测甲药转移2片给爸爸，再检查爸爸的药箱",
+  "state": "active",
+  "createdAt": "2026-10-16T04:10:00.071Z",
+  "steps": [
+    {
+      "id": "d9b9944a-cbf1-479f-a094-883ad507dce0",
+      "text": "从妈妈的评测甲药转移2片给爸爸",
+      "dependsOn": [],
+      "state": "needs_input",
+      "attempt": 1,
+      "parserIntent": "transfer",
+      "error": "没有找到符合归属的药品",
+      "result": {
+        "kind": "clarify",
+        "message": "没有找到符合归属的药品"
+      }
+    },
+    {
+      "id": "f1e7d231-622f-4aeb-831a-af8d128e0da4",
+      "text": "检查爸爸的药箱",
+      "dependsOn": [
+        "d9b9944a-cbf1-479f-a094-883ad507dce0"
+      ],
+      "state": "pending",
+      "attempt": 0
+    }
+  ]
+}

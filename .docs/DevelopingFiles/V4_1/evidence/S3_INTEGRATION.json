@@ -1,0 +1,170 @@
+{
+  "at": "2026-10-16T04:12:14.711Z",
+  "checks": [
+    {
+      "name": "ownership task projection is immediate, historical report remains original",
+      "status": "passed",
+      "detail": {
+        "taskIdStable": true
+      }
+    },
+    {
+      "name": "unrelated stock allowed; related ownership invalidates pending family/maintenance preview",
+      "status": "passed"
+    },
+    {
+      "name": "server rejects cross-scope previews and task lookup excludes other members",
+      "status": "passed"
+    },
+    {
+      "name": "real browser member -> maintenance -> explicit all preserves context",
+      "status": "passed"
+    },
+    {
+      "name": "archiving hides daily tasks but preserves unresolved historical tasks; restore retains IDs",
+      "status": "passed"
+    },
+    {
+      "name": "actual-model full plan C1",
+      "status": "passed",
+      "detail": {
+        "id": "C1",
+        "steps": [
+          {
+            "text": "把妈妈的评测甲药整批分给爸爸",
+            "state": "succeeded",
+            "kind": "confirmed_write"
+          },
+          {
+            "text": "把爸爸的评测乙药整批分给妈妈",
+            "state": "succeeded",
+            "kind": "confirmed_write"
+          }
+        ],
+        "fullPlanCovered": true,
+        "guidedCompleted": true,
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "name": "actual-model full plan C2",
+      "status": "passed",
+      "detail": {
+        "id": "C2",
+        "steps": [
+          {
+            "text": "从妈妈的评测甲药转移2片给爸爸",
+            "state": "succeeded",
+            "kind": "confirmed_write"
+          },
+          {
+            "text": "检查爸爸的药箱",
+            "state": "succeeded",
+            "kind": "inspection"
+          }
+        ],
+        "fullPlanCovered": true,
+        "guidedCompleted": true,
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "name": "actual-model full plan C3",
+      "status": "passed",
+      "detail": {
+        "id": "C3",
+        "steps": [
+          {
+            "text": "把妈妈的评测甲药归入公共药箱",
+            "state": "succeeded",
+            "kind": "confirmed_write"
+          },
+          {
+            "text": "查询它的说明书",
+            "state": "succeeded",
+            "kind": "knowledge"
+          }
+        ],
+        "fullPlanCovered": true,
+        "guidedCompleted": true,
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "name": "actual-model full plan U1",
+      "status": "passed",
+      "detail": {
+        "id": "U1",
+        "steps": [
+          {
+            "text": "将妈妈的评测甲药划入家庭公共药箱",
+            "state": "succeeded",
+            "kind": "confirmed_write"
+          },
+          {
+            "text": "检查公共药箱",
+            "state": "succeeded",
+            "kind": "inspection"
+          }
+        ],
+        "fullPlanCovered": true,
+        "guidedCompleted": true,
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "name": "actual-model full plan U2",
+      "status": "passed",
+      "detail": {
+        "id": "U2",
+        "steps": [
+          {
+            "text": "先检查妈妈的药箱",
+            "state": "succeeded",
+            "kind": "inspection"
+          },
+          {
+            "text": "查看妈妈有哪些药",
+            "state": "succeeded",
+            "kind": "medicines"
+          }
+        ],
+        "fullPlanCovered": true,
+        "guidedCompleted": true,
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "name": "actual-model full plan U3",
+      "status": "passed",
+      "detail": {
+        "id": "U3",
+        "steps": [
+          {
+            "text": "把妈妈的评测甲药分2片给爸爸",
+            "state": "succeeded",
+            "kind": "confirmed_write"
+          },
+          {
+            "text": "看看爸爸有哪些药",
+            "state": "succeeded",
+            "kind": "medicines"
+          }
+        ],
+        "fullPlanCovered": true,
+        "guidedCompleted": true,
+        "model": "deepseek-flash"
+      }
+    },
+    {
+      "name": "actual-model stale step can be re-prepared; cancellation prevents all later steps",
+      "status": "passed"
+    },
+    {
+      "name": "real browser workflow confirms one step only, lost response refreshes persisted progress",
+      "status": "passed"
+    }
+  ],
+  "realBrowser": true,
+  "personalDataAccessed": false
+}

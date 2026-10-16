@@ -7,6 +7,7 @@ export type Identity = { name: string; ingredient?: string; form?: string; stren
 export type Document = {
   id: string; source: 'openFDA' | 'DailyMed' | 'user'; sourceId: string; url: string; region: string;
   title: string; names: string[]; ingredient: string; form: string; strength: string; manufacturer: string;
+  formEvidence?:{url:string;version:string;rawForm:string};
   updated: string; version: string; retrievedAt: string; fields: Record<Field, string>;
 };
 export type SearchResult = { status: 'candidates' | 'unmatched' | 'unavailable'; candidates: Document[]; errors: string[];
