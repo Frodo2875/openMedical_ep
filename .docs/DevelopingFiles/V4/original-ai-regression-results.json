@@ -1,0 +1,72 @@
+{
+  "verifiedAt": "2026-10-16T03:06:26.629Z",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "browser conversation creates a batch only after confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "browser outbound preview, cancellation, confirmation and stock refresh",
+      "status": "passed"
+    },
+    {
+      "name": "browser compensation shows original operation and preserves linked history",
+      "status": "passed"
+    },
+    {
+      "name": "browser history shows deltas and downloads real CSV",
+      "status": "passed"
+    },
+    {
+      "name": "browser insufficient stock reports failure without writing",
+      "status": "passed"
+    },
+    {
+      "name": "browser ambiguous medicine requires explicit batch selection",
+      "status": "passed"
+    },
+    {
+      "name": "browser detail adjustment, unified ledger and type/date filtering",
+      "status": "passed"
+    },
+    {
+      "name": "browser reload preserves stock and history",
+      "status": "passed"
+    },
+    {
+      "name": "mobile viewport keeps preview and confirmation reachable without horizontal overflow",
+      "status": "passed"
+    },
+    {
+      "name": "browser stale confirmation reports failure without applying the old preview",
+      "status": "passed"
+    },
+    {
+      "name": "original manual add, list and expiry display work with unified inventory ledger",
+      "status": "passed"
+    },
+    {
+      "name": "original real AI streaming text add populates review and records inbound only after confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "original real AI batch streaming add confirms two medicines atomically with inventory history",
+      "status": "passed"
+    },
+    {
+      "name": "no uncaught browser JavaScript errors",
+      "status": "passed"
+    }
+  ],
+  "realModel": {
+    "model": "deepseek-flash",
+    "tested": true,
+    "paraphrasesSkipped": true,
+    "scope": "See modelCases for actual executed cases and checks for verified flows"
+  },
+  "modelCases": [],
+  "database": "disposable synthetic data",
+  "apiMocking": false,
+  "externalFontRequests": "blocked; system fallback fonts used for deterministic screenshots"
+}

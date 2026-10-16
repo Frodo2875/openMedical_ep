@@ -262,7 +262,7 @@ export default function App() {
               <h2 className="text-[26px] font-semibold leading-none text-ink md:text-[30px]">
                 药品列表
               </h2>
-              {family?.canManage && <label className="mt-3 block text-sm">成员/公共药箱筛选<select aria-label="原列表归属筛选" className="ml-2 max-w-full rounded-lg border border-border bg-surface p-2" value={familyFilter} onChange={e => setFamilyFilter(e.target.value)}><option value="">全部归属</option>{family.owners.map(o => <option key={o.id} value={o.id}>{o.name}{o.archived ? '（已归档）' : ''} #{o.id}</option>)}</select></label>}
+              {family?.canManage && <label className="mt-3 block text-sm">成员/公共药箱筛选<select aria-label="原列表归属筛选" className="mt-1 block w-full max-w-full rounded-lg border border-border bg-surface p-2 md:ml-2 md:inline-block md:w-auto" value={familyFilter} onChange={e => setFamilyFilter(e.target.value)}><option value="">全部归属</option>{family.owners.map(o => <option key={o.id} value={o.id}>{o.name}{o.archived ? '（已归档）' : ''} #{o.id}</option>)}</select></label>}
               <div className="mt-2.5">
                 <StatsRow stats={stats} expiringDays={settings.expiringDays} />
               </div>

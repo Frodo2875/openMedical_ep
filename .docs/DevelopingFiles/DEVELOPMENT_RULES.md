@@ -4,7 +4,7 @@
 
 适用范围：当前仓库的后续需求分析、搜索、方案、开发、测试与交付。
 
-需求入口：[V1需求](../expanding/v1_requirements.md)、[V2需求](../expanding/v2_requirements.md)、[V3需求](../expanding/v3_requirements.md)。
+需求入口：[V1需求](../expanding/v1_requirements.md)、[V2需求](../expanding/v2_requirements.md)、[V3需求](../expanding/v3_requirements.md)、[V4需求](../expanding/v4_requirements.md)。
 
 环境补充说明：[LOCAL_SETUP.md](../../LOCAL_SETUP.md)。
 
@@ -14,7 +14,9 @@
 
 V2已按用户明确授权增量开发，见[V2总结](V2/06_SUMMARY.md)、[测试报告](V2/05_TEST_REPORT.md)和[运行手册](V2/07_RUNBOOK.md)。V2开发分支 `develop/proactive-patrol-v2`；V1固定恢复标签 `v1-verified-2026-10-15` 指向 `b048805`。第4节V1范围约束保留其历史含义，不阻止已授权的V2巡检、任务和维护范围；数据保护、确认、幂等、流水及分阶段验收约束继续适用。
 
-V3按用户本轮明确授权开展，当前分支 `develop/trusted-knowledge-v3`，V2固定恢复标签 `v2-patrol-2026-10-15`（4cb107d）保留。见[V3总结](V3/06_SUMMARY.md)、[验收报告](V3/05_TEST_REPORT.md)、[运行手册](V3/07_RUNBOOK.md)。原V1范围约束不阻止本次知识库授权；数据保护、人工确认、逐阶段验收与如实报告规则继续适用。
+V3按用户明确授权完成，开发分支 `develop/trusted-knowledge-v3`，V2固定恢复标签 `v2-patrol-2026-10-15`（4cb107d）保留。见[V3总结](V3/06_SUMMARY.md)、[验收报告](V3/05_TEST_REPORT.md)、[运行手册](V3/07_RUNBOOK.md)。
+
+V4按用户本轮明确授权开展，当前分支`develop/family-medkit-v4`，V3恢复标签`v3-knowledge-2026-10-15`（09dc0d9）保留。见[V4总结](V4/06_SUMMARY.md)、[验收报告](V4/05_TEST_REPORT.md)、[运行手册](V4/07_RUNBOOK.md)、[迁移说明](V4/08_MIGRATION.md)。原V1边界不阻止已授权的家庭/成员/归属/既定计划范围；不改变库存含义，数据保护、管理员认证、确认、逐阶段验收与如实报告规则继续适用。
 
 - `.docs/expanding/`：用户提出的业务方向与需求，作为业务依据。现有 V1 需求文档保留原文；发现歧义时在分析文档记录，不擅自更改需求。
 - `.docs/DevelopingFiles/`：源码分析、资料来源、设计、任务计划、开发记录和测试报告。
@@ -36,7 +38,7 @@ V3按用户本轮明确授权开展，当前分支 `develop/trusted-knowledge-v3
 | V1 开发主分支 | `develop/inventory-history-v1` |
 | 本地备份目录 | `tmp/baselines/baseline-original-2026-10-15/` |
 
-原版基线分支和标签保留作为恢复点，日常开发不向其提交，不移动或覆盖标签。`main` 保留上游状态；当前二次开发在V3分支或其任务分支进行。
+原版基线分支和标签保留作为恢复点，日常开发不向其提交，不移动或覆盖标签。`main` 保留上游状态；当前二次开发在V4分支或其任务分支进行。
 
 冻结前于 2026-10-15 验证：`npm test` 后端 232 项、前端 37 项，共 269 项全部通过；`npm run build` 成功。测试总数后续可随新增用例增加，不能通过删除或跳过原有用例维持通过。
 
@@ -110,7 +112,7 @@ V1 至少验证：
 ```bash
 git status --short --branch
 git log -5 --oneline --decorate
-git switch develop/proactive-patrol-v2
+git switch develop/family-medkit-v4
 # 有具体开发任务时再创建任务分支，例如：
 git switch -c feature/v1-inventory-ledger
 ```

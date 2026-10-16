@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-16T03:07:11.521Z",
+  "model": "deepseek-flash",
+  "browser": "156.0.8078.4",
+  "cases": [
+    {
+      "name": "real model duplicate-name selection no UUID gives clarify",
+      "status": "passed"
+    },
+    {
+      "name": "real model duplicate-name selection exact UUID gives medicines",
+      "status": "passed"
+    },
+    {
+      "name": "real model duplicate-name selection mismatching UUID gives clarify",
+      "status": "passed"
+    },
+    {
+      "name": "real browser chooses exact duplicate member UUID before model query and shows only that member stock",
+      "status": "passed"
+    },
+    {
+      "name": "browser archive cancellation and confirmation keep exact member stock and history without deleting records",
+      "status": "passed"
+    },
+    {
+      "name": "browser restore preserves the same UUID and original inventory association",
+      "status": "passed"
+    },
+    {
+      "name": "browser rename changes only the selected UUID profile and keeps other same-name member and all ownership intact",
+      "status": "passed"
+    }
+  ],
+  "apiMocking": false,
+  "personalData": "not accessed"
+}

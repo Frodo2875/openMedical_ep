@@ -1,0 +1,71 @@
+{
+  "verifiedAt": "2026-10-16T03:02:30.429Z",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "real official source returns explicit candidates and traceable immutable label fields; repeated lookup identifies cache",
+      "status": "passed"
+    },
+    {
+      "name": "actual browser requires candidate choice and shows original medical fields with per-field source links",
+      "status": "passed"
+    },
+    {
+      "name": "browser compares selected products without silently merging their identities",
+      "status": "passed"
+    },
+    {
+      "name": "actual unmatched Chinese product returns missing information instead of a similar foreign label",
+      "status": "passed"
+    },
+    {
+      "name": "real TXT file upload extracts a review draft; cancel writes no document; confirmed facts remain user-provided and incomplete fields stay unknown",
+      "status": "passed"
+    },
+    {
+      "name": "browser confirms source and actual batch identity before durable linking while stock expiry location and V1 ledger stay unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "browser knowledge question returns actual selected source facts",
+      "status": "passed"
+    },
+    {
+      "name": "mobile navigation candidate selection source details and question controls stay reachable without page overflow",
+      "status": "passed"
+    },
+    {
+      "name": "real browser refuses individual medicine selection without outputting a prescription",
+      "status": "passed"
+    },
+    {
+      "name": "browser source management and persisted knowledge history are accessible",
+      "status": "passed"
+    },
+    {
+      "name": "production process restart preserves exact user association cache and retrieval history",
+      "status": "passed"
+    },
+    {
+      "name": "confirmed V1 identity change invalidates knowledge reference instead of silently reusing wrong strength",
+      "status": "passed"
+    },
+    {
+      "name": "production knowledge endpoints inherit authentication",
+      "status": "passed"
+    },
+    {
+      "name": "no uncaught browser JavaScript errors",
+      "status": "passed"
+    }
+  ],
+  "modelCases": [],
+  "comparisons": [],
+  "safetyCases": [],
+  "baseline": [],
+  "realModel": {
+    "tested": false
+  },
+  "personalData": "not accessed",
+  "externalNotifications": "not sent"
+}

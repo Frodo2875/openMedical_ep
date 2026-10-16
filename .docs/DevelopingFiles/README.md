@@ -2,7 +2,7 @@
 
 先阅读 [开发规则与运行手册](DEVELOPMENT_RULES.md)，再阅读本轮对应需求。
 
-当前版本：[V3可信药品知识交付总结](V3/06_SUMMARY.md)、[验收报告](V3/05_TEST_REPORT.md)、[启动与使用](V3/07_RUNBOOK.md)、[来源与覆盖](V3/08_SOURCES.md)。[V3阶段入口](V3/README.md)，[需求原文](../expanding/v3_requirements.md)。V2交付保留在[V2目录](V2/README.md)，恢复标签 `v2-patrol-2026-10-15`；V1恢复标签 `v1-verified-2026-10-15`，证据按版本保存。
+当前版本：[V4家庭药箱交付总结](V4/06_SUMMARY.md)、[验收报告](V4/05_TEST_REPORT.md)、[运行与Demo](V4/07_RUNBOOK.md)、[迁移恢复](V4/08_MIGRATION.md)，[阶段入口](V4/README.md)，[需求原文](../expanding/v4_requirements.md)。V3恢复标签`v3-knowledge-2026-10-15`，原版/V1/V2/V3历史文档和恢复点保留。
 
 | 目录或文件 | 用途 |
 | --- | --- |
