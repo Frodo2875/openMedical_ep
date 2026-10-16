@@ -19,6 +19,12 @@ import {
   setStoredTimezone,
 } from './utils/timezone';
 
+import { owners as familyOwners, medicines as familyMedicines, history as familyHistory, cancel as cancelFamily, type Actor as FamilyActor } from './family/service';
+import { previewFamily, commitFamily, inspectFamily } from './family/operations';
+import { plans as familyPlans } from './family/plans';
+import { familyAnswer } from './family/conversation';
+const familyActor: FamilyActor = {role:'admin',id:'local-mcp'};
+
 process.env.MEDKIT_ENTRY_POINT = 'mcp';
 
 // ---------------------------------------------------------------------------
@@ -533,6 +539,17 @@ server.tool('patrol_conversation', '理解巡检与维护指令，查询实际�
   try { return textResult(interpretPatrol(getDb(), text, medicineId, requestKey)); }
   catch (error) { return errorResult(error instanceof Error ? error.message : '指令处理失败'); }
 });
+
+// Local stdio/database access is the household administrator capability, never a public member API.
+server.tool('family_members', '本地家庭管理员列出成员和固定公共/待分配归属，称呼相同以UUID区分。', {}, async()=>{try{return textResult(familyOwners(getDb(),familyActor))}catch(e){return errorResult(e instanceof Error?e.message:'查询失败')}});
+server.tool('family_medicines', '管理员按明确归属ID查询实际库存；不因成员称呼授予权限。', {ownerId:z.string().optional()}, async b=>{try{return textResult(familyMedicines(getDb(),familyActor,b.ownerId))}catch(e){return errorResult(e instanceof Error?e.message:'查询失败')}});
+server.tool('preview_family', '仅预览成员、归属、部分转移或用户已确认医嘱计划，不执行；必须向用户展示并取得确认。', {command:z.record(z.string(),z.unknown()),requestKey:z.string().optional()}, async b=>{try{return textResult(previewFamily(getDb(),familyActor,b.command,b.requestKey))}catch(e){return errorResult(e instanceof Error?e.message:'预览失败')}});
+server.tool('commit_family', '用户明确确认后提交家庭预览；幂等，原子复用V1库存，不自行决定剂量。', {proposalId:z.string(),confirmed:z.boolean()}, async b=>{try{return textResult(commitFamily(getDb(),familyActor,b.proposalId,b.confirmed))}catch(e){return errorResult(e instanceof Error?e.message:'提交失败')}});
+server.tool('cancel_family', '取消待确认家庭预览，取消后不可提交。', {proposalId:z.string()}, async b=>{try{return textResult(cancelFamily(getDb(),familyActor,b.proposalId))}catch(e){return errorResult(e instanceof Error?e.message:'取消失败')}});
+server.tool('inspect_family', '按成员或整个家庭范围复用V2规则巡检，保留归属、去重任务，不改库存。', {ownerId:z.string().optional()}, async b=>{try{return textResult(inspectFamily(getDb(),familyActor,b.ownerId))}catch(e){return errorResult(e instanceof Error?e.message:'巡检失败')}});
+server.tool('family_history', '查询保留的成员和归属审计，原/目标成员皆可追溯。', {ownerId:z.string().optional()}, async b=>{try{return textResult(familyHistory(getDb(),familyActor,b.ownerId))}catch(e){return errorResult(e instanceof Error?e.message:'历史失败')}});
+server.tool('family_plans', '查询用户明确的既定医嘱计划、独立提醒和服药状态；不代表库存扣减。', {ownerId:z.string().optional()}, async b=>{try{return textResult(familyPlans(getDb(),familyActor,b.ownerId))}catch(e){return errorResult(e instanceof Error?e.message:'计划查询失败')}});
+server.tool('family_conversation', '由调用模型仅提取原文意图；服务端核对实际成员和批次，歧义追问，写入先预览。', {text:z.string(),plan:z.record(z.string(),z.unknown()),ownerId:z.string().optional(),medicineId:z.number().optional()}, async b=>{try{return textResult(familyAnswer(getDb(),familyActor,b.text,b.plan,{ownerId:b.ownerId,medicineId:b.medicineId}))}catch(e){return errorResult(e instanceof Error?e.message:'对话失败')}});
 
 server.tool('inventory_history', '查询保留的库存流水，删除药品后仍可按原批次ID查询。', {
   medicineId: z.number().optional(), from: z.string().optional(), to: z.string().optional(),

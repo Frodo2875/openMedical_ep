@@ -16,6 +16,9 @@ import { notificationsRouter } from './routes/notifications';
 import { settingsRouter } from './routes/settings';
 import { inventoryRouter } from './routes/inventory';
 import { patrolRouter } from './routes/patrol';
+import { familyRouter } from './routes/family';
+import { familyProtection } from './family/access';
+import { startFamilyScheduler } from './family/scheduler';
 import { knowledgeRouter } from './routes/knowledge';
 import { authMiddleware } from './middleware/auth';
 import { startNotificationScheduler } from './services/notifier';
@@ -113,6 +116,7 @@ app.use('*', cors());
 app.route('/api/auth', authRouter);
 app.get('/api/health', (c) => c.json({ status: 'ok' }));
 app.use('/api/*', authMiddleware);
+app.use('/api/*', familyProtection);
 
 app.route('/api/medicines', medicinesRouter);
 app.route('/api/ai', aiRouter);
@@ -121,6 +125,7 @@ app.route('/api/settings', settingsRouter);
 app.route('/api/inventory', inventoryRouter);
 app.route('/api/patrol', patrolRouter);
 app.route('/api/knowledge', knowledgeRouter);
+app.route('/api/family', familyRouter);
 
 if (isProduction) {
   const frontendDist = getFrontendDistPath();
@@ -173,4 +178,5 @@ logAuthMode();
 startSessionCleanup();
 startNotificationScheduler();
 startPatrolScheduler();
+startFamilyScheduler();
 console.log(`MedKit server running on port ${port}`);
