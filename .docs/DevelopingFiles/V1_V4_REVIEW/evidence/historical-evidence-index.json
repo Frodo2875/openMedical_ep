@@ -1,0 +1,132 @@
+{
+  "V1": {
+    "file": ".docs/DevelopingFiles/v1-real-model-results.json",
+    "keys": [
+      "compiledAt",
+      "acceptance",
+      "singleUnifiedRunCompleted",
+      "model",
+      "browser",
+      "inventoryModelCases",
+      "originalAiRegression",
+      "checks",
+      "modelCases",
+      "evidence",
+      "limitations",
+      "apiMocking",
+      "data"
+    ],
+    "model": "deepseek-flash",
+    "counts": {
+      "checks": {
+        "total": 25,
+        "passed": 25
+      },
+      "modelCases": {
+        "total": 43,
+        "passed": 30
+      },
+      "limitations": {
+        "total": 3,
+        "passed": 0
+      }
+    }
+  },
+  "V2": {
+    "file": ".docs/DevelopingFiles/V2/v2-runtime-results.json",
+    "keys": [
+      "verifiedAt",
+      "browser",
+      "checks",
+      "modelCases",
+      "realModel",
+      "localSmtp",
+      "apiMocking",
+      "data",
+      "fonts"
+    ],
+    "model": {
+      "tested": true,
+      "model": "deepseek-flash"
+    },
+    "counts": {
+      "checks": {
+        "total": 16,
+        "passed": 16
+      },
+      "modelCases": {
+        "total": 30,
+        "passed": 30
+      }
+    }
+  },
+  "V3": {
+    "file": ".docs/DevelopingFiles/V3/real-model-results.json",
+    "keys": [
+      "verifiedAt",
+      "browser",
+      "checks",
+      "modelCases",
+      "comparisons",
+      "safetyCases",
+      "baseline",
+      "realModel",
+      "personalData",
+      "externalNotifications"
+    ],
+    "model": {
+      "tested": true,
+      "model": "deepseek-flash"
+    },
+    "counts": {
+      "checks": {
+        "total": 18,
+        "passed": 18
+      },
+      "modelCases": {
+        "total": 30,
+        "passed": 30
+      },
+      "comparisons": {
+        "total": 20,
+        "passed": 20
+      },
+      "safetyCases": {
+        "total": 20,
+        "passed": 20
+      },
+      "baseline": {
+        "total": 10,
+        "passed": 0
+      }
+    }
+  },
+  "V4": {
+    "file": ".docs/DevelopingFiles/V4/real-model-browser-results.json",
+    "keys": [
+      "verifiedAt",
+      "checks",
+      "modelCases",
+      "realModel",
+      "browser",
+      "localSmtp",
+      "apiMocking",
+      "personalData",
+      "sample"
+    ],
+    "model": {
+      "tested": true,
+      "model": "deepseek-flash"
+    },
+    "counts": {
+      "checks": {
+        "total": 20,
+        "passed": 20
+      },
+      "modelCases": {
+        "total": 30,
+        "passed": 30
+      }
+    }
+  }
+}

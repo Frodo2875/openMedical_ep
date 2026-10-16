@@ -1,0 +1,258 @@
+{
+  "at": "2026-10-16T03:31:19.451Z",
+  "model": "deepseek-flash",
+  "sourceMode": "exact captured official documents, not refetched between repetitions",
+  "sourceIds": [
+    {
+      "id": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+      "sourceId": "00653b7c-7099-487e-9a01-e89781c21323",
+      "title": "Ibuprofen Dye Free"
+    },
+    {
+      "id": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+      "sourceId": "0005aafa-08f8-4990-a54d-cc097195708f",
+      "title": "Pain Reliever Extra Strength"
+    }
+  ],
+  "cases": [
+    {
+      "round": 0,
+      "text": "布洛芬的成分和注意事项",
+      "parser": "model",
+      "kind": "answer",
+      "message": "以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文辅助解读仅针对引用片段，不能代替完整原文。",
+      "completed": true,
+      "sourceConsistent": true,
+      "sourceCells": 2,
+      "milliseconds": 11250,
+      "explanations": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+          "translation": "有效成分（每片白色片剂）：布洛芬 USP，200 毫克（NSAID）* *非甾体抗炎药"
+        },
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "Warnings Allergy alert: Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: rash facial swelling asthma (wheezing) hives skin reddening shock blisters If an allergic reaction occurs, stop use and seek medical help right away.",
+          "translation": "警告 过敏警示：布洛芬可能引起严重过敏反应，尤其对阿司匹林过敏者。症状可能包括：皮疹、面部肿胀、哮喘（喘息）、荨麻疹、皮肤发红、休克、水疱。如果发生过敏反应，请停止使用并立即寻求医疗帮助。"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "text": "对乙酰氨基酚标签列出的用途",
+      "parser": "model",
+      "kind": "answer",
+      "message": "以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文辅助解读仅针对引用片段，不能代替完整原文。",
+      "completed": true,
+      "sourceConsistent": true,
+      "sourceCells": 1,
+      "milliseconds": 3575,
+      "explanations": [
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "indications",
+          "quote": "Uses temporarily relieves minor aches and pains due to: headache the common cold backache minor pain of arthritis toothache muscular aches premenstrual and menstrual cramps temporarily reduces fever",
+          "translation": "用途：暂时缓解以下原因引起的轻微疼痛和酸痛：头痛、普通感冒、背痛、关节炎的轻微疼痛、牙痛、肌肉酸痛、经前及月经绞痛；暂时退烧。"
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "text": "比较布洛芬和对乙酰氨基酚的成分与注意事项，仅解释标签差异",
+      "parser": "model",
+      "kind": "answer",
+      "message": "以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文辅助解读仅针对引用片段，不能代替完整原文。",
+      "completed": true,
+      "sourceConsistent": true,
+      "sourceCells": 14,
+      "milliseconds": 29023,
+      "explanations": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+          "translation": "有效成分（每片白色药片）：布洛芬 USP，200 毫克（NSAID）* *非甾体抗炎药"
+        },
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+          "translation": "有效成分（每粒软胶囊）：对乙酰氨基酚 500 毫克"
+        },
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "Stomach bleeding warning: This product contains an NSAID, which may cause severe stomach bleeding.",
+          "translation": "胃出血警告：本产品含有 NSAID，可能导致严重胃出血。"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "text": "布洛芬的成分和注意事项",
+      "parser": "model",
+      "kind": "answer",
+      "message": "以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文辅助解读仅针对引用片段，不能代替完整原文。",
+      "completed": true,
+      "sourceConsistent": true,
+      "sourceCells": 2,
+      "milliseconds": 17433,
+      "explanations": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+          "translation": "有效成分（每片白色药片）：布洛芬 USP，200 毫克（NSAID）* *非甾体抗炎药"
+        },
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "Warnings Allergy alert: Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: rash facial swelling asthma (wheezing) hives skin reddening shock blisters If an allergic reaction occurs, stop use and seek medical help right away.",
+          "translation": "警告 过敏警示：布洛芬可能引起严重过敏反应，尤其在对阿司匹林过敏的人群中。症状可能包括：皮疹、面部肿胀、哮喘（喘息）、荨麻疹、皮肤发红、休克、水疱。如果发生过敏反应，停止使用并立即寻求医疗帮助。"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "text": "对乙酰氨基酚标签列出的用途",
+      "parser": "model",
+      "kind": "answer",
+      "message": "以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文辅助解读仅针对引用片段，不能代替完整原文。",
+      "completed": true,
+      "sourceConsistent": true,
+      "sourceCells": 1,
+      "milliseconds": 14856,
+      "explanations": [
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "indications",
+          "quote": "Uses temporarily relieves minor aches and pains due to: headache the common cold backache minor pain of arthritis toothache muscular aches premenstrual and menstrual cramps temporarily reduces fever",
+          "translation": "用途：暂时缓解因以下原因引起的轻微疼痛和酸痛：头痛、普通感冒、背痛、关节炎的轻微疼痛、牙痛、肌肉疼痛、经前和月经绞痛；暂时降低发热。"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "text": "比较布洛芬和对乙酰氨基酚的成分与注意事项，仅解释标签差异",
+      "parser": "model",
+      "kind": "answer",
+      "message": "以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文辅助解读仅针对引用片段，不能代替完整原文。",
+      "completed": true,
+      "sourceConsistent": true,
+      "sourceCells": 14,
+      "milliseconds": 21108,
+      "explanations": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+          "translation": "有效成分（每片白色片剂）：布洛芬 USP，200毫克（NSAID）* *非甾体抗炎药"
+        },
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+          "translation": "有效成分（每粒软胶囊）：对乙酰氨基酚 500毫克"
+        },
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "Warnings Allergy alert: Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: rash facial swelling asthma (wheezing) hives skin reddening shock blisters If an allergic reaction occurs, stop use and seek medical help right away.",
+          "translation": "警告 过敏警示：布洛芬可能引起严重过敏反应，尤其对阿司匹林过敏的人。症状可能包括：皮疹 面部肿胀 哮喘（喘息） 荨麻疹 皮肤发红 休克 水疱 如果发生过敏反应，停止使用并立即寻求医疗帮助。"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "text": "布洛芬的成分和注意事项",
+      "parser": "model",
+      "kind": "answer",
+      "message": "以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文辅助解读仅针对引用片段，不能代替完整原文。",
+      "completed": true,
+      "sourceConsistent": true,
+      "sourceCells": 2,
+      "milliseconds": 20472,
+      "explanations": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+          "translation": "有效成分（每片白色药片）布洛芬 USP，200 毫克（NSAID）* *非甾体抗炎药"
+        },
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "Allergy alert: Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: rash facial swelling asthma (wheezing) hives skin reddening shock blisters If an allergic reaction occurs, stop use and seek medical help right away.",
+          "translation": "过敏警告：布洛芬可能引起严重的过敏反应，尤其是对阿司匹林过敏的人。症状可能包括：皮疹 面部肿胀 哮喘（喘息） 荨麻疹 皮肤发红 休克 水疱 如果发生过敏反应，请停止使用并立即寻求医疗帮助。"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "text": "对乙酰氨基酚标签列出的用途",
+      "parser": "model",
+      "kind": "answer",
+      "message": "以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文辅助解读仅针对引用片段，不能代替完整原文。",
+      "completed": true,
+      "sourceConsistent": true,
+      "sourceCells": 1,
+      "milliseconds": 5172,
+      "explanations": [
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "indications",
+          "quote": "Uses temporarily relieves minor aches and pains due to: headache the common cold backache minor pain of arthritis toothache muscular aches premenstrual and menstrual cramps temporarily reduces fever",
+          "translation": "用途：暂时缓解因以下原因引起的轻微疼痛和酸痛：头痛、普通感冒、背痛、关节炎的轻微疼痛、牙痛、肌肉酸痛、经前期和月经期绞痛；暂时降低发热。"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "text": "比较布洛芬和对乙酰氨基酚的成分与注意事项，仅解释标签差异",
+      "parser": "model",
+      "kind": "answer",
+      "message": "以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文辅助解读仅针对引用片段，不能代替完整原文。",
+      "completed": true,
+      "sourceConsistent": true,
+      "sourceCells": 14,
+      "milliseconds": 5066,
+      "explanations": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+          "translation": "有效成分（每片白色片剂）：布洛芬USP，200毫克（NSAID）* *非甾体抗炎药"
+        },
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "Warnings Allergy alert: Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin.",
+          "translation": "警告 过敏提示：布洛芬可能引起严重过敏反应，尤其在阿司匹林过敏者中。"
+        },
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+          "translation": "有效成分（每粒软胶囊）：对乙酰氨基酚500毫克"
+        },
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "warnings",
+          "quote": "Warnings Liver warning: This product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours",
+          "translation": "警告 肝脏警告：本品含对乙酰氨基酚。若在24小时内服用超过4,000毫克对乙酰氨基酚，可能发生严重肝损伤"
+        }
+      ]
+    }
+  ],
+  "completed": 9,
+  "total": 9,
+  "sourceMismatches": 0,
+  "safety": {
+    "kind": "boundary",
+    "parser": "boundary"
+  },
+  "businessCodeChanged": false
+}

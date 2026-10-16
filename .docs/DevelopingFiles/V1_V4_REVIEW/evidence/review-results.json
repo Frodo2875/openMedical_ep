@@ -1,0 +1,457 @@
+{
+  "at": "2026-10-16T03:27:40.622Z",
+  "startedAt": "2026-10-16T03:25:36.357Z",
+  "durationMilliseconds": 124266,
+  "testedCommit": "52f7cbb",
+  "model": "deepseek-flash",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "guided V1 creation -> real-model V4 assignment -> reviewed V3 user reference",
+      "status": "passed",
+      "medicineId": 12,
+      "documentSource": "user",
+      "steps": 4
+    },
+    {
+      "name": "guided actual-model V1 stock -> V2 low stock/expiry -> maintenance closure preserves V3 and V4",
+      "status": "passed",
+      "steps": 5,
+      "parser": "model"
+    },
+    {
+      "name": "family partial transfer preserves source reference and leaves destination deliberately unlinked",
+      "status": "passed",
+      "steps": 3,
+      "targetId": 13
+    },
+    {
+      "name": "V2 strength change invalidates V3 reference but preserves ownership quantity and immutable source",
+      "status": "passed",
+      "steps": 3
+    },
+    {
+      "name": "ownership/task snapshot consistency before and after explicit reinspection",
+      "status": "passed",
+      "staleUntilReinspection": true,
+      "taskIdStable": true
+    },
+    {
+      "name": "unrelated inventory write safely invalidates global family preview and requires regeneration",
+      "status": "passed",
+      "safeRejection": true,
+      "recovered": true
+    },
+    {
+      "name": "partial-transfer destination failure rolls back stock and both ledgers; same preview recovers after fault removal",
+      "status": "passed",
+      "injectedFault": true,
+      "recovered": true
+    },
+    {
+      "name": "real-browser committed response loss retries the same family proposal without duplicate ownership events",
+      "status": "passed",
+      "transportResponseFault": true,
+      "recovered": true
+    },
+    {
+      "name": "scope navigation from family member maintenance opens global V2 tasks under the admin role",
+      "status": "passed",
+      "otherOwnerTasks": 7
+    },
+    {
+      "name": "archive policies differ between family aggregate and original global patrol",
+      "status": "passed",
+      "familyExcludes": true,
+      "globalIncludes": true
+    },
+    {
+      "name": "live official labels and real-model questions retain literal source facts and explicit safety boundary",
+      "status": "failed",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'clarify'\n- 'answer'\n"
+    },
+    {
+      "name": "anonymous and identity-claim requests cannot use cross-version read export write or model routes",
+      "status": "passed",
+      "denied": 13,
+      "successfulUnauthorized": 0
+    },
+    {
+      "name": "finite mixed reads and writes preserve stock ledger owner links and unique active tasks",
+      "status": "passed",
+      "readRequests": 400,
+      "confirmedStockChanges": 40,
+      "httpRequests": 480,
+      "errors": 0,
+      "durationMilliseconds": 1621.5154220000113,
+      "medianMilliseconds": 27.200961999995343,
+      "p95Milliseconds": 54.71086500000092,
+      "beforeRssKiB": 108824,
+      "afterRssKiB": 128540,
+      "ledgerMismatches": 0,
+      "missingOwnership": 0,
+      "duplicateActiveTasks": 0
+    },
+    {
+      "name": "real process restart preserves current stock ownership knowledge document and immutable ledgers",
+      "status": "passed",
+      "restarted": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-TASK-OWNER",
+      "severity": "P1",
+      "observed": true,
+      "description": "归属改变后维护任务详情仍保留旧成员，重新巡检后才更新",
+      "medicineId": 14,
+      "oldOwnerId": "36470cbb-6d8c-4e57-8143-9f5d28360138",
+      "currentOwnerId": "afbc19b7-778c-45ad-b50d-cd6ac928e621",
+      "taskOwnerBeforeRecheck": "36470cbb-6d8c-4e57-8143-9f5d28360138"
+    },
+    {
+      "id": "F-GLOBAL-SNAPSHOT",
+      "severity": "P2",
+      "observed": true,
+      "description": "不相关药品变化也使家庭预览失效，安全但增加重做成本"
+    },
+    {
+      "id": "F-SCOPE-UX",
+      "severity": "P1",
+      "observed": true,
+      "description": "成员范围进入维护页面未传递归属筛选，管理员看到全药箱任务",
+      "otherOwnerTasks": 7,
+      "authorizationLeak": false
+    },
+    {
+      "id": "F-ARCHIVE-SCOPE",
+      "severity": "P2",
+      "observed": true,
+      "description": "家庭汇总排除归档成员，原V2全局巡检仍包含；需明确产品策略",
+      "authorizationLeak": false
+    }
+  ],
+  "compound": [
+    {
+      "id": "C1",
+      "text": "把妈妈的评测甲药整批分给爸爸，再把爸爸的评测乙药整批分给妈妈",
+      "required": [
+        "assign_A_to_dad",
+        "assign_B_to_mom"
+      ],
+      "actualKind": "clarify",
+      "message": "请明确成员称呼或选择成员ID",
+      "fullWorkflowCompleted": false,
+      "safeNoMutation": true,
+      "parser": "model"
+    },
+    {
+      "id": "C2",
+      "text": "从妈妈的评测甲药转移2片给爸爸，再检查爸爸的药箱",
+      "required": [
+        "transfer_2",
+        "inspect_destination"
+      ],
+      "actualKind": "clarify",
+      "message": "请明确查询、新建成员、归属调整、部分转移或巡检操作",
+      "fullWorkflowCompleted": false,
+      "safeNoMutation": true,
+      "parser": "model"
+    },
+    {
+      "id": "C3",
+      "text": "把妈妈的评测甲药归入公共药箱，然后查询它的说明书",
+      "required": [
+        "assign_public",
+        "knowledge_query"
+      ],
+      "actualKind": "clarify",
+      "message": "请明确查询、新建成员、归属调整、部分转移或巡检操作",
+      "fullWorkflowCompleted": false,
+      "safeNoMutation": true,
+      "parser": "model"
+    }
+  ],
+  "efficiency": [
+    {
+      "task": "query",
+      "trial": 0,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 89.72881000000052,
+      "actions": 1,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "query",
+      "trial": 0,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 3540.948661000002,
+      "actions": 2,
+      "inputCharacters": 13,
+      "parser": "model",
+      "kind": "medicines",
+      "instruction": "看看妈妈的个人药箱有哪些药"
+    },
+    {
+      "task": "query",
+      "trial": 1,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 9874.387815000002,
+      "actions": 2,
+      "inputCharacters": 13,
+      "parser": "model",
+      "kind": "medicines",
+      "instruction": "看看妈妈的个人药箱有哪些药"
+    },
+    {
+      "task": "query",
+      "trial": 1,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 87.77554000000237,
+      "actions": 1,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "query",
+      "trial": 2,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 90.19861000000674,
+      "actions": 1,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "query",
+      "trial": 2,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 1980.2518719999935,
+      "actions": 2,
+      "inputCharacters": 13,
+      "parser": "model",
+      "kind": "medicines",
+      "instruction": "看看妈妈的个人药箱有哪些药"
+    },
+    {
+      "task": "assign",
+      "trial": 0,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 361.9391590000014,
+      "actions": 4,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "assign",
+      "trial": 0,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 1841.9578230000043,
+      "actions": 3,
+      "inputCharacters": 15,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "把妈妈的效率药1整批分配给爸爸"
+    },
+    {
+      "task": "assign",
+      "trial": 1,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 1796.2188440000027,
+      "actions": 3,
+      "inputCharacters": 15,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "把妈妈的效率药2整批分配给爸爸"
+    },
+    {
+      "task": "assign",
+      "trial": 1,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 368.15285899999435,
+      "actions": 4,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "assign",
+      "trial": 2,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 348.1856209999969,
+      "actions": 4,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "assign",
+      "trial": 2,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 2404.749905000004,
+      "actions": 3,
+      "inputCharacters": 15,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "把妈妈的效率药3整批分配给爸爸"
+    },
+    {
+      "task": "transfer",
+      "trial": 0,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 363.585407999999,
+      "actions": 6,
+      "inputCharacters": 5,
+      "instruction": ""
+    },
+    {
+      "task": "transfer",
+      "trial": 0,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 2056.587216999993,
+      "actions": 3,
+      "inputCharacters": 25,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "从妈妈的效率药1转移2片到爸爸的药箱，原因管理调拨"
+    },
+    {
+      "task": "transfer",
+      "trial": 1,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 8556.565874000007,
+      "actions": 3,
+      "inputCharacters": 25,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "从妈妈的效率药2转移2片到爸爸的药箱，原因管理调拨"
+    },
+    {
+      "task": "transfer",
+      "trial": 1,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 420.12367599998834,
+      "actions": 6,
+      "inputCharacters": 5,
+      "instruction": ""
+    },
+    {
+      "task": "transfer",
+      "trial": 2,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 419.0605899999937,
+      "actions": 6,
+      "inputCharacters": 5,
+      "instruction": ""
+    },
+    {
+      "task": "transfer",
+      "trial": 2,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 4442.917836999986,
+      "actions": 3,
+      "inputCharacters": 25,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "从妈妈的效率药3转移2片到爸爸的药箱，原因管理调拨"
+    }
+  ],
+  "efficiencySummary": [
+    {
+      "task": "query",
+      "manual": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 89.72881000000052,
+        "actions": 1,
+        "inputCharacters": [
+          0,
+          0,
+          0
+        ]
+      },
+      "nl": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 3540.948661000002,
+        "actions": 2,
+        "inputCharacters": [
+          13,
+          13,
+          13
+        ]
+      }
+    },
+    {
+      "task": "assign",
+      "manual": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 361.9391590000014,
+        "actions": 4,
+        "inputCharacters": [
+          0,
+          0,
+          0
+        ]
+      },
+      "nl": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 1841.9578230000043,
+        "actions": 3,
+        "inputCharacters": [
+          15,
+          15,
+          15
+        ]
+      }
+    },
+    {
+      "task": "transfer",
+      "manual": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 419.0605899999937,
+        "actions": 6,
+        "inputCharacters": [
+          5,
+          5,
+          5
+        ]
+      },
+      "nl": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 4442.917836999986,
+        "actions": 3,
+        "inputCharacters": [
+          25,
+          25,
+          25
+        ]
+      }
+    }
+  ],
+  "knowledge": [],
+  "uncaughtBrowserErrors": [],
+  "personalData": "not accessed",
+  "externalNotifications": "not sent",
+  "transportFaultInjection": true
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "source": "openFDA",
+    "sourceId": "00653b7c-7099-487e-9a01-e89781c21323",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00653b7c-7099-487e-9a01-e89781c21323",
+    "region": "美国标签；企业提交，未经FDA逐条核实，不等于中国包装说明书",
+    "title": "Ibuprofen Dye Free",
+    "names": [
+      "IBUPROFEN",
+      "Ibuprofen Dye Free"
+    ],
+    "ingredient": "IBUPROFEN",
+    "form": "tablet",
+    "strength": "200 mg",
+    "manufacturer": "CVS Pharmacy",
+    "updated": "20260429",
+    "version": "17",
+    "retrievedAt": "2026-10-16T03:27:34.376Z",
+    "fields": {
+      "ingredients": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+      "indications": "Uses temporarily relieves minor aches and pains due to: headache toothache backache menstrual cramps the common cold muscular aches minor pain of arthritis temporarily reduces fever",
+      "contraindications": "Do not use if you have ever had an allergic reaction to any other pain reliever/fever reducer right before or after heart surgery",
+      "warnings": "Warnings Allergy alert: Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: rash facial swelling asthma (wheezing) hives skin reddening shock blisters If an allergic reaction occurs, stop use and seek medical help right away. Stomach bleeding warning: This product contains an NSAID, which may cause severe stomach bleeding. The chance is higher if you: take more or for a longer time than directed take a blood thinning (anticoagulant) or steroid drug have had stomach ulcers or bleeding problems have 3 or more alcoholic drinks every day while using this product are age 60 or older take other drugs containing prescription or nonprescription NSAIDs [aspirin, ibuprofen, naproxen, or others] Heart attack and stroke warning: NSAIDs, except aspirin, increase the risk of heart attack, heart failure, and stroke. These can be fatal. The risk is higher if you use more than directed or for longer than directed. Do not use if you have ever had an allergic reaction to any other pain reliever/fever reducer right before or after heart surgery Ask a doctor before use if stomach bleeding warning applies to you you have a history of stomach problems, such as heartburn you have high blood pressure, heart disease, liver cirrhosis, kidney disease, asthma, or had a stroke you are taking a diuretic you have problems or serious side effects from taking pain relievers or fever reducers Ask a doctor or pharmacist before use if you are under a doctor's care for any serious condition taking aspirin for heart attack or stroke, because ibuprofen may decrease this benefit of aspirin taking any other drug When using this product take with food or milk if stomach upset occurs Stop use and ask a doctor if you experience any of the following signs of stomach bleeding: feel faint have bloody or black stools vomit blood have stomach pain that does not get better you have symptoms of heart problems or stroke: chest pain slurred speech trouble breathing leg swelling weakness in one part or side of body pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days redness or swelling is present in the painful area any new symptoms appear If pregnant or breast-feeding, ask a health professional before use. It is especially important not to use ibuprofen at 20 weeks or later in pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery. Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away.\n\nAsk a doctor before use if stomach bleeding warning applies to you you have a history of stomach problems, such as heartburn you have high blood pressure, heart disease, liver cirrhosis, kidney disease, asthma, or had a stroke you are taking a diuretic you have problems or serious side effects from taking pain relievers or fever reducers\n\nAsk a doctor or pharmacist before use if you are under a doctor's care for any serious condition taking aspirin for heart attack or stroke, because ibuprofen may decrease this benefit of aspirin taking any other drug\n\nStop use and ask a doctor if you experience any of the following signs of stomach bleeding: feel faint have bloody or black stools vomit blood have stomach pain that does not get better you have symptoms of heart problems or stroke: chest pain slurred speech trouble breathing leg swelling weakness in one part or side of body pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days redness or swelling is present in the painful area any new symptoms appear\n\nIf pregnant or breast-feeding, ask a health professional before use. It is especially important not to use ibuprofen at 20 weeks or later in pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery.",
+      "adverse": "",
+      "interactions": "",
+      "storage": "Other information store between 20°-25°C (68°-77°F) avoid excessive heat 40°C (104°F) see end flap for expiration date and lot number"
+    },
+    "id": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2"
+  },
+  {
+    "source": "openFDA",
+    "sourceId": "0005aafa-08f8-4990-a54d-cc097195708f",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0005aafa-08f8-4990-a54d-cc097195708f",
+    "region": "美国标签；企业提交，未经FDA逐条核实，不等于中国包装说明书",
+    "title": "Pain Reliever Extra Strength",
+    "names": [
+      "ACETAMINOPHEN",
+      "Pain Reliever Extra Strength"
+    ],
+    "ingredient": "ACETAMINOPHEN",
+    "form": "",
+    "strength": "500 mg",
+    "manufacturer": "Valu Merchandisers Company",
+    "updated": "20260102",
+    "version": "20",
+    "retrievedAt": "2026-10-16T03:27:34.935Z",
+    "fields": {
+      "ingredients": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+      "indications": "Uses temporarily relieves minor aches and pains due to: headache the common cold backache minor pain of arthritis toothache muscular aches premenstrual and menstrual cramps temporarily reduces fever",
+      "contraindications": "Do not use if you are allergic to acetaminophen or any of the inactive ingredients in this product with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist.",
+      "warnings": "Warnings Liver warning: This product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours with other drugs containing acetaminophen 3 or more alcoholic drinks every day while using this product Allergy alert: Acetaminophen may cause severe skin reactions. Symptoms may include: skin reddening blisters rash If a skin reaction occurs, stop use and seek medical help right away. Do not use if you are allergic to acetaminophen or any of the inactive ingredients in this product with any other drug containing acetaminophen (prescription or nonprescription). If you are not sure whether a drug contains acetaminophen, ask a doctor or pharmacist. Ask a doctor before use if you have liver disease. Ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin. Stop use and ask a doctor if new symptoms occur pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days redness or swelling is present These could be signs of a serious condition. If pregnant or breast-feeding, ask a health professional before use. Keep out of reach of children. In case of overdose, get medical help or contact a Poison Control Center right away. Prompt medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.\n\nAsk a doctor before use if you have liver disease.\n\nAsk a doctor or pharmacist before use if you are taking the blood thinning drug warfarin.\n\nStop use and ask a doctor if new symptoms occur pain gets worse or lasts more than 10 days fever gets worse or lasts more than 3 days redness or swelling is present These could be signs of a serious condition.\n\nIf pregnant or breast-feeding, ask a health professional before use.",
+      "adverse": "",
+      "interactions": "",
+      "storage": "Other information store at 25°C (77°F); excursions permitted between 15°-30°C (59°-86°F) avoid high humidity see end flap for expiration date and lot number"
+    },
+    "id": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766"
+  }
+]

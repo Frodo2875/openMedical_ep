@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-16T03:27:53.868Z",
+  "testedCommit": "52f7cbb",
+  "node": "v22.23.2",
+  "platform": "linux",
+  "architecture": "x64",
+  "commands": [
+    "npm test",
+    "npm run build"
+  ],
+  "testExitCode": 0,
+  "backendPassed": 747,
+  "frontendPassed": 59,
+  "total": 806,
+  "testFiles": 52,
+  "buildExitCode": 0,
+  "frontendBundle": "dist/assets/index-CDKrAqJj.js   515.71 kB │ gzip: 148.91 kB",
+  "applicationSourceChanged": false,
+  "dependenciesChanged": false
+}

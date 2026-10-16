@@ -1,0 +1,47 @@
+{
+  "checks": [],
+  "findings": [],
+  "compound": [
+    {
+      "id": "C1",
+      "text": "把妈妈的评测甲药整批分给爸爸，再把爸爸的评测乙药整批分给妈妈",
+      "required": [
+        "assign_A_to_dad",
+        "assign_B_to_mom"
+      ],
+      "actualKind": "clarify",
+      "message": "请明确成员称呼或选择成员ID",
+      "fullWorkflowCompleted": false,
+      "safeNoMutation": true,
+      "parser": "model"
+    },
+    {
+      "id": "C2",
+      "text": "从妈妈的评测甲药转移2片给爸爸，再检查爸爸的药箱",
+      "required": [
+        "transfer_2",
+        "inspect_destination"
+      ],
+      "actualKind": "clarify",
+      "message": "请明确成员称呼或选择成员ID",
+      "fullWorkflowCompleted": false,
+      "safeNoMutation": true,
+      "parser": "model"
+    },
+    {
+      "id": "C3",
+      "text": "把妈妈的评测甲药归入公共药箱，然后查询它的说明书",
+      "required": [
+        "assign_public",
+        "knowledge_query"
+      ],
+      "actualKind": "clarify",
+      "message": "请明确查询、新建成员、归属调整、部分转移或巡检操作",
+      "fullWorkflowCompleted": false,
+      "safeNoMutation": true,
+      "parser": "model"
+    }
+  ],
+  "efficiency": [],
+  "error": "AssertionError [ERR_ASSERTION]: /inventory/preview: 库存没有变化\n\n400 !== 200\n\n    at api (file:///home/gxh/Projects/Agents_pro/open-medkit/scripts/evaluate-v1-v4.mjs:21:467)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async inventory (file:///home/gxh/Projects/Agents_pro/open-medkit/scripts/evaluate-v1-v4.mjs:24:44)\n    at async file:///home/gxh/Projects/Agents_pro/open-medkit/scripts/evaluate-v1-v4.mjs:44:105"
+}

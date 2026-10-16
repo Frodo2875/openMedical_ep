@@ -2,6 +2,8 @@
 
 先阅读 [开发规则与运行手册](DEVELOPMENT_RULES.md)，再阅读本轮对应需求。
 
+V4后的[综合评测与系统优化报告](V1_V4_REVIEW/01_COMPREHENSIVE_REPORT.md)已独立整理，附[优化清单](V1_V4_REVIEW/02_OPTIMIZATION_BACKLOG.md)。评测固定V4恢复点，区分核心事务稳定、复合Agent覆盖、效率与生产安全，未开启V5或修改业务实现。
+
 当前版本：[V4家庭药箱交付总结](V4/06_SUMMARY.md)、[验收报告](V4/05_TEST_REPORT.md)、[运行与Demo](V4/07_RUNBOOK.md)、[迁移恢复](V4/08_MIGRATION.md)，[阶段入口](V4/README.md)，[需求原文](../expanding/v4_requirements.md)。V3恢复标签`v3-knowledge-2026-10-15`，原版/V1/V2/V3历史文档和恢复点保留。
 
 | 目录或文件 | 用途 |

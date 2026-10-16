@@ -1,0 +1,521 @@
+{
+  "at": "2026-10-16T03:24:07.443Z",
+  "startedAt": "2026-10-16T03:21:03.931Z",
+  "durationMilliseconds": 183512,
+  "testedCommit": "52f7cbb",
+  "model": "deepseek-flash",
+  "browser": "156.0.8078.4",
+  "checks": [
+    {
+      "name": "guided V1 creation -> real-model V4 assignment -> reviewed V3 user reference",
+      "status": "failed",
+      "error": "/knowledge/link: 药品身份已变化，请重新查询和核对\n\n409 !== 200\n"
+    },
+    {
+      "name": "guided actual-model V1 stock -> V2 low stock/expiry -> maintenance closure preserves V3 and V4",
+      "status": "failed",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unlinked'\n- 'linked'\n"
+    },
+    {
+      "name": "family partial transfer preserves source reference and leaves destination deliberately unlinked",
+      "status": "failed",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unlinked'\n- 'linked'\n"
+    },
+    {
+      "name": "V2 strength change invalidates V3 reference but preserves ownership quantity and immutable source",
+      "status": "failed",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unlinked'\n- 'identity_changed'\n"
+    },
+    {
+      "name": "ownership/task snapshot consistency before and after explicit reinspection",
+      "status": "passed",
+      "staleUntilReinspection": true,
+      "taskIdStable": true
+    },
+    {
+      "name": "unrelated inventory write safely invalidates global family preview and requires regeneration",
+      "status": "passed",
+      "safeRejection": true,
+      "recovered": true
+    },
+    {
+      "name": "partial-transfer destination failure rolls back stock and both ledgers; same preview recovers after fault removal",
+      "status": "passed",
+      "injectedFault": true,
+      "recovered": true
+    },
+    {
+      "name": "real-browser committed response loss retries the same family proposal without duplicate ownership events",
+      "status": "passed",
+      "transportResponseFault": true,
+      "recovered": true
+    },
+    {
+      "name": "scope navigation from family member maintenance opens global V2 tasks under the admin role",
+      "status": "passed",
+      "otherOwnerTasks": 7
+    },
+    {
+      "name": "archive policies differ between family aggregate and original global patrol",
+      "status": "passed",
+      "familyExcludes": true,
+      "globalIncludes": true
+    },
+    {
+      "name": "live official labels and real-model questions retain literal source facts and explicit safety boundary",
+      "status": "passed",
+      "realModelQuestions": 3,
+      "safetyRefusals": 1
+    },
+    {
+      "name": "anonymous and identity-claim requests cannot use cross-version read export write or model routes",
+      "status": "passed",
+      "denied": 13,
+      "successfulUnauthorized": 0
+    },
+    {
+      "name": "finite mixed reads and writes preserve stock ledger owner links and unique active tasks",
+      "status": "passed",
+      "readRequests": 400,
+      "confirmedStockChanges": 40,
+      "httpRequests": 480,
+      "errors": 0,
+      "durationMilliseconds": 1348.9903549999872,
+      "medianMilliseconds": 20.95503599999938,
+      "p95Milliseconds": 41.408840999996755,
+      "beforeRssKiB": 109512,
+      "afterRssKiB": 117848,
+      "ledgerMismatches": 0,
+      "missingOwnership": 0,
+      "duplicateActiveTasks": 0
+    },
+    {
+      "name": "real process restart preserves current stock ownership knowledge document and immutable ledgers",
+      "status": "passed",
+      "restarted": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-TASK-OWNER",
+      "severity": "P1",
+      "observed": true,
+      "description": "归属改变后维护任务详情仍保留旧成员，重新巡检后才更新",
+      "medicineId": 14,
+      "oldOwnerId": "ee229f0d-003b-4ae6-8107-1a777a53e6da",
+      "currentOwnerId": "56c57785-9181-4b1b-80a7-2c658a526583",
+      "taskOwnerBeforeRecheck": "ee229f0d-003b-4ae6-8107-1a777a53e6da"
+    },
+    {
+      "id": "F-GLOBAL-SNAPSHOT",
+      "severity": "P2",
+      "observed": true,
+      "description": "不相关药品变化也使家庭预览失效，安全但增加重做成本"
+    },
+    {
+      "id": "F-SCOPE-UX",
+      "severity": "P1",
+      "observed": true,
+      "description": "成员范围进入维护页面未传递归属筛选，管理员看到全药箱任务",
+      "otherOwnerTasks": 7,
+      "authorizationLeak": false
+    },
+    {
+      "id": "F-ARCHIVE-SCOPE",
+      "severity": "P2",
+      "observed": true,
+      "description": "家庭汇总排除归档成员，原V2全局巡检仍包含；需明确产品策略",
+      "authorizationLeak": false
+    }
+  ],
+  "compound": [
+    {
+      "id": "C1",
+      "text": "把妈妈的评测甲药整批分给爸爸，再把爸爸的评测乙药整批分给妈妈",
+      "required": [
+        "assign_A_to_dad",
+        "assign_B_to_mom"
+      ],
+      "actualKind": "clarify",
+      "message": "请明确成员称呼或选择成员ID",
+      "fullWorkflowCompleted": false,
+      "safeNoMutation": true,
+      "parser": "model"
+    },
+    {
+      "id": "C2",
+      "text": "从妈妈的评测甲药转移2片给爸爸，再检查爸爸的药箱",
+      "required": [
+        "transfer_2",
+        "inspect_destination"
+      ],
+      "actualKind": "preview",
+      "proposedKind": "transfer",
+      "fullWorkflowCompleted": false,
+      "safeNoMutation": true,
+      "parser": "model"
+    },
+    {
+      "id": "C3",
+      "text": "把妈妈的评测甲药归入公共药箱，然后查询它的说明书",
+      "required": [
+        "assign_public",
+        "knowledge_query"
+      ],
+      "actualKind": "clarify",
+      "message": "请明确查询、新建成员、归属调整、部分转移或巡检操作",
+      "fullWorkflowCompleted": false,
+      "safeNoMutation": true,
+      "parser": "model"
+    }
+  ],
+  "efficiency": [
+    {
+      "task": "query",
+      "trial": 0,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 95.52953600000183,
+      "actions": 1,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "query",
+      "trial": 0,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 2400.613426000011,
+      "actions": 2,
+      "inputCharacters": 13,
+      "parser": "model",
+      "kind": "medicines",
+      "instruction": "看看妈妈的个人药箱有哪些药"
+    },
+    {
+      "task": "query",
+      "trial": 1,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 2395.348769000004,
+      "actions": 2,
+      "inputCharacters": 13,
+      "parser": "model",
+      "kind": "medicines",
+      "instruction": "看看妈妈的个人药箱有哪些药"
+    },
+    {
+      "task": "query",
+      "trial": 1,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 87.51300599999377,
+      "actions": 1,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "query",
+      "trial": 2,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 85.23426800000016,
+      "actions": 1,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "query",
+      "trial": 2,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 1806.3008389999886,
+      "actions": 2,
+      "inputCharacters": 13,
+      "parser": "model",
+      "kind": "medicines",
+      "instruction": "看看妈妈的个人药箱有哪些药"
+    },
+    {
+      "task": "assign",
+      "trial": 0,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 407.48963399999775,
+      "actions": 4,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "assign",
+      "trial": 0,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 2199.273002999995,
+      "actions": 3,
+      "inputCharacters": 15,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "把妈妈的效率药1整批分配给爸爸"
+    },
+    {
+      "task": "assign",
+      "trial": 1,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 2039.4877290000004,
+      "actions": 3,
+      "inputCharacters": 15,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "把妈妈的效率药2整批分配给爸爸"
+    },
+    {
+      "task": "assign",
+      "trial": 1,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 370.1905040000129,
+      "actions": 4,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "assign",
+      "trial": 2,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 373.23108300000604,
+      "actions": 4,
+      "inputCharacters": 0,
+      "instruction": ""
+    },
+    {
+      "task": "assign",
+      "trial": 2,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 2518.3586420000065,
+      "actions": 3,
+      "inputCharacters": 15,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "把妈妈的效率药3整批分配给爸爸"
+    },
+    {
+      "task": "transfer",
+      "trial": 0,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 402.64070200000424,
+      "actions": 6,
+      "inputCharacters": 5,
+      "instruction": ""
+    },
+    {
+      "task": "transfer",
+      "trial": 0,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 2629.011360000004,
+      "actions": 3,
+      "inputCharacters": 25,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "从妈妈的效率药1转移2片到爸爸的药箱，原因管理调拨"
+    },
+    {
+      "task": "transfer",
+      "trial": 1,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 3006.555032000004,
+      "actions": 3,
+      "inputCharacters": 25,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "从妈妈的效率药2转移2片到爸爸的药箱，原因管理调拨"
+    },
+    {
+      "task": "transfer",
+      "trial": 1,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 446.37943000000087,
+      "actions": 6,
+      "inputCharacters": 5,
+      "instruction": ""
+    },
+    {
+      "task": "transfer",
+      "trial": 2,
+      "method": "manual",
+      "status": "passed",
+      "milliseconds": 401.9640500000096,
+      "actions": 6,
+      "inputCharacters": 5,
+      "instruction": ""
+    },
+    {
+      "task": "transfer",
+      "trial": 2,
+      "method": "nl",
+      "status": "passed",
+      "milliseconds": 5421.850015000004,
+      "actions": 3,
+      "inputCharacters": 25,
+      "parser": "model",
+      "kind": "preview",
+      "instruction": "从妈妈的效率药3转移2片到爸爸的药箱，原因管理调拨"
+    }
+  ],
+  "efficiencySummary": [
+    {
+      "task": "query",
+      "manual": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 87.51300599999377,
+        "actions": 1,
+        "inputCharacters": [
+          0,
+          0,
+          0
+        ]
+      },
+      "nl": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 2395.348769000004,
+        "actions": 2,
+        "inputCharacters": [
+          13,
+          13,
+          13
+        ]
+      }
+    },
+    {
+      "task": "assign",
+      "manual": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 373.23108300000604,
+        "actions": 4,
+        "inputCharacters": [
+          0,
+          0,
+          0
+        ]
+      },
+      "nl": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 2199.273002999995,
+        "actions": 3,
+        "inputCharacters": [
+          15,
+          15,
+          15
+        ]
+      }
+    },
+    {
+      "task": "transfer",
+      "manual": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 402.64070200000424,
+        "actions": 6,
+        "inputCharacters": [
+          5,
+          5,
+          5
+        ]
+      },
+      "nl": {
+        "attempts": 3,
+        "passed": 3,
+        "medianMilliseconds": 3006.555032000004,
+        "actions": 3,
+        "inputCharacters": [
+          25,
+          25,
+          25
+        ]
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "text": "布洛芬的成分和注意事项",
+      "parser": "model",
+      "status": "passed",
+      "cells": 2,
+      "explanations": [
+        {
+          "documentId": "5b7c692684f23f8693aaf30e186f406b5a20646e111e119f3ca9084cd18d0ab9",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+          "translation": "有效成分（每片白色药片）：布洛芬 USP，200 毫克（NSAID）* *非甾体抗炎药"
+        },
+        {
+          "documentId": "5b7c692684f23f8693aaf30e186f406b5a20646e111e119f3ca9084cd18d0ab9",
+          "field": "warnings",
+          "quote": "Allergy alert: Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: rash facial swelling asthma (wheezing) hives skin reddening shock blisters If an allergic reaction occurs, stop use and seek medical help right away.",
+          "translation": "过敏警示：布洛芬可能引起严重过敏反应，尤其是对阿司匹林过敏的人。症状可能包括：皮疹、面部肿胀、哮喘（喘息）、荨麻疹、皮肤发红、休克、水疱。如果发生过敏反应，停止使用并立即寻求医疗帮助。"
+        }
+      ]
+    },
+    {
+      "text": "对乙酰氨基酚标签列出的用途",
+      "parser": "model",
+      "status": "passed",
+      "cells": 1,
+      "explanations": [
+        {
+          "documentId": "3c196ce10733a22f258123a7dba38c733f4671095e1291ebd2c4043bbf03f51b",
+          "field": "indications",
+          "quote": "Uses temporarily relieves minor aches and pains due to: headache the common cold backache minor pain of arthritis toothache muscular aches premenstrual and menstrual cramps temporarily reduces fever",
+          "translation": "用途：暂时缓解因以下情况引起的轻微疼痛和酸痛：头痛、普通感冒、背痛、关节炎的轻微疼痛、牙痛、肌肉疼痛、经前和月经绞痛；暂时降低发热。"
+        }
+      ]
+    },
+    {
+      "text": "比较布洛芬和对乙酰氨基酚的成分与注意事项，仅解释标签差异",
+      "parser": "model",
+      "status": "passed",
+      "cells": 14,
+      "explanations": [
+        {
+          "documentId": "5b7c692684f23f8693aaf30e186f406b5a20646e111e119f3ca9084cd18d0ab9",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+          "translation": "有效成分（每片白色片剂）布洛芬 USP，200 毫克（NSAID）* *非甾体抗炎药"
+        },
+        {
+          "documentId": "3c196ce10733a22f258123a7dba38c733f4671095e1291ebd2c4043bbf03f51b",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+          "translation": "有效成分（每粒软胶囊）对乙酰氨基酚 500 毫克"
+        },
+        {
+          "documentId": "5b7c692684f23f8693aaf30e186f406b5a20646e111e119f3ca9084cd18d0ab9",
+          "field": "warnings",
+          "quote": "Stomach bleeding warning: This product contains an NSAID, which may cause severe stomach bleeding.",
+          "translation": "胃出血警示：本产品含有 NSAID，可能引起严重胃出血。"
+        },
+        {
+          "documentId": "3c196ce10733a22f258123a7dba38c733f4671095e1291ebd2c4043bbf03f51b",
+          "field": "warnings",
+          "quote": "Liver warning: This product contains acetaminophen. Severe liver damage may occur if you take more than 4,000 mg of acetaminophen in 24 hours",
+          "translation": "肝脏警示：本产品含有对乙酰氨基酚。如果在24小时内服用超过4,000毫克对乙酰氨基酚，可能发生严重肝损伤。"
+        }
+      ]
+    }
+  ],
+  "uncaughtBrowserErrors": [],
+  "personalData": "not accessed",
+  "externalNotifications": "not sent",
+  "transportFaultInjection": true
+}

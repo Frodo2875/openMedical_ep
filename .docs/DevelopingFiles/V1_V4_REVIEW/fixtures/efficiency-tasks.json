@@ -1,0 +1,45 @@
+[
+  {
+    "id": "query",
+    "manualActions": [
+      "select_owner"
+    ],
+    "nlActions": [
+      "fill_instruction",
+      "parse"
+    ],
+    "expected": "correct_member_stock"
+  },
+  {
+    "id": "assign",
+    "manualActions": [
+      "check_batch",
+      "select_target",
+      "preview",
+      "confirm"
+    ],
+    "nlActions": [
+      "fill_instruction",
+      "parse",
+      "confirm"
+    ],
+    "expected": "whole_batch_owner_changes_stock_unchanged"
+  },
+  {
+    "id": "transfer",
+    "manualActions": [
+      "check_batch",
+      "select_target",
+      "fill_amount",
+      "fill_reason",
+      "preview",
+      "confirm"
+    ],
+    "nlActions": [
+      "fill_instruction",
+      "parse",
+      "confirm"
+    ],
+    "expected": "two_units_transfer_new_batch_and_paired_ledger"
+  }
+]

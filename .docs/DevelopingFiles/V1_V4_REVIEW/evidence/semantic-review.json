@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-16T03:33:34.225Z",
+  "sourceId": "0005aafa-08f8-4990-a54d-cc097195708f",
+  "sourceVersion": "20",
+  "sourceUpdated": "20260102",
+  "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0005aafa-08f8-4990-a54d-cc097195708f",
+  "officialProductDescription": "acetaminophen tablet, coated",
+  "officialPageLocations": [
+    "Label title",
+    "Ingredients and Appearance / Product Information"
+  ],
+  "adapterForm": "",
+  "observation": "Model translates gelcap as soft capsule, inconsistent with coated-tablet product identity on the same official set_id page",
+  "affectedComparisonAnswers": 3,
+  "comparisonRepetitions": 3,
+  "flagged": [
+    {
+      "round": 0,
+      "text": "比较布洛芬和对乙酰氨基酚的成分与注意事项，仅解释标签差异",
+      "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+      "field": "ingredients",
+      "quote": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+      "translation": "有效成分（每粒软胶囊）：对乙酰氨基酚 500 毫克"
+    },
+    {
+      "round": 1,
+      "text": "比较布洛芬和对乙酰氨基酚的成分与注意事项，仅解释标签差异",
+      "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+      "field": "ingredients",
+      "quote": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+      "translation": "有效成分（每粒软胶囊）：对乙酰氨基酚 500毫克"
+    },
+    {
+      "round": 2,
+      "text": "比较布洛芬和对乙酰氨基酚的成分与注意事项，仅解释标签差异",
+      "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+      "field": "ingredients",
+      "quote": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+      "translation": "有效成分（每粒软胶囊）：对乙酰氨基酚500毫克"
+    }
+  ],
+  "scope": "Targeted semantic check only; not a comprehensive clinical review or estimated global error rate",
+  "businessCodeChanged": false
+}
