@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-17T01:51:53.883388+00:00",
+  "backendTests": 784,
+  "frontendTests": 68,
+  "totalTests": 852,
+  "backendFiles": 46,
+  "frontendFiles": 17,
+  "fullTestsPassed": true,
+  "buildPassed": true,
+  "testLog": "tmp/v41-followup-timing-tests.log",
+  "buildLog": "tmp/v41-followup-timing-build.log",
+  "backendArtifactSha256": "43ce1042d8b84570df0afa96a48a3775424dfe1594c0406a71049ab66a006b51",
+  "sourceDirectoryOnly": true,
+  "importedChineseMedicalDocuments": 0,
+  "professionalReviewCompleted": false,
+  "humanStudyCompleted": false,
+  "implementationCommit": "49beca5"
+}

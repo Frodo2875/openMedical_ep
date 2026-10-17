@@ -1,3 +1,7 @@
+# 2026-10-17 后续验收
+
+用户已将本轮观察调整为24分钟，原24小时暂缓。最新实现、真实模型/浏览器证据及人工限制见[后续报告](11_FOLLOWUP_REPORT.md)、[工作表](12_REVIEW_WORKSHEETS.md)。其余2026-10-16文档保留原轮次含义。
+
 # V4.1 系统优化
 
 依据[V1～V4综合报告](../V1_V4_REVIEW/01_COMPREHENSIVE_REPORT.md)与[优化清单](../V1_V4_REVIEW/02_OPTIMIZATION_BACKLOG.md)。按S1→S4逐阶段实施，分支`maintenance/v4-1-hardening`，不移动已有恢复标签。

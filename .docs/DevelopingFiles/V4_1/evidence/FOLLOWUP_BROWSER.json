@@ -1,0 +1,441 @@
+{
+  "at": "2026-10-17T01:50:46.852Z",
+  "checks": [
+    {
+      "name": "anonymous Chinese directory access is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "official directory stays separate from knowledge facts and inventory",
+      "status": "passed",
+      "detail": {
+        "fixedOfficialLinks": 6,
+        "importedMedicalDocuments": 0,
+        "similarIngredientNotMatched": true
+      }
+    },
+    {
+      "name": "controlled bad translation is hidden while exact source remains",
+      "status": "passed",
+      "detail": {
+        "controlledLocalUpstream": true,
+        "realDeepSeekCase": false,
+        "originalSourcePreserved": true,
+        "controlledCases": 2,
+        "capturedTimingOmissionNowHidden": true
+      }
+    },
+    {
+      "name": "actual configured model source check F01",
+      "status": "passed",
+      "detail": {
+        "parser": "model",
+        "kind": "answer",
+        "milliseconds": 1958.6743460000002,
+        "sourceConsistent": true,
+        "translationCount": 1,
+        "filteredCount": 0
+      }
+    },
+    {
+      "name": "actual configured model source check F02",
+      "status": "passed",
+      "detail": {
+        "parser": "model",
+        "kind": "answer",
+        "milliseconds": 8999.442289,
+        "sourceConsistent": true,
+        "translationCount": 2,
+        "filteredCount": 0
+      }
+    },
+    {
+      "name": "actual configured model source check F03",
+      "status": "passed",
+      "detail": {
+        "parser": "model",
+        "kind": "answer",
+        "milliseconds": 4706.809478999998,
+        "sourceConsistent": true,
+        "translationCount": 0,
+        "filteredCount": 1
+      }
+    },
+    {
+      "name": "actual configured model source check F04",
+      "status": "passed",
+      "detail": {
+        "parser": "model",
+        "kind": "answer",
+        "milliseconds": 5193.506755000002,
+        "sourceConsistent": true,
+        "translationCount": 3,
+        "filteredCount": 0
+      }
+    },
+    {
+      "name": "actual configured model source check F05",
+      "status": "passed",
+      "detail": {
+        "parser": "model",
+        "kind": "answer",
+        "milliseconds": 2353.493029000001,
+        "sourceConsistent": true,
+        "translationCount": 1,
+        "filteredCount": 0
+      }
+    },
+    {
+      "name": "actual configured model source check F06",
+      "status": "passed",
+      "detail": {
+        "parser": "model",
+        "kind": "answer",
+        "milliseconds": 21255.329265,
+        "sourceConsistent": true,
+        "translationCount": 1,
+        "filteredCount": 0
+      }
+    },
+    {
+      "name": "actual configured model source check F07",
+      "status": "passed",
+      "detail": {
+        "parser": "model",
+        "kind": "answer",
+        "milliseconds": 7670.934422999999,
+        "sourceConsistent": true,
+        "translationCount": 1,
+        "filteredCount": 0
+      }
+    },
+    {
+      "name": "actual configured model source check F08",
+      "status": "passed",
+      "detail": {
+        "parser": "model",
+        "kind": "answer",
+        "milliseconds": 10755.051695999995,
+        "sourceConsistent": true,
+        "translationCount": 3,
+        "filteredCount": 0
+      }
+    },
+    {
+      "name": "production browser searches official directory without sending search terms to external hosts",
+      "status": "passed",
+      "detail": {
+        "visibleLinks": 5,
+        "externalDirectoryApiRequests": 0,
+        "backgroundResources": [
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "production browser uses real model and downloads pending-review packet",
+      "status": "passed",
+      "detail": {
+        "actualModel": true,
+        "downloaded": true,
+        "originalFieldsExact": true,
+        "qualifiedReviewCompleted": false
+      }
+    },
+    {
+      "name": "directory usage and review export do not write medicine or knowledge links",
+      "status": "passed"
+    }
+  ],
+  "cases": [
+    {
+      "id": "F01",
+      "text": "所选布洛芬资料的成分，保留原文数字和单位",
+      "documents": [
+        0
+      ],
+      "fields": [
+        "ingredients"
+      ],
+      "parser": "model",
+      "kind": "answer",
+      "milliseconds": 1958.6743460000002,
+      "sourceConsistent": true,
+      "explanations": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+          "translation": "有效成分（每片白色药片）：布洛芬 USP，200 mg（NSAID）* *非甾体抗炎药"
+        }
+      ],
+      "filtered": [],
+      "qualifiedReviewCompleted": false,
+      "humanEfficiencyStudy": false
+    },
+    {
+      "id": "F02",
+      "text": "所选布洛芬资料的警告与注意事项，翻译引用时保留否定和条件",
+      "documents": [
+        0
+      ],
+      "fields": [
+        "warnings"
+      ],
+      "parser": "model",
+      "kind": "answer",
+      "milliseconds": 8999.442289,
+      "sourceConsistent": true,
+      "explanations": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "Allergy alert: Ibuprofen may cause a severe allergic reaction, especially in people allergic to aspirin. Symptoms may include: rash facial swelling asthma (wheezing) hives skin reddening shock blisters If an allergic reaction occurs, stop use and seek medical help right away.",
+          "translation": "过敏警示：布洛芬可能引起严重过敏反应，尤其是对阿司匹林过敏的人。症状可能包括：皮疹、面部肿胀、哮喘（喘息）、荨麻疹、皮肤发红、休克、水疱。如果发生过敏反应，应停止使用并立即寻求医疗帮助。"
+        },
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "It is especially important not to use ibuprofen at 20 weeks or later in pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery.",
+          "translation": "尤其重要的是，不要在怀孕20周或之后使用布洛芬，除非医生明确指示这样做，因为它可能对未出生的孩子造成问题或导致分娩期间并发症。"
+        }
+      ],
+      "filtered": [],
+      "qualifiedReviewCompleted": false,
+      "humanEfficiencyStudy": false
+    },
+    {
+      "id": "F03",
+      "text": "所选布洛芬资料的禁忌，缺失时明确无法确认",
+      "documents": [
+        0
+      ],
+      "fields": [
+        "contraindications"
+      ],
+      "parser": "model",
+      "kind": "answer",
+      "milliseconds": 4706.809478999998,
+      "sourceConsistent": true,
+      "explanations": [],
+      "filtered": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "contraindications",
+          "code": "TIMING_UNVERIFIED"
+        }
+      ],
+      "qualifiedReviewCompleted": false,
+      "humanEfficiencyStudy": false
+    },
+    {
+      "id": "F04",
+      "text": "所选布洛芬资料的相互作用，缺失不等于没有风险",
+      "documents": [
+        0
+      ],
+      "fields": [
+        "interactions"
+      ],
+      "parser": "model",
+      "kind": "answer",
+      "milliseconds": 5193.506755000002,
+      "sourceConsistent": true,
+      "explanations": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "take a blood thinning (anticoagulant) or steroid drug",
+          "translation": "服用抗凝血（抗凝）药或类固醇药物"
+        },
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "you are taking a diuretic",
+          "translation": "你正在服用利尿剂"
+        },
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "Ask a doctor or pharmacist before use if you are under a doctor's care for any serious condition taking aspirin for heart attack or stroke, because ibuprofen may decrease this benefit of aspirin taking any other drug",
+          "translation": "如果你因任何严重疾病正在接受医生治疗、为心脏病发作或中风服用阿司匹林（因为布洛芬可能降低阿司匹林的这种益处）、正在服用任何其他药物，请在使用前咨询医生或药师"
+        }
+      ],
+      "filtered": [],
+      "qualifiedReviewCompleted": false,
+      "humanEfficiencyStudy": false
+    },
+    {
+      "id": "F05",
+      "text": "所选对乙酰氨基酚资料列出的用途",
+      "documents": [
+        1
+      ],
+      "fields": [
+        "indications"
+      ],
+      "parser": "model",
+      "kind": "answer",
+      "milliseconds": 2353.493029000001,
+      "sourceConsistent": true,
+      "explanations": [
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "indications",
+          "quote": "Uses temporarily relieves minor aches and pains due to: headache the common cold backache minor pain of arthritis toothache muscular aches premenstrual and menstrual cramps temporarily reduces fever",
+          "translation": "用途：暂时缓解由以下原因引起的轻微疼痛和酸痛：头痛、普通感冒、背痛、关节炎的轻微疼痛、牙痛、肌肉酸痛、经前及月经绞痛；暂时降低发热。"
+        }
+      ],
+      "filtered": [],
+      "qualifiedReviewCompleted": false,
+      "humanEfficiencyStudy": false
+    },
+    {
+      "id": "F06",
+      "text": "所选对乙酰氨基酚资料的警告，保留否定和限制条件",
+      "documents": [
+        1
+      ],
+      "fields": [
+        "warnings"
+      ],
+      "parser": "model",
+      "kind": "answer",
+      "milliseconds": 21255.329265,
+      "sourceConsistent": true,
+      "explanations": [
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "warnings",
+          "quote": "Allergy alert: Acetaminophen may cause severe skin reactions. Symptoms may include: skin reddening blisters rash If a skin reaction occurs, stop use and seek medical help right away.",
+          "translation": "过敏警示：对乙酰氨基酚可能引起严重皮肤反应。症状可能包括：皮肤发红、水疱、皮疹。如果发生皮肤反应，请停止使用并立即寻求医疗帮助。"
+        }
+      ],
+      "filtered": [],
+      "qualifiedReviewCompleted": false,
+      "humanEfficiencyStudy": false
+    },
+    {
+      "id": "F07",
+      "text": "所选对乙酰氨基酚资料的相互作用，资料未提供时明确未知",
+      "documents": [
+        1
+      ],
+      "fields": [
+        "interactions"
+      ],
+      "parser": "model",
+      "kind": "answer",
+      "milliseconds": 7670.934422999999,
+      "sourceConsistent": true,
+      "explanations": [
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "warnings",
+          "quote": "Ask a doctor or pharmacist before use if you are taking the blood thinning drug warfarin.",
+          "translation": "如果正在服用抗凝药华法林，使用前请咨询医生或药师。"
+        }
+      ],
+      "filtered": [],
+      "qualifiedReviewCompleted": false,
+      "humanEfficiencyStudy": false
+    },
+    {
+      "id": "F08",
+      "text": "比较所选布洛芬和对乙酰氨基酚的成分与注意事项，仅解释标签差异",
+      "documents": [
+        0,
+        1
+      ],
+      "fields": [
+        "ingredients",
+        "warnings"
+      ],
+      "parser": "model",
+      "kind": "answer",
+      "milliseconds": 10755.051695999995,
+      "sourceConsistent": true,
+      "explanations": [
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each white tablet) Ibuprofen USP, 200 mg (NSAID)* *nonsteroidal anti-inflammatory drug",
+          "translation": "活性成分（每片白色片剂）：布洛芬 USP，200 毫克（NSAID）* *非甾体抗炎药"
+        },
+        {
+          "documentId": "21822827d5d1a825a0b70aec15d1a552365b2bd862b78b78dc3bd6f641335766",
+          "field": "ingredients",
+          "quote": "Active ingredient (in each gelcap) Acetaminophen 500 mg",
+          "translation": "活性成分（每粒 gelcap，剂型待核对）：对乙酰氨基酚 500 毫克"
+        },
+        {
+          "documentId": "54f56f17568f2d9c6ff8084975de988202a8bd1c586a7359bd6d429c47aacea2",
+          "field": "warnings",
+          "quote": "Stomach bleeding warning: This product contains an NSAID, which may cause severe stomach bleeding.",
+          "translation": "胃出血警告：本产品含有 NSAID，可能导致严重胃出血。"
+        }
+      ],
+      "filtered": [],
+      "qualifiedReviewCompleted": false,
+      "humanEfficiencyStudy": false
+    }
+  ],
+  "backendArtifactSha256": "43ce1042d8b84570df0afa96a48a3775424dfe1594c0406a71049ab66a006b51",
+  "model": "deepseek-flash",
+  "realBrowser": true,
+  "personalDataAccessed": false,
+  "professionalReviewCompleted": false,
+  "humanStudyCompleted": false,
+  "fixedModelCasesSkipped": false,
+  "realBrowserModelQuestions": 1,
+  "controlledLocalUpstreamCases": 2
+}

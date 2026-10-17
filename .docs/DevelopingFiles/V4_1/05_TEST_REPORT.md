@@ -1,5 +1,7 @@
 # V4.1 验收报告
 
+> 2026-10-17后续验收：用户已将本轮观察调整为24分钟；852项回归及新增真实联调见[后续报告](11_FOLLOWUP_REPORT.md)。下文保留2026-10-16轮次及当时限制，不代表当前仍在执行原24小时窗口。
+
 日期：2026-10-16，Asia/Shanghai。优化依据：[综合评测](../V1_V4_REVIEW/01_COMPREHENSIVE_REPORT.md)、[O-01～O-13](../V1_V4_REVIEW/02_OPTIMIZATION_BACKLOG.md)，业务边界沿用[V4需求](../../expanding/v4_requirements.md)。本报告区分功能验收、长期观察与人工评审，不把后两者标成已完成。
 
 ## 1. 环境与数据保护

@@ -1,5 +1,7 @@
 # V4.1 运行、复验与恢复
 
+> 2026-10-17：用户将本轮观察调整为24分钟，请使用第7节的最终目录。第5节保留旧24小时工具说明，旧轮次已按用户授权有序停止。
+
 本机2026-10-16。固定V4恢复标签`v4-family-2026-10-16`保留；优化在`maintenance/v4-1-hardening`完成，验收后本地合入`develop/family-medkit-v4`。不自动推送远端或公开部署。
 
 ## 1. 环境与启动
@@ -103,3 +105,23 @@ MEDKIT_SOAK_OUTPUT=tmp/v41-soak-another node scripts/start-v41-observation.mjs
 Docker上下文已排除本机环境、缓存、SQLite及密钥，Compose默认宿主回环；容器内HOST为0.0.0.0，因此需设置认证。`docker compose config --quiet`已验证；镜像构建/运行未验证，未修改Docker权限或执行`down -v`。
 
 构建依赖8项告警的使用约束见[逐项审查](09_DEPENDENCY_REVIEW.md)，仅可信仓库本机构建，不开放不可信CSS编译或开发服务器。
+
+## 7. 2026-10-17补充操作
+
+用户已将本轮稳定性观察改为24分钟，原24小时窗口暂缓；不将短测记作24小时。最终轮次状态：
+
+```bash
+node scripts/status-v41-observation.mjs tmp/v41-soak-24min-timing-final-20261017
+# 重做时须用全新目录，沿用正常TLS校验
+MEDKIT_SOAK_HOURS=0.4 MEDKIT_SOAK_OUTPUT=tmp/v41-soak-24min-repeat node scripts/start-v41-observation.mjs
+# 新增目录/质量/真实模型/浏览器下载联调；读取本机.env.local并使用合成药箱
+env -u NODE_TLS_REJECT_UNAUTHORIZED FONTCONFIG_FILE=/tmp/medkit-fontconfig.xml PLAYWRIGHT_BROWSERS_PATH=/tmp/medkit-browser-cache MEDKIT_PLAYWRIGHT_MODULE=/tmp/medkit-browser-tools/node_modules/playwright/index.mjs node scripts/verify-v41-followup.mjs
+# 仅复验浏览器时明确跳过固定8题，仍会执行浏览器真实模型问答
+env -u NODE_TLS_REJECT_UNAUTHORIZED FONTCONFIG_FILE=/tmp/medkit-fontconfig.xml PLAYWRIGHT_BROWSERS_PATH=/tmp/medkit-browser-cache MEDKIT_PLAYWRIGHT_MODULE=/tmp/medkit-browser-tools/node_modules/playwright/index.mjs MEDKIT_FOLLOWUP_OUTPUT=tmp/v41-followup-browser-repeat node scripts/verify-v41-followup.mjs --browser-only
+```
+
+若本机注入了NODE_TLS_REJECT_UNAUTHORIZED=0，单次命令使用env -u NODE_TLS_REJECT_UNAUTHORIZED前缀，不关闭证书校验。状态工具须在观察进程所在的宿主PID命名空间运行；沙箱看不到PID时不据此终止其他服务。
+
+进入“药品知识”后展开“中文官方资料入口”，可留空或按目录中收录的药名读取本机固定入口；打开原站手动核对批准文号、厂家、剂型、规格及版本。它不是官方全文检索或医学事实接口。查不到特定公告时仍显示通用监管入口，不替换成相似药物。
+
+取得所选资料的原文回答后点击“导出资料核对包”，下载JSON。核对包始终待审，不自动发送；用户资料仍标为user。真人任务表与专业核对表见[工作表说明](12_REVIEW_WORKSHEETS.md)，参与者、审校资格、耗时和结论必须由实际人员填写。

@@ -1,0 +1,96 @@
+{
+  "at": "2026-10-17T01:41:41.877Z",
+  "checks": [
+    {
+      "name": "anonymous Chinese directory access is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "official directory stays separate from knowledge facts and inventory",
+      "status": "passed",
+      "detail": {
+        "fixedOfficialLinks": 6,
+        "importedMedicalDocuments": 0,
+        "similarIngredientNotMatched": true
+      }
+    },
+    {
+      "name": "controlled bad translation is hidden while exact source remains",
+      "status": "passed",
+      "detail": {
+        "controlledLocalUpstream": true,
+        "realDeepSeekCase": false,
+        "originalSourcePreserved": true
+      }
+    },
+    {
+      "name": "production browser searches official directory without sending search terms to external hosts",
+      "status": "passed",
+      "detail": {
+        "visibleLinks": 5,
+        "externalDirectoryApiRequests": 0,
+        "backgroundResources": [
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "production browser uses real model and downloads pending-review packet",
+      "status": "passed",
+      "detail": {
+        "actualModel": true,
+        "downloaded": true,
+        "originalFieldsExact": true,
+        "qualifiedReviewCompleted": false
+      }
+    },
+    {
+      "name": "directory usage and review export do not write medicine or knowledge links",
+      "status": "passed"
+    }
+  ],
+  "cases": [],
+  "backendArtifactSha256": "56956c6abaddddb9a31bb4d65ab678ecb73b8d59030d72315f9f1d62eacecd7e",
+  "model": "deepseek-flash",
+  "realBrowser": true,
+  "personalDataAccessed": false,
+  "professionalReviewCompleted": false,
+  "humanStudyCompleted": false,
+  "fixedModelCasesSkipped": true,
+  "realBrowserModelQuestions": 1,
+  "controlledLocalUpstreamCases": 1
+}

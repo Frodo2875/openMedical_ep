@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-17T01:43:11.605662+00:00",
+  "tlsCertificateVerificationDisabled": false,
+  "production": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "fullBuildTree": {
+    "info": 0,
+    "low": 1,
+    "moderate": 2,
+    "high": 5,
+    "critical": 0,
+    "total": 8
+  },
+  "dependenciesChangedThisFollowup": false
+}

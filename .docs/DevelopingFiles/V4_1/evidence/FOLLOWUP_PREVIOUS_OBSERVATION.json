@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-17T01:43:11.605662+00:00",
+  "originalState": "interrupted",
+  "stopReason": "user waived 24h window; verified observer PID stopped intentionally",
+  "startedAt": "2026-10-16T08:15:44.967Z",
+  "stoppedAt": "2026-10-17T01:32:06.539Z",
+  "elapsedSeconds": 62181.572,
+  "requests": 477140,
+  "rounds": 994,
+  "allRecordedIntegrityOk": true,
+  "maxRoundP95Milliseconds": 1263.0882450044155,
+  "maxRssKiB": 147732,
+  "backupRestoreAndRestart": true,
+  "oldBackendArtifactSha256": "b6df62764765ab313ed2a952011a908078a2f63711c60a39dca934c2c2571283",
+  "not24HourPass": true,
+  "notFinalBuildObservation": true
+}
