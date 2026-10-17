@@ -3,6 +3,7 @@ import { fieldLabels, KnowledgeError, notice, type Field, type Identity } from '
 import { facts, linkStatus, medicine, medicineIdentity } from './service';
 import { document, record, search } from './repository';
 import { aliases, compatible } from './identity';
+import { explanationRisk } from './explanation-quality';
 export function validateQuestion(raw: unknown) {
   if (typeof raw !== 'string' || !raw.trim() || raw.length > 2000) throw new KnowledgeError('请输入1至2000字的药品资料问题');
   return raw.trim();
@@ -50,6 +51,8 @@ export async function answer(db: SqliteDatabase, raw: unknown, plan: unknown, id
       const original = document(db,item.documentId).fields[item.field as Field];
       if (!original || item.quote.length < Math.min(20,original.length) || !original.includes(item.quote) || item.translation.length > 1500 || !/[\u3400-\u9fff]/.test(item.translation) || safetyBoundary(item.translation)) continue;
       const d=document(db,item.documentId);
+      const risk=explanationRisk(item.quote,item.translation);
+      if(risk){filteredExplanations.push({documentId:item.documentId,field:item.field,code:risk});continue;}
       if((/gelcap|caplet/i.test(item.quote)&&/软胶囊|硬胶囊/.test(item.translation)) || (/片|tablet/.test(d.form)&&/胶囊/.test(item.translation)) || (/capsule/.test(d.form)&&/片剂|包衣片/.test(item.translation))){filteredExplanations.push({documentId:item.documentId,field:item.field,code:'DOSAGE_FORM_UNVERIFIED'});continue;}
       // Flattened label lists do not justify adding a simultaneous-condition requirement.
       if (/同时|并且|全部条件|均满足/.test(item.translation) && !/simultaneous|at the same time|concomitant|all conditions/i.test(item.quote)) continue;

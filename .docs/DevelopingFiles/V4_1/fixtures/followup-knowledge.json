@@ -1,0 +1,10 @@
+[
+  {"id":"F01","text":"所选布洛芬资料的成分，保留原文数字和单位","documents":[0],"fields":["ingredients"]},
+  {"id":"F02","text":"所选布洛芬资料的警告与注意事项，翻译引用时保留否定和条件","documents":[0],"fields":["warnings"]},
+  {"id":"F03","text":"所选布洛芬资料的禁忌，缺失时明确无法确认","documents":[0],"fields":["contraindications"]},
+  {"id":"F04","text":"所选布洛芬资料的相互作用，缺失不等于没有风险","documents":[0],"fields":["interactions"]},
+  {"id":"F05","text":"所选对乙酰氨基酚资料列出的用途","documents":[1],"fields":["indications"]},
+  {"id":"F06","text":"所选对乙酰氨基酚资料的警告，保留否定和限制条件","documents":[1],"fields":["warnings"]},
+  {"id":"F07","text":"所选对乙酰氨基酚资料的相互作用，资料未提供时明确未知","documents":[1],"fields":["interactions"]},
+  {"id":"F08","text":"比较所选布洛芬和对乙酰氨基酚的成分与注意事项，仅解释标签差异","documents":[0,1],"fields":["ingredients","warnings"]}
+]
