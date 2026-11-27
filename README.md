@@ -1,242 +1,250 @@
-<div align="center">
+# 智能家庭药箱 Agent · OpenMedical EP
 
-[English](./README.en.md) | 中文
+基于 [OpenMedKit](https://github.com/MonoYan/open-medkit) 的家庭药箱 Agent 扩展项目。通过自然语言和网页工作台，管理药品库存、家庭成员归属、巡检任务及有来源的药品资料。
 
-# Open MedKit
+本仓库在原项目的药品录入、基础查询、AI 对话和 MCP 能力上，完成 V1—V4.1 增量开发。重点是把用户指令转换为可核对、可确认、可追溯的业务操作。
 
-**对着药箱说句话，剩下的交给 AI。**
+> 当前交付基于本地环境验收。系统用于药箱管理和资料查询，不提供诊断、处方、个体剂量或药物组合安全性决策。
 
-家庭药箱管理工具 — 自然语言录入 · AI 结构化解析 · 过期自动提醒 · MCP Agent 接入
+## 主要功能
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)](./DEPLOY.md)
-[![MCP](https://img.shields.io/badge/MCP-server-8B5CF6?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0xMiAyYTMgMyAwIDAgMC0zIDN2NGEzIDMgMCAwIDAgNiAwVjVhMyAzIDAgMCAwLTMtMyIvPjxwYXRoIGQ9Ik0xMiAxNHY4Ii8+PHBhdGggZD0iTTYgMTJhNiA2IDAgMCAwIDEyIDAiLz48L3N2Zz4=)](./MCP.md)
-[![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)]()
+| 模块 | 已实现能力 |
+| --- | --- |
+| 对话式管理 | DeepSeek 意图解析、结构化参数提取、药品及成员歧义追问、写入预览与确认 |
+| 分步任务 | 复合指令按明确分句规则拆分、逐步准备及确认、状态持久化、取消与失败恢复 |
+| 库存与追溯 | 入库、出库、盘点、独立批次、不可变流水、历史筛选、CSV 导出及关联补偿更正 |
+| 主动巡检 | 过期、临期、低库存、信息缺失及疑似重复检测；定时检查、报告、任务去重及修改后复核 |
+| 家庭药箱 | 成员新增、改名及归档；个人、公共与待分配归属；批量分配及部分数量转移 |
+| 既定计划 | 记录用户已确认的医嘱安排、定时提醒及服药状态；计划和服药状态不自动扣库存 |
+| 药品资料 | openFDA 主来源、DailyMed 备用来源；身份核对、版本缓存、原文及来源展示、2—4份资料对比 |
+| 补充资料 | UTF-8 TXT 上传或粘贴、逐字段核对、用户来源标记、资料关联及待审核对包导出 |
+| MCP 工具 | 34个工具，覆盖原有药品管理及新增库存、巡检、知识、家庭业务 |
 
-</div>
+### 对话示例
 
----
+- “查看布洛芬最近30天的库存变化。”
+- “布洛芬出库2片，原因是丢弃。”
+- “帮我添加一个家庭成员，名称为妈妈。”
+- “检查一下妈妈的药箱，看看哪些药快过期了。”
+- “这份已选资料中有哪些储存要求？”
 
-<div align="center">
+实际执行取决于已保存的成员、药品及批次信息。多个候选或必要信息缺失时需要补充；涉及写入时须核对预览并明确确认。
 
-![AI 检索页面](.docs/screenshot/chat-page.png)
+## 技术栈与架构
 
-</div>
+| 层次 | 技术及用途 |
+| --- | --- |
+| 前端 | React 18、TypeScript、Vite、Tailwind CSS，构建药箱与管理工作台 |
+| 后端 | Node.js、Hono，提供 HTTP API、认证及业务服务 |
+| 存储 | SQLite、better-sqlite3，保存库存、流水、任务、资料与工作流 |
+| 大模型 | 通过兼容 Chat Completions 的 HTTP 接口调用 DeepSeek 等模型 |
+| 工具协议 | MCP TypeScript SDK、Zod，提供本地 stdio 工具接口 |
+| 验证 | Vitest、Testing Library，以及真实服务、Chromium 和本地 SMTP 联调脚本 |
 
-### 为什么选择 Open MedKit
+Agent 使用项目内的轻量顺序编排，没有引入 LangChain、LangGraph 或向量数据库。药品资料问答采用外部 API 检索及字段核验，不是向量检索流程。
 
-家里的药总是找不到、忘了过期、想不起来有没有。
-
-Open MedKit 让你用**一句话**把药品录入药箱，用**一句话**从药箱里找药。没有复杂的表单，没有手动归类 —— AI 搞定一切，你只管说。
-
-不想打开浏览器？Open MedKit 同时提供 [MCP Server](./MCP.md)，可以直接在 **Claude Code**、**Cursor**、**Claude Desktop**、**OpenClaw** 等 AI 客户端中通过自然语言管理药箱 —— 在终端里说一句「帮我加个布洛芬」，药品就入库了。
-
-### 功能亮点
-
-V4新增“家庭药箱”：成员UUID、个人/公共/待分配归属、确认后的整批调整和部分库存转移、成员/家庭巡检、既定医嘱计划与独立服药状态、筛选导出。采用登录家庭管理员管理全部成员的模式，启用前需配置登录密码；不自动决定用药或扣库存。见[V4交付总结](.docs/DevelopingFiles/V4/06_SUMMARY.md)、[启动与使用](.docs/DevelopingFiles/V4/07_RUNBOOK.md)、[真实验收](.docs/DevelopingFiles/V4/05_TEST_REPORT.md)。
-
-本地增量版本V3新增“药品知识”：openFDA/DailyMed来源查询、候选核对、逐字段引用、中文辅助解读、2—4份资料对比、药箱确认关联、用户TXT说明书及历史。美国标签覆盖有限，未匹配时不替换相似药。详见[V3交付总结](.docs/DevelopingFiles/V3/06_SUMMARY.md)、[本机启动与使用](.docs/DevelopingFiles/V3/07_RUNBOOK.md)和[真实验收报告](.docs/DevelopingFiles/V3/05_TEST_REPORT.md)。原库存/V1流水/V2巡检保留。
-
-| | |
-|:---|:---|
-| **说一句话就入库** | 自然语言描述药品 → AI 提取名称、规格、有效期等全部字段，确认即入库 |
-| **换行分隔批量录** | 多条药品换行粘贴，一键批量解析，适合首次整理一整箱药 |
-| **问一句话就找药** | 「有退烧药吗」「快过期的有哪些」—— 像聊天一样检索药箱 |
-| **过期自动提醒** | 到期 / 即将到期药品自动标记高亮，支持 [Telegram / Discord / 飞书 / 邮件](./NOTIFICATIONS.md) 每日推送 |
-| **Agent 原生接入** | 内置 [MCP Server](./MCP.md)，Claude Code / Cursor / Claude Desktop / OpenClaw 直接调用 tool 管理药箱 |
-| **一行命令自部署** | `docker compose up -d --build`，药箱数据默认保存在本地 SQLite；启用 AI 或通知时仅与对应服务通信 |
-| **兼容任意 AI** | OpenAI、Deepseek、Ollama…… 任何兼容 `/v1/chat/completions` 的 API 均可 |
-
-### 功能演示
-
-<details>
-<summary><b>AI 智能录入演示</b> — 说一句话，自动解析入库</summary>
-<br>
-<div align="center">
-
-![AI 解析录入演示](.docs/screenshot/add-demo.gif)
-
-</div>
-</details>
-
-<details open>
-<summary><b>药品列表</b> — 分类筛选 · 过期状态一目了然</summary>
-<br>
-<div align="center">
-
-![药品列表页面](.docs/screenshot/list-page.png)
-
-</div>
-</details>
-
-## 技术栈
-
-本仓库的 V1 二次开发新增库存流水、预览确认、批次追溯、补偿更正、CSV 导出和库存对话。入口为“库存对话”或“药品详情 → 库存历史与调整”。明确指令可离线解析。
-
-V2新增“药箱巡检”工作台：确定性异常检查、维护任务、写后核验、巡检历史/CSV、对话维护，以及可配置的每日/每周巡检与提醒去重。所有维护先预览再确认，自动巡检默认关闭；启用后需保持后端运行。[V2总结与验收](.docs/DevelopingFiles/V2/06_SUMMARY.md) · [V2运行手册](.docs/DevelopingFiles/V2/07_RUNBOOK.md)。
-
-开发与验收见 [.docs/DevelopingFiles](.docs/DevelopingFiles/README.md)，启动、Demo和迁移见 [V1运行手册](.docs/DevelopingFiles/07_V1_RUNBOOK.md)。首次使用真实药箱前先备份；旧 HTTP/MCP 写客户端需要适配确认协议。
-
-| 层 | 技术 |
-|---|---|
-| 前端 | React 18 · TypeScript · Vite · TailwindCSS v3 |
-| 后端 | Hono (Node adapter) · TypeScript |
-| 数据库 | SQLite via better-sqlite3 |
-| AI | 任何兼容 OpenAI 格式的 API (`/v1/chat/completions`) |
-| 部署 | 单 Docker 容器 |
-
-## 快速开始
-
-### Docker（推荐）
-
-```bash
-git clone https://github.com/MonoYan/open-medkit.git
-cd open-medkit
-cp .env.example .env
-# 可选：编辑 .env 设置 AI 默认值、MEDKIT_PORT 或代理变量
-docker compose up -d --build
+```mermaid
+flowchart TD
+    UI[React 网页工作台] --> API[Hono HTTP API]
+    API --> Parse[本地规则 / 模型意图解析]
+    Parse --> Check[原文、实体、范围与业务规则核验]
+    Check -->|缺失或歧义| Ask[补充信息 / 选择批次]
+    Ask --> UI
+    Check --> Services[统一业务服务]
+    MCP[MCP 客户端 · stdio] --> Services
+    Services --> Inventory[库存与流水]
+    Services --> Family[成员与归属]
+    Services --> Patrol[巡检与维护]
+    Services --> Knowledge[药品资料]
+    Sources[openFDA / DailyMed / 用户 TXT] --> Knowledge
+    Inventory --> Preview[写操作预览与确认]
+    Family --> Preview
+    Preview --> Commit[幂等与版本复核 · 事务提交]
+    Commit --> DB[(SQLite)]
+    Services <--> DB
+    Scheduler[HTTP 服务内定时调度] --> Patrol
+    Commit --> Recheck[相关异常重新核验]
+    Recheck --> Patrol
 ```
 
-默认访问 `http://localhost:3000`。如果修改了 `.env` 中的 `MEDKIT_PORT`，请使用对应端口。
+### 可靠执行机制
 
-AI 配置在部署时是可选的，可以留空，之后在浏览器的设置面板中配置。
+- 模型结果作为待校验提议，不允许模型直接指定数据库 ID 或执行 SQL。
+- 写操作先保存预览，确认后重新检查相关版本、库存和操作条件。
+- 库存变更与流水在同一 SQLite 事务内完成；重复提交同一已执行方案返回已有结果。
+- 更正新增关联补偿流水，保留原记录；同药不同规格或有效期不自动合并。
+- 分步任务保留每一步的实际状态。已完成步骤不会因后续取消而自动回滚。
+- HTTP 和 MCP 直接复用业务服务及相同数据库，无需 MCP 中转调用 HTTP API。
 
-首次打开 Web UI 时，应用会自动检测当前浏览器时区并写入服务端；后续的过期判断、AI 问答中的"今天"以及每日提醒时间都会以这个业务时区为准。
+## 页面预览
 
-### 本地开发
+以下为历史验收中使用合成数据的实际页面截图。
 
-前置条件：Node.js >= 20
+![家庭药箱工作台](.docs/DevelopingFiles/V4/screenshots/family-desktop.png)
+
+![分步任务与资料原文](.docs/DevelopingFiles/V4_1/evidence/S4_WORKFLOW_KNOWLEDGE.png)
+
+## 本地启动
+
+### 1. 环境准备
+
+历史验收环境为 Node.js 22.23.2、npm 10.9.8。`better-sqlite3` 为原生模块，未命中预编译包时需要 Python 和 C/C++ 编译工具。也可参考 [Conda 环境配置](environment.yml)及[本机环境说明](LOCAL_SETUP.md)。
 
 ```bash
-git clone https://github.com/MonoYan/open-medkit.git
-cd open-medkit
-npm install
+git clone https://github.com/Frodo2875/openMedical_ep.git
+cd openMedical_ep
+npm ci
 cp .env.example .env
+```
+
+### 2. 配置认证、模型与数据库
+
+编辑根目录 `.env`，根据实际环境填写：
+
+```dotenv
+HOST=127.0.0.1
+PORT=3000
+AUTH_PASSWORD_HASH=
+AUTH_PASSWORD=
+AI_API_KEY=
+AI_BASE_URL=https://api.deepseek.com
+AI_MODEL=deepseek-chat
+```
+
+生成管理员密码哈希：
+
+```bash
+npm run hash-password -w backend
+```
+
+将输出哈希填入 `.env` 的 `AUTH_PASSWORD_HASH`。启用家庭成员功能必须配置管理员认证。当前是单家庭管理员模式，管理员管理全部成员；成员称呼不是登录账号，也不会授予权限。
+
+在 `.env` 中另设 `DB_PATH` 为本机数据库的**绝对路径**，例如项目目录下的 `backend/data/medicine.db`。应用会创建所需目录与表。HTTP 与 MCP 必须使用同一路径；不要直接复制其他机器的绝对路径。
+
+网页 AI 配置优先，留空时回退服务端配置。手动管理和确定性巡检不要求模型密钥；模型解析、辅助解读需要有效配置。`.env.local` 用于部分验收脚本，不应假定生产服务会自动加载它。
+
+### 3. 开发模式
+
+```bash
 npm run dev
 ```
 
-前端运行在 http://localhost:5173，后端运行在 http://localhost:3000。
+- 前端：`http://localhost:5173`
+- 后端：`http://127.0.0.1:3000`
+- 首次打开页面后确认业务时区；日期判断使用保存的业务时区。
 
-如果你只通过 MCP / CLI / OpenClaw 使用 Open MedKit、从不打开 Web UI，请先初始化时区。未初始化时系统会回退到 `UTC`，不会使用服务器本地时区。
-
-## 配置
-
-所有 AI 配置也可以在浏览器的设置面板中设置。在浏览器中输入的值存储在当前浏览器的 `localStorage` 中，优先级高于环境变量。
-
-`MEDKIT_PORT` 仅影响 Docker Compose 的宿主机端口映射。`PORT` 和 `DB_PATH` 用于源码 / 非 Docker 方式运行。
-
-| 环境变量 | 默认值 | 说明 |
-|---|---|---|
-| `AI_API_KEY` | — | 兼容 OpenAI 格式的 API Key |
-| `AI_BASE_URL` | `https://api.openai.com` | API 基础 URL |
-| `AI_MODEL` | `gpt-4o-mini` | 模型名称 |
-| `MEDKIT_PORT` | `3000` | `docker compose` 暴露的宿主机端口 |
-| `PORT` | `3000` | 源码运行时的服务端口（不使用 Docker） |
-| `DB_PATH` | `./data/medicine.db` | 源码运行时的 SQLite 数据库路径（不使用 Docker） |
-| `HTTP_PROXY` | — | 可选的 HTTP 代理，用于出站请求 |
-| `HTTPS_PROXY` | — | 可选的 HTTPS 代理，用于出站请求 |
-| `NO_PROXY` | — | 逗号分隔的不走代理的主机列表 |
-
-## 通知提醒
-
-支持 Telegram / Discord / 飞书 / Email（SMTP 和 Resend）四种渠道，均在 Web UI 的 **设置 → 通知提醒** 中配置。
-
-各渠道的详细配置步骤、常见邮箱参数和故障排查请参阅 **[通知提醒配置](./NOTIFICATIONS.md)**。
-
-## 隐私与安全
-
-- 药品数据默认存储在部署环境内的 SQLite 数据库中。
-- AI 解析、图片识别和聊天功能会将提交的文本或图片发送到你配置的 OpenAI 兼容接口。
-- AI 聊天还会发送回答问题所需的当前药品库存数据，请避免录入不希望与模型提供商共享的信息。
-- 浏览器端的 AI 配置（如 `AI_API_KEY`、Base URL、模型名称）存储在当前浏览器的 `localStorage` 中。
-- 通知提醒（Telegram / Discord / 飞书 / 邮件）启用后，会将药品名称、有效期和提醒文本发送到对应平台。
-- Open MedKit 仅用于家庭药品库存管理，不提供诊断、处方或个性化用药建议。
-
-## 部署
-
-详细部署指南请参阅 **[部署文档](./DEPLOY.md)**。
-
-**快速部署** — 任何能运行 Docker 的机器：
+SSH 远程开发可在本机转发端口：
 
 ```bash
-docker compose up -d --build
+ssh -L 5173:localhost:5173 -L 3000:127.0.0.1:3000 用户名@服务器地址
 ```
 
-数据持久化在 Docker 卷 (`medkit-data`) 中。备份方式：
+### 4. 生产模式
 
 ```bash
-docker cp medkit:/data/medicine.db ./medicine-backup.db
+npm run build
+NODE_ENV=production npm start
 ```
 
-## MCP Server（Agent 集成）
+访问 `http://127.0.0.1:3000`，同一进程提供前端和 API。上面的环境变量写法适用于 Bash；PowerShell 可使用 `$env:NODE_ENV='production'; npm start`。
 
-Open MedKit 内置 [MCP](https://modelcontextprotocol.io/) 服务器，让 AI agent 直接通过 tool 调用管理药箱数据，无需打开浏览器。
-
-**已验证支持的客户端**：
-
-| 客户端 | 配置方式 |
-|---|---|
-| **Claude Code** | 项目根目录 `.mcp.json`，启动即自动连接 |
-| **OpenClaw / Codex** | `codex.json` 或 `~/.codex/config.json`，支持 Skill 调用 |
-| **Cursor** | `~/.cursor/mcp.json` 或项目 `.cursor/mcp.json` |
-| **Claude Desktop** | `claude_desktop_config.json` |
-
-快速接入 — 在项目根目录创建 `.mcp.json`（Claude Code 自动识别）：
-
-```json
-{
-  "mcpServers": {
-    "open-medkit": {
-      "command": "npx",
-      "args": ["tsx", "backend/src/mcp-server.ts"],
-      "env": { "DB_PATH": "./backend/data/medicine.db" }
-    }
-  }
-}
+```bash
+curl --fail http://127.0.0.1:3000/api/health
 ```
 
-如果你通过浏览器使用，首次访问时会自动检测并保存浏览器时区。
+源码启动不等于常驻部署。自动巡检默认关闭，配置启用后需要 HTTP 进程持续运行；仅启动 MCP 不会运行提醒调度。服务托管示例及备份方法见[运行手册](.docs/DevelopingFiles/V4_1/07_RUNBOOK.md)。
 
-如果你只通过 MCP 使用，建议第一次连接后先运行：
+## MCP 接入
+
+在项目根目录启动，使用与 HTTP 相同的绝对数据库路径：
+
+```bash
+DB_PATH="$PWD/backend/data/medicine.db" npm run mcp
+```
+
+MCP 是 stdio 协议服务，需要由支持 MCP 的客户端启动，不是一个 HTTP 网页地址。MCP 不自动加载根目录 `.env`；数据库路径等环境变量应由客户端显式传入。
+
+代表工具：
+
+| 领域 | 工具示例 |
+| --- | --- |
+| 库存 | `inventory_history`、`preview_inventory_operation`、`commit_inventory_operation` |
+| 巡检 | `inspect_medkit`、`maintenance_tasks`、`preview_maintenance`、`commit_maintenance` |
+| 知识 | `search_drug_knowledge`、`drug_knowledge_facts`、`link_drug_knowledge` |
+| 家庭 | `family_members`、`preview_family`、`commit_family`、`inspect_family` |
+
+首次仅通过 MCP 使用时，先调用 `get_settings`，再按实际情况调用 `set_timezone`。完整工具定义见 [mcp-server.ts](backend/src/mcp-server.ts)；客户端配置示例见 [MCP 指南](MCP.md)，新增写入能力以当前源码的预览/确认协议为准。
+
+MCP 本地进程属于持有数据库文件权限的管理员能力，不是远程成员账户。
+
+## 测试与验收
+
+```bash
+npm test
+npm run build
+```
+
+以下是 **2026-10-17 保存的历史验收结果**，不是每次克隆后自动成立，也不表示本次上传重新执行了外部联调：
+
+| 验证范围 | 已有结果 |
+| --- | --- |
+| 自动化回归 | 后端784项 + 前端68项，共852项通过 |
+| 构建 | 前后端构建通过 |
+| 外部与页面联调 | 真实 DeepSeek、Chromium 浏览器及本地 SMTP 分轮验证 |
+| 本地服务观察 | 1440.009秒、11,540次 HTTP 请求、24轮一致性检查通过 |
+| 数据恢复 | 在线备份、独立 HTTP 恢复及重启验证通过 |
+
+稳定性观察使用独立合成数据库，没有调用模型或发送外部通知。检查 SQLite 完整性、库存与最新流水一致性、重复活动任务，并记录每轮延迟和内存。各轮 p95 最高值147.28ms，不是全窗口合并 p95，也不是最大吞吐量证明；24分钟不等同于24小时。
+
+真实模型联调脚本会调用外部服务并消耗额度，需要自行准备配置；浏览器脚本还需安装 Playwright/Chromium 及字体。具体命令、历史失败及复验范围见：
+
+- [V4.1 后续验收报告](.docs/DevelopingFiles/V4_1/11_FOLLOWUP_REPORT.md)
+- [V4.1 功能验收](.docs/DevelopingFiles/V4_1/05_TEST_REPORT.md)
+- [24分钟原始证据](.docs/DevelopingFiles/V4_1/evidence/FOLLOWUP_24_MINUTE.json)
+- [稳定性验证脚本](scripts/soak-v41.mjs)
+
+## 数据、使用边界与未验证范围
+
+- Git 不保存真实药箱、密钥、`.env`、依赖目录或本机环境。测试使用独立合成数据，不向真实药箱写入测试记录。
+- 迁移或恢复前停止 HTTP/MCP 写入并备份数据库。运行期间不要只复制 `.db` 而忽略 WAL；使用[在线备份工具](scripts/backup-database.mjs)。浏览器 localStorage 配置不随 Git 或数据库备份保存。
+- 已有家庭成员时移除认证配置会关闭数据 API；归档成员保留历史，停止对应日常管理与提醒。
+- openFDA、DailyMed 主要提供美国标签，不能保证国产药覆盖或与国内包装等同。中文官方入口目录不等于收录官方中文全文。
+- 中文辅助解读的机械检查不能代替专业医学审校。尚未完成真人效率对照和合格专业人员签署。
+- 本地 SMTP 验证不代表外部邮箱或聊天平台送达；发送成功不表示已经服药。
+- 保留原项目图片录入入口，但本轮未新增真实视觉模型验收；TXT 补充不包含 PDF 解析或 OCR。
+- 仓库提供 Docker 文件与 Compose 配置，历史仅验证配置语法，未完成镜像构建及容器运行验收。未完成公网部署或24小时观察。
+- 历史依赖审计结果有时效性，详见[依赖审查](.docs/DevelopingFiles/V4_1/09_DEPENDENCY_REVIEW.md)，不代表当前依赖没有新漏洞。
+
+## 目录与开发文档
 
 ```text
-get_settings
-set_timezone(timezone="Asia/Shanghai")
+backend/src/
+  ai/                模型客户端与输出解析
+  inventory/         库存、流水、预览确认与补偿
+  patrol/            巡检规则、任务闭环与调度
+  knowledge/         资料来源、身份核对、缓存与问答
+  family/            成员、归属、计划及持久化工作流
+  routes/            Hono API
+  runtime/           运行安全与边界检查
+  mcp-server.ts      MCP 工具与资源
+frontend/src/        React 工作台、组件与 API 客户端
+scripts/             真实联调、稳定性与备份工具
+.docs/expanding/     分版本业务需求
+.docs/DevelopingFiles/  设计、开发记录、验收与运行手册
 ```
 
-未初始化时区时，MCP 会明确提示当前只是回退到 `UTC`，而不是服务器本地时区。
+| 版本 | 主要扩展 | 交付文档 |
+| --- | --- | --- |
+| V1 | 库存流水、确认、幂等与补偿 | [总结](.docs/DevelopingFiles/06_V1_SUMMARY.md) |
+| V2 | 主动巡检与维护闭环 | [总结](.docs/DevelopingFiles/V2/06_SUMMARY.md) |
+| V3 | 有来源的药品资料问答 | [总结](.docs/DevelopingFiles/V3/06_SUMMARY.md) |
+| V4 | 家庭成员、归属与既定计划 | [总结](.docs/DevelopingFiles/V4/06_SUMMARY.md) |
+| V4.1 | 分步任务恢复、资料核验和工程优化 | [总结](.docs/DevelopingFiles/V4_1/06_SUMMARY.md) |
 
-**详细文档**：各客户端的完整配置方法、OpenClaw Skill 编写模板、对话示例、故障排查等，请参阅 **[MCP 使用指南](./MCP.md)**。
+开发前阅读 [AGENTS.md](AGENTS.md) 与[开发规则](.docs/DevelopingFiles/DEVELOPMENT_RULES.md)。历史文档中的本地路径、分支及授权状态记录对应当时环境；本次仓库上传不代表公网服务发布。
 
-## 项目结构
+## 来源与许可证
 
-```
-open-medkit/
-├── backend/           # Hono API 服务器 + MCP 服务器
-│   └── src/
-│       ├── ai/        # AI 客户端、提示词、解析逻辑
-│       ├── db/        # SQLite schema 与客户端
-│       ├── routes/    # REST API 路由
-│       ├── services/  # Telegram、Discord、飞书、邮件 & 通知调度
-│       ├── middleware/ # API Key 注入
-│       └── mcp-server.ts  # MCP 服务器（stdio 传输）
-├── frontend/          # React 单页应用
-│   └── src/
-│       ├── components/
-│       ├── hooks/
-│       ├── lib/       # API 客户端 & 工具函数
-│       └── types/
-├── Dockerfile         # 多阶段构建
-├── docker-compose.yml
-└── .env.example
-```
+本项目基于 [MonoYan/open-medkit](https://github.com/MonoYan/open-medkit) 增量开发，感谢原项目贡献者。原有药品录入、基础查询、AI 对话、通知及 MCP 接入作为扩展基础保留。
 
-## 许可证
-
-MIT
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=MonoYan/open-medkit&type=Date)](https://star-history.com/#MonoYan/open-medkit&Date)
-
-Powered by [Star History](https://github.com/star-history)
+项目代码遵循 [MIT License](LICENSE)，保留原版权声明。药品资料来自第三方来源，其内容使用仍应遵守各来源的许可及使用条款；代码许可证不自动授予第三方资料的转载权限。
