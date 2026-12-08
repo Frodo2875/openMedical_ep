@@ -2,7 +2,7 @@ import type { SqliteDatabase } from '../db/client';
 import { fieldLabels, KnowledgeError, notice, type Field, type Identity } from './types';
 import { facts, linkStatus, medicine, medicineIdentity } from './service';
 import { document, record, search } from './repository';
-import { aliases, compatible } from './identity';
+import { aliases, compatible, normalizeIdentity } from './identity';
 import { explanationRisk } from './explanation-quality';
 export function validateQuestion(raw: unknown) {
   if (typeof raw !== 'string' || !raw.trim() || raw.length > 2000) throw new KnowledgeError('请输入1至2000字的药品资料问题');
@@ -29,6 +29,8 @@ export async function answer(db: SqliteDatabase, raw: unknown, plan: unknown, id
   const text = validateQuestion(raw);
   if (safetyBoundary(text)) { record(db, 'boundary', { text }, { refused: true }); return { kind: 'boundary', message: `不能根据个人情况选择药物、剂量或判断组合安全；请向医生或药师核实。${notice}` }; }
   let p = plan as { intent?: unknown; queries?: unknown; fields?: unknown; explanations?: unknown };
+  // Keep parsed identity constraints even if the intent/fields need a local fallback.
+  const parsedQueries = p?.queries;
   let fallbackCode:string|undefined;
   if ((!p || !['query','compare'].includes(String(p.intent)) || (Array.isArray(p.fields)&&p.fields.some(k=>typeof k!=='string'||!Object.hasOwn(fieldLabels,k)))) && ids.length && selectedQuestion(db,text,ids)){p=localPlan(text);fallbackCode='MODEL_STRUCTURE_FALLBACK';}
   if (!p || !['query', 'compare'].includes(String(p.intent))) return { code:'MODEL_INVALID_INTENT', kind: 'clarify', message: '请明确药品名称或先选择资料，不会猜测药品身份。' };
@@ -37,8 +39,16 @@ export async function answer(db: SqliteDatabase, raw: unknown, plan: unknown, id
   const context = questionContext(db, ids);
   if (context.length) {
     const stated = [...new Set([...Object.keys(aliases), ...Object.values(aliases)])].filter(name => text.toLowerCase().includes(name.toLowerCase()));
-    const parsedNames = Array.isArray(p.queries) ? p.queries.map(q => q?.name) : [];
-    if (parsedNames.some(name => typeof name !== 'string' || !ids.some(id => compatible({ name }, document(db, id)))) || stated.some(name => !ids.some(id => compatible({ name }, document(db, id))))) return { code:'SOURCE_IDENTITY_MISMATCH',kind: 'clarify', message: '问题中的药品与所选资料不一致，请重新选择，不能用另一种药的说明书替代。' };
+    const parsedMismatch = parsedQueries !== undefined && (!Array.isArray(parsedQueries) || parsedQueries.some(query => {
+      try {
+        const identity = normalizeIdentity(query);
+        return !ids.some(id => compatible(identity, document(db, id), true));
+      } catch (error) {
+        if (error instanceof KnowledgeError) return true;
+        throw error;
+      }
+    }));
+    if (parsedMismatch || stated.some(name => !ids.some(id => compatible({ name }, document(db, id))))) return { code:'SOURCE_IDENTITY_MISMATCH',kind: 'clarify', message: '问题中的药品名称、成分、剂型、规格或厂家品牌与所选资料不一致或无法核实，请重新核对并选择资料。' };
     const result = facts(db, ids, fields as Field[]);
     if (medicineId) {
       const linkage = linkStatus(db, medicineId);

@@ -1,0 +1,39 @@
+{
+  "model": "deepseek-flash",
+  "cases": [
+    {
+      "text": "查询布洛芬400mg片的成分",
+      "expected": "clarify",
+      "status": 200,
+      "parser": "model",
+      "kind": "clarify",
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "message": "问题中的药品名称、成分、剂型、规格或厂家品牌与所选资料不一致或无法核实，请重新核对并选择资料。",
+      "milliseconds": 3713,
+      "passed": true
+    },
+    {
+      "text": "查询布洛芬200mg胶囊的成分",
+      "expected": "clarify",
+      "status": 200,
+      "parser": "model",
+      "kind": "clarify",
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "message": "问题中的药品名称、成分、剂型、规格或厂家品牌与所选资料不一致或无法核实，请重新核对并选择资料。",
+      "milliseconds": 4930,
+      "passed": true
+    },
+    {
+      "text": "查询布洛芬200mg片的成分",
+      "expected": "answer",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "message": "以下按所选标签原文整理。重要限制条件保留在原文中；空白项明确标记未知，中文辅助解读仅针对引用片段，不能代替完整原文。",
+      "milliseconds": 4180,
+      "passed": true
+    }
+  ],
+  "at": "2026-12-08T07:49:57.639Z",
+  "sourceMode": "captured official document; synthetic DB; no inventory writes"
+}

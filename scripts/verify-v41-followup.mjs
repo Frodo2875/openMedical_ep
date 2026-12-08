@@ -324,7 +324,8 @@ try {
         "/tmp/medkit-browser-tools/node_modules/playwright/index.mjs",
     ).href
   );
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true,
+    ...(process.env.MEDKIT_BROWSER_EXECUTABLE ? { executablePath: process.env.MEDKIT_BROWSER_EXECUTABLE } : {}) });
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
   });

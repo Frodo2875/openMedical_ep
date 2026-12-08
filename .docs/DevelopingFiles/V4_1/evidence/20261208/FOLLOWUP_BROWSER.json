@@ -1,0 +1,85 @@
+{
+  "at": "2026-12-08T07:51:24.608Z",
+  "checks": [
+    {
+      "name": "anonymous Chinese directory access is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "official directory stays separate from knowledge facts and inventory",
+      "status": "passed",
+      "detail": {
+        "fixedOfficialLinks": 6,
+        "importedMedicalDocuments": 0,
+        "similarIngredientNotMatched": true
+      }
+    },
+    {
+      "name": "controlled bad translation is hidden while exact source remains",
+      "status": "passed",
+      "detail": {
+        "controlledLocalUpstream": true,
+        "realDeepSeekCase": false,
+        "originalSourcePreserved": true,
+        "controlledCases": 2,
+        "capturedTimingOmissionNowHidden": true
+      }
+    },
+    {
+      "name": "production browser searches official directory without sending search terms to external hosts",
+      "status": "passed",
+      "detail": {
+        "visibleLinks": 5,
+        "externalDirectoryApiRequests": 0,
+        "backgroundResources": [
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "type": "font",
+            "includesQuery": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "production browser uses real model and downloads pending-review packet",
+      "status": "passed",
+      "detail": {
+        "actualModel": true,
+        "downloaded": true,
+        "originalFieldsExact": true,
+        "qualifiedReviewCompleted": false
+      }
+    },
+    {
+      "name": "directory usage and review export do not write medicine or knowledge links",
+      "status": "passed"
+    }
+  ],
+  "cases": [],
+  "backendArtifactSha256": "23862fe73cb80cd2299e975a9219e5363b339ec0bafa100df102094a2f0eb4ca",
+  "model": "deepseek-flash",
+  "realBrowser": true,
+  "personalDataAccessed": false,
+  "professionalReviewCompleted": false,
+  "humanStudyCompleted": false
+}

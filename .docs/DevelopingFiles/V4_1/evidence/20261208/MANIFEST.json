@@ -1,0 +1,46 @@
+{
+  "backendArtifactSha256": "23862fe73cb80cd2299e975a9219e5363b339ec0bafa100df102094a2f0eb4ca",
+  "automatedTests": {
+    "backend": 796,
+    "frontend": 68,
+    "total": 864
+  },
+  "regressionBeforeFix": {
+    "passed": 4,
+    "failed": 8,
+    "total": 12
+  },
+  "regressionAfterFix": {
+    "knowledgeModulePassed": 205
+  },
+  "productionBuild": "passed",
+  "firstSandboxRun": {
+    "backendPassed": 780,
+    "backendFailed": 4,
+    "failure": "MCP child connection closed; unchanged baseline passed with host permissions"
+  },
+  "paths": {
+    "IDENTITY_REAL.json": "tmp/review-20261208/identity-real.json",
+    "KNOWLEDGE_REPEAT.json": "tmp/review-20261208/knowledge/knowledge-diagnostic-results.json",
+    "OFFICIAL_SOURCE_RECHECK.json": "tmp/review-20261208/knowledge/official-form-recheck.json",
+    "FOLLOWUP_FIXED8_PARTIAL.json": "tmp/review-20261208/followup/results.json",
+    "FOLLOWUP_BROWSER.json": "tmp/review-20261208/followup-browser/results.json",
+    "INVENTORY_BROWSER.json": "tmp/review-20261208/inventory-browser/results.json",
+    "PATROL_BROWSER.json": "tmp/review-20261208/patrol-browser/results.json",
+    "FAMILY_BROWSER.json": "tmp/review-20261208/family-browser/results.json",
+    "RUNTIME.json": "tmp/v41-runtime/results.json"
+  },
+  "notes": [
+    "FOLLOWUP_FIXED8_PARTIAL contains eight passing model cases; whole process exited at browser launch. Browser portion separately passed in FOLLOWUP_BROWSER.",
+    "Browser model-case flags intentionally skip historical 30-case fixed sets.",
+    "All writes used synthetic databases; no real inventory access or external notifications."
+  ],
+  "visualRecheck": {
+    "checks": 18,
+    "realModel": false,
+    "font": "Noto Sans SC, temporary fontconfig",
+    "desktop": "VISUAL_family-desktop.png",
+    "mobile": "VISUAL_family-mobile.png",
+    "results": "VISUAL_results.json"
+  }
+}

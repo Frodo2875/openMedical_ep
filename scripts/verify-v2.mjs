@@ -96,7 +96,8 @@ try {
     assert.equal(smtpAttempts, 7); assert.equal(deliveries.filter(x => x.status === 'failed').length, 1); assert.equal(deliveries.filter(x => x.status === 'sent').length, 6);
     pass('existing email transport reaches local SMTP sink; one failure preserves successful report and tasks');
   }
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true,
+    ...(process.env.MEDKIT_BROWSER_EXECUTABLE ? { executablePath: process.env.MEDKIT_BROWSER_EXECUTABLE } : {}) });
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'zh-CN', timezoneId: 'Asia/Shanghai', acceptDownloads: true });
   await context.route('**/*', route => route.request().resourceType() === 'font' && new URL(route.request().url()).origin !== base ? route.abort() : route.continue());
   await context.addInitScript(config => { localStorage.setItem('medkit_ai_setup_prompt_seen', '1'); localStorage.setItem('medkit_settings', JSON.stringify(config)); },
