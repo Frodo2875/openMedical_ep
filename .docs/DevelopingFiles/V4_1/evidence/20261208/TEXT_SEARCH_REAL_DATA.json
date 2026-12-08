@@ -1,0 +1,1123 @@
+{
+  "timestamp": "2026-12-08T13:05:11.335Z",
+  "inputs": {
+    "liveNames": [
+      "ibuprofen",
+      "acetaminophen",
+      "aspirin",
+      "naproxen",
+      "famotidine",
+      "omeprazole",
+      "loratadine",
+      "cetirizine",
+      "amoxicillin",
+      "metformin",
+      "losartan",
+      "amlodipine"
+    ],
+    "historic": {
+      "path": ".docs/DevelopingFiles/V3/source-snapshots.json",
+      "sha256": "142ab36e3906620545daa770a10592ed4693e9e900fc270040b7b7bb4695cc8a",
+      "count": 10
+    },
+    "chinese": [
+      {
+        "name": "缬沙坦胶囊",
+        "url": "https://www.e-leaflet-novartis.com.cn/nh-mobile/v1/file/access/manual/9103276-E1_CN_LFT_P02_1717335879843.pdf#page=9",
+        "version": "9103276-E1",
+        "importedFields": [
+          "storage"
+        ],
+        "sourceType": "user",
+        "savedId": "8c4f817720598a0a9824e247e3590f4ea323f51e08480a8b7335cfe008508784",
+        "originalTextSha256": "114b95d74a7aa6635dd10d90d25a4a22cfb9aa89be754371c5080431f03525a4"
+      },
+      {
+        "name": "缬沙坦氢氯噻嗪片",
+        "url": "https://www.e-leaflet-novartis.com.cn/nh-mobile/v1/file/access/manual/9110877-E1_CN_LFT_P02_upload_1749461758381.pdf#page=15",
+        "version": "9110877-E1",
+        "importedFields": [
+          "storage"
+        ],
+        "sourceType": "user",
+        "savedId": "a170b6e8eb30c071971fbdfe9b0397a5e1b8b57bc4775a0951115eb40c749d2c",
+        "originalTextSha256": "bc2760b82428dae913bc352530a4a537b3b29566dabff1409f1a4cfce2c17ddf"
+      },
+      {
+        "name": "多奈单抗注射液",
+        "url": "https://www.lillymedical.cn/file/raw/b994cece-084d-4d4c-a555-aabdbfe61719/%25E5%25A4%259A%25E5%25A5%2588%25E5%258D%2595%25E6%258A%2597%25E6%25B3%25A8%25E5%25B0%2584%25E6%25B6%25B2%25E8%25AF%25B4%25E6%2598%258E%25E4%25B9%25A6.pdf#page=17",
+        "version": "2024-12-17",
+        "importedFields": [
+          "storage"
+        ],
+        "sourceType": "user",
+        "savedId": "2740f49f8916be5c1cb99e6cb04e2258104dd8b06ca8dd9dc0bf0aba713e8548",
+        "originalTextSha256": "1b50aeb96642514e7d1eff152321e0983b1e86e7e3fb8a9317c46ce8077e2f8d"
+      },
+      {
+        "name": "可伐利单抗注射液",
+        "url": "https://assets.roche.com/f/249469/x/a5b26da332/kefalidankangzhusheye_20250821.pdf#page=24",
+        "version": "20250821 PDF",
+        "importedFields": [
+          "storage"
+        ],
+        "sourceType": "user",
+        "savedId": "56984176b1b0bc4b49de4291b0a934ba99b86a80e7fb24f2deef8701c677e3e0",
+        "originalTextSha256": "43b9eecb4a2e7a2be6bf515d89a16dba74578dc36a99c87d722bc3adcbaf30e7"
+      },
+      {
+        "name": "非诺贝特胶囊",
+        "url": "https://www.abbott.com.cn/content/dam/corp/abbott/cn-cn/2026_update/%E9%9D%9E%E8%AF%BA%E8%B4%9D%E7%89%B9%E8%83%B6%E5%9B%8A%20%20%E8%AF%B4%E6%98%8E%E4%B9%A6_20250715.pdf#page=1",
+        "version": "20250715 PDF",
+        "importedFields": [
+          "contraindications"
+        ],
+        "sourceType": "user",
+        "savedId": "158dbc4804c8d63e20797632f6d0e5c6ebf9d20056765cedb9a8f82387c1adc9",
+        "originalTextSha256": "ca6d449744e0316a98fde319a5247cdc30cd450bd6c13ed60d289b063f2cf597"
+      }
+    ],
+    "liveReplay": {
+      "versions": 118,
+      "note": "Fresh API documents from recording run, replayed unchanged"
+    },
+    "dailyMedDirect": {
+      "versions": 9,
+      "attempts": [
+        {
+          "name": "ibuprofen",
+          "count": 3
+        },
+        {
+          "name": "acetaminophen",
+          "count": 3
+        },
+        {
+          "name": "loratadine",
+          "count": 3
+        },
+        {
+          "name": "metformin",
+          "count": 0,
+          "error": "TypeError: fetch failed"
+        }
+      ]
+    }
+  },
+  "live": [
+    {
+      "name": "ibuprofen",
+      "status": "candidates",
+      "errors": [],
+      "count": 12,
+      "ms": 2266.6,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "acetaminophen",
+      "status": "candidates",
+      "errors": [],
+      "count": 12,
+      "ms": 4736.81,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "aspirin",
+      "status": "candidates",
+      "errors": [],
+      "count": 12,
+      "ms": 1282.61,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "naproxen",
+      "status": "candidates",
+      "errors": [],
+      "count": 12,
+      "ms": 2837.32,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "famotidine",
+      "status": "candidates",
+      "errors": [],
+      "count": 12,
+      "ms": 1134.53,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "omeprazole",
+      "status": "candidates",
+      "errors": [],
+      "count": 12,
+      "ms": 1902.04,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "loratadine",
+      "status": "candidates",
+      "errors": [],
+      "count": 12,
+      "ms": 370.27,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "cetirizine",
+      "status": "candidates",
+      "errors": [],
+      "count": 10,
+      "ms": 886.94,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "amoxicillin",
+      "status": "candidates",
+      "errors": [],
+      "count": 12,
+      "ms": 2035.18,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "metformin",
+      "status": "candidates",
+      "errors": [],
+      "count": 5,
+      "ms": 882.71,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "losartan",
+      "status": "candidates",
+      "errors": [],
+      "count": 3,
+      "ms": 871.83,
+      "sources": [
+        "openFDA"
+      ]
+    },
+    {
+      "name": "amlodipine",
+      "status": "candidates",
+      "errors": [],
+      "count": 4,
+      "ms": 615.14,
+      "sources": [
+        "openFDA"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "EN-01",
+      "query": "allergy alert",
+      "fields": [
+        "warnings"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 51,
+      "actualDocs": 51,
+      "expectedFields": 51,
+      "actualFields": 51,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 3,
+      "firstPageMs": 61.27,
+      "passed": true
+    },
+    {
+      "id": "EN-02",
+      "query": "liver disease",
+      "fields": [
+        "warnings",
+        "contraindications"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 93,
+      "actualDocs": 93,
+      "expectedFields": 93,
+      "actualFields": 93,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 5,
+      "firstPageMs": 118.55,
+      "passed": true
+    },
+    {
+      "id": "EN-03",
+      "query": "hepatic impairment",
+      "engine": "fts5",
+      "expectedDocs": 25,
+      "actualDocs": 25,
+      "expectedFields": 25,
+      "actualFields": 25,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 2,
+      "firstPageMs": 92.9,
+      "passed": true
+    },
+    {
+      "id": "EN-04",
+      "query": "protect from light",
+      "fields": [
+        "storage"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 0,
+      "actualDocs": 0,
+      "expectedFields": 0,
+      "actualFields": 0,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 7.73,
+      "passed": true
+    },
+    {
+      "id": "EN-05",
+      "query": "room temperature",
+      "fields": [
+        "storage"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 3,
+      "actualDocs": 3,
+      "expectedFields": 3,
+      "actualFields": 3,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 8.72,
+      "passed": true
+    },
+    {
+      "id": "EN-06",
+      "query": "store at",
+      "fields": [
+        "storage"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 49,
+      "actualDocs": 49,
+      "expectedFields": 49,
+      "actualFields": 49,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 3,
+      "firstPageMs": 15.84,
+      "passed": true
+    },
+    {
+      "id": "EN-07",
+      "query": "stomach bleeding",
+      "fields": [
+        "warnings"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 41,
+      "actualDocs": 41,
+      "expectedFields": 41,
+      "actualFields": 41,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 3,
+      "firstPageMs": 90.3,
+      "passed": true
+    },
+    {
+      "id": "EN-08",
+      "query": "shortness of breath",
+      "engine": "fts5",
+      "expectedDocs": 14,
+      "actualDocs": 14,
+      "expectedFields": 21,
+      "actualFields": 21,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 39.8,
+      "passed": true
+    },
+    {
+      "id": "EN-09",
+      "query": "do not use",
+      "fields": [
+        "contraindications",
+        "warnings"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 129,
+      "actualDocs": 129,
+      "expectedFields": 184,
+      "actualFields": 184,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 7,
+      "firstPageMs": 130.28,
+      "passed": true
+    },
+    {
+      "id": "EN-10",
+      "query": "difficulty breathing",
+      "engine": "fts5",
+      "expectedDocs": 2,
+      "actualDocs": 2,
+      "expectedFields": 2,
+      "actualFields": 2,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 31.64,
+      "passed": true
+    },
+    {
+      "id": "EN-11",
+      "query": "pregnancy",
+      "engine": "fts5",
+      "expectedDocs": 75,
+      "actualDocs": 75,
+      "expectedFields": 75,
+      "actualFields": 75,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 4,
+      "firstPageMs": 127.9,
+      "passed": true
+    },
+    {
+      "id": "EN-12",
+      "query": "hypersensitivity",
+      "fields": [
+        "contraindications"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 53,
+      "actualDocs": 53,
+      "expectedFields": 53,
+      "actualFields": 53,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 3,
+      "firstPageMs": 30.51,
+      "passed": true
+    },
+    {
+      "id": "EN-13",
+      "query": "warfarin",
+      "engine": "fts5",
+      "expectedDocs": 34,
+      "actualDocs": 34,
+      "expectedFields": 48,
+      "actualFields": 48,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 2,
+      "firstPageMs": 102.2,
+      "passed": true
+    },
+    {
+      "id": "EN-14",
+      "query": "allergic reaction",
+      "engine": "fts5",
+      "expectedDocs": 94,
+      "actualDocs": 94,
+      "expectedFields": 131,
+      "actualFields": 131,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 5,
+      "firstPageMs": 61.66,
+      "passed": true
+    },
+    {
+      "id": "EN-15",
+      "query": "do not use allergy",
+      "fields": [
+        "warnings"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 48,
+      "actualDocs": 48,
+      "expectedFields": 48,
+      "actualFields": 48,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 3,
+      "firstPageMs": 41.82,
+      "passed": true
+    },
+    {
+      "id": "EN-16",
+      "query": "do not freeze",
+      "fields": [
+        "storage"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 3,
+      "actualDocs": 3,
+      "expectedFields": 3,
+      "actualFields": 3,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 7.24,
+      "passed": true
+    },
+    {
+      "id": "EN-17",
+      "query": "20°",
+      "fields": [
+        "storage"
+      ],
+      "engine": "scan",
+      "expectedDocs": 15,
+      "actualDocs": 15,
+      "expectedFields": 15,
+      "actualFields": 15,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 9.49,
+      "passed": true
+    },
+    {
+      "id": "EN-18",
+      "query": "mg/mL",
+      "engine": "scan",
+      "expectedDocs": 4,
+      "actualDocs": 4,
+      "expectedFields": 4,
+      "actualFields": 4,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 20.9,
+      "passed": true
+    },
+    {
+      "id": "EN-19",
+      "query": "photosensitivity",
+      "fields": [
+        "warnings",
+        "adverse"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 22,
+      "actualDocs": 22,
+      "expectedFields": 22,
+      "actualFields": 22,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 2,
+      "firstPageMs": 45.69,
+      "passed": true
+    },
+    {
+      "id": "EN-20",
+      "query": "LIVER DiSeAsE",
+      "engine": "fts5",
+      "expectedDocs": 95,
+      "actualDocs": 95,
+      "expectedFields": 113,
+      "actualFields": 113,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 5,
+      "firstPageMs": 135.13,
+      "passed": true
+    },
+    {
+      "id": "EN-21",
+      "query": "renal impairment",
+      "engine": "fts5",
+      "expectedDocs": 33,
+      "actualDocs": 33,
+      "expectedFields": 65,
+      "actualFields": 65,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 2,
+      "firstPageMs": 121.56,
+      "passed": true
+    },
+    {
+      "id": "EN-22",
+      "query": "keep out of reach",
+      "fields": [
+        "warnings",
+        "storage"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 52,
+      "actualDocs": 52,
+      "expectedFields": 52,
+      "actualFields": 52,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 3,
+      "firstPageMs": 42.99,
+      "passed": true
+    },
+    {
+      "id": "EN-23",
+      "query": "acetaminophen 500",
+      "fields": [
+        "ingredients"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 9,
+      "actualDocs": 9,
+      "expectedFields": 9,
+      "actualFields": 9,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 11.37,
+      "passed": true
+    },
+    {
+      "id": "EN-24",
+      "query": "anticoagulant",
+      "engine": "fts5",
+      "expectedDocs": 54,
+      "actualDocs": 54,
+      "expectedFields": 68,
+      "actualFields": 68,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 3,
+      "firstPageMs": 123.53,
+      "passed": true
+    },
+    {
+      "id": "EN-25",
+      "query": "contraindicated",
+      "fields": [
+        "contraindications"
+      ],
+      "engine": "fts5",
+      "expectedDocs": 57,
+      "actualDocs": 57,
+      "expectedFields": 57,
+      "actualFields": 57,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 3,
+      "firstPageMs": 30.61,
+      "passed": true
+    },
+    {
+      "id": "EN-26",
+      "query": "allergy",
+      "fields": [
+        "warnings"
+      ],
+      "source": "DailyMed",
+      "engine": "fts5",
+      "expectedDocs": 2,
+      "actualDocs": 2,
+      "expectedFields": 2,
+      "actualFields": 2,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 11.13,
+      "passed": true
+    },
+    {
+      "id": "EN-27",
+      "query": "allergy",
+      "fields": [
+        "warnings"
+      ],
+      "source": "openFDA",
+      "engine": "fts5",
+      "expectedDocs": 52,
+      "actualDocs": 52,
+      "expectedFields": 52,
+      "actualFields": 52,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 3,
+      "firstPageMs": 41.88,
+      "passed": true
+    },
+    {
+      "id": "CN-01",
+      "query": "避光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "engine": "fts5",
+      "expectedDocs": 2,
+      "actualDocs": 2,
+      "expectedFields": 2,
+      "actualFields": 2,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 7.68,
+      "passed": true
+    },
+    {
+      "id": "CN-02",
+      "query": "冷藏保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "engine": "fts5",
+      "expectedDocs": 1,
+      "actualDocs": 1,
+      "expectedFields": 1,
+      "actualFields": 1,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 6.38,
+      "passed": true
+    },
+    {
+      "id": "CN-03",
+      "query": "肝功能不全",
+      "engine": "fts5",
+      "expectedDocs": 1,
+      "actualDocs": 1,
+      "expectedFields": 1,
+      "actualFields": 1,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 8.16,
+      "passed": true
+    },
+    {
+      "id": "CN-04",
+      "query": "遮光 保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "engine": "fts5",
+      "expectedDocs": 1,
+      "actualDocs": 1,
+      "expectedFields": 1,
+      "actualFields": 1,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 7.41,
+      "passed": true
+    },
+    {
+      "id": "CN-05",
+      "query": "遮光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "engine": "fts5",
+      "expectedDocs": 0,
+      "actualDocs": 0,
+      "expectedFields": 0,
+      "actualFields": 0,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 9.12,
+      "passed": true
+    },
+    {
+      "id": "CN-06",
+      "query": "防潮 30℃",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "engine": "scan",
+      "expectedDocs": 1,
+      "actualDocs": 1,
+      "expectedFields": 1,
+      "actualFields": 1,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 9.71,
+      "passed": true
+    },
+    {
+      "id": "CN-07",
+      "query": "勿冷冻",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "engine": "fts5",
+      "expectedDocs": 1,
+      "actualDocs": 1,
+      "expectedFields": 1,
+      "actualFields": 1,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 9.74,
+      "passed": true
+    },
+    {
+      "id": "CN-08",
+      "query": "光",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "engine": "scan",
+      "expectedDocs": 3,
+      "actualDocs": 3,
+      "expectedFields": 3,
+      "actualFields": 3,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 9.98,
+      "passed": true
+    },
+    {
+      "id": "CN-09",
+      "query": "２～８℃",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "engine": "scan",
+      "expectedDocs": 1,
+      "actualDocs": 1,
+      "expectedFields": 1,
+      "actualFields": 1,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 8.32,
+      "passed": true
+    },
+    {
+      "id": "CN-10",
+      "query": "避光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "openFDA",
+      "engine": "fts5",
+      "expectedDocs": 0,
+      "actualDocs": 0,
+      "expectedFields": 0,
+      "actualFields": 0,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 9.75,
+      "passed": true
+    },
+    {
+      "id": "CN-11",
+      "query": "缬沙坦 遮光",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "engine": "fts5",
+      "expectedDocs": 0,
+      "actualDocs": 0,
+      "expectedFields": 0,
+      "actualFields": 0,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 9.87,
+      "passed": true
+    },
+    {
+      "id": "CN-12",
+      "query": "避光，保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "engine": "scan",
+      "expectedDocs": 0,
+      "actualDocs": 0,
+      "expectedFields": 0,
+      "actualFields": 0,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 9.88,
+      "passed": true
+    },
+    {
+      "id": "NA-01",
+      "query": "占位未确认QZ918",
+      "engine": "fts5",
+      "expectedDocs": 0,
+      "actualDocs": 0,
+      "expectedFields": 0,
+      "actualFields": 0,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 9.16,
+      "passed": true
+    },
+    {
+      "id": "NA-02",
+      "query": "占位核对删去QZ919",
+      "engine": "fts5",
+      "expectedDocs": 0,
+      "actualDocs": 0,
+      "expectedFields": 0,
+      "actualFields": 0,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 9.6,
+      "passed": true
+    },
+    {
+      "id": "NA-03",
+      "query": "zzmedkit-unknown-20991231",
+      "engine": "scan",
+      "expectedDocs": 0,
+      "actualDocs": 0,
+      "expectedFields": 0,
+      "actualFields": 0,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 17.85,
+      "passed": true
+    },
+    {
+      "id": "NA-04",
+      "query": "\"allergy\" OR *",
+      "engine": "scan",
+      "expectedDocs": 0,
+      "actualDocs": 0,
+      "expectedFields": 0,
+      "actualFields": 0,
+      "missed": [],
+      "unexpected": [],
+      "missingFields": [],
+      "extraFields": [],
+      "sortMatched": true,
+      "pages": 1,
+      "firstPageMs": 19.32,
+      "passed": true
+    }
+  ],
+  "checks": {
+    "anonymousStatus": 401,
+    "backfilled": 687,
+    "stableFirstPage": true,
+    "snippetCount": 2789,
+    "highlightCount": 5254,
+    "evidenceProblems": [],
+    "pageCount": 86,
+    "oldSourceFound": true,
+    "matchesOutsideMaterials": 8,
+    "medicalBoundary": true,
+    "mobileSearchVisibleMs": 113.24,
+    "browserContraindications": true,
+    "browser": {
+      "version": "159.0.8154.6",
+      "mobile": true,
+      "highlights": true,
+      "fieldDetail": true,
+      "explicitSelection": true,
+      "errors": []
+    },
+    "persistence": true,
+    "noMedicineOrLinkWrites": true,
+    "restartedChinese": 2
+  },
+  "backendSha256": "45d4272b42ce2bfd1afc4df18c09305cad8358b648914dfff9ec7ecdc52aa876",
+  "startupMs": 978,
+  "corpus": {
+    "versions": 142,
+    "uniqueSourceVersions": 133,
+    "indexFields": 692,
+    "fieldCharacters": 1648701,
+    "historicVersions": 10,
+    "freshExternalVersions": 127,
+    "bySource": {
+      "openFDA": 128,
+      "DailyMed": 9,
+      "user": 5
+    },
+    "materialsVisible": 100,
+    "sqlite": "3.49.2"
+  },
+  "performance": {
+    "count": 258,
+    "p50Ms": 11.26,
+    "p95Ms": 100.33,
+    "maxMs": 121.5,
+    "maxResultDocs": 129
+  },
+  "restartMs": 385,
+  "summary": {
+    "casesPassed": 43,
+    "cases": 43,
+    "positiveCases": 34,
+    "negativeCases": 9,
+    "totalExpectedDocMatches": 1120,
+    "totalExpectedFieldMatches": 1297,
+    "missed": 0,
+    "falseHits": 0
+  }
+}

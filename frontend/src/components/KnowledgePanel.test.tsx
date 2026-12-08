@@ -1,10 +1,10 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { KnowledgePanel } from './KnowledgePanel';
 import * as api from '../lib/knowledge';
 import type { Settings } from '../types';
-import type { KnowledgeDocument } from '../types/knowledge';
-vi.mock('../lib/knowledge', () => ({ askKnowledge: vi.fn(), confirmKnowledgeUpload: vi.fn(), knowledgeFacts: vi.fn(), knowledgeHistory: vi.fn(), knowledgeMaterials: vi.fn(), linkKnowledge: vi.fn(), previewKnowledgeUpload: vi.fn(), searchKnowledge: vi.fn(), searchMedicineKnowledge: vi.fn() }));
+import type { KnowledgeDocument, KnowledgeTextSearch } from '../types/knowledge';
+vi.mock('../lib/knowledge', () => ({ askKnowledge: vi.fn(), confirmKnowledgeUpload: vi.fn(), knowledgeFacts: vi.fn(), knowledgeHistory: vi.fn(), knowledgeMaterials: vi.fn(), linkKnowledge: vi.fn(), previewKnowledgeUpload: vi.fn(), searchKnowledge: vi.fn(), searchMedicineKnowledge: vi.fn(), searchKnowledgeText: vi.fn(), knowledgeDocument: vi.fn() }));
 const fields = { ingredients: 'ibuprofen 200mg', indications: '', contraindications: '', warnings: 'Do not use if allergic', adverse: '', interactions: '', storage: '' };
 const doc: KnowledgeDocument = { id: 'doc-1', source: 'openFDA', sourceId: 'set-1', url: 'https://dailymed.nlm.nih.gov/', region: '美国', title: 'IBUPROFEN', names: ['ibuprofen'], ingredient: 'ibuprofen', form: 'tablet', strength: '200mg', manufacturer: '', updated: '2026-10-01', version: '1', retrievedAt: new Date().toISOString(), fields };
 beforeEach(() => { vi.clearAllMocks(); vi.mocked(api.searchKnowledge).mockResolvedValue({ status: 'candidates', mode: 'online', candidates: [doc], errors: [], retrievedAt: doc.retrievedAt, notice: '不能代替医生', query: { name: 'ibuprofen' } }); });
@@ -25,4 +25,51 @@ it('shows provider failure without claiming that medicine is safe or modifying i
   vi.mocked(api.searchKnowledge).mockRejectedValue(new Error('来源不可用，请重试'));
   render(<KnowledgePanel settings={{} as Settings} medicines={[]} />); fireEvent.click(screen.getByRole('button', { name: '检索可信资料' }));
   await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('来源不可用')); expect(api.linkKnowledge).not.toHaveBeenCalled();
+});
+
+const snippet = '条件说明：<b>避光保存</b>';
+const textPage: KnowledgeTextSearch = { query: '避光保存', engine: 'fts5', offset: 0, limit: 20, total: 21, items: [{
+  document: { ...doc, source: 'user', url: '', stale: true }, hitCount: 1,
+  hits: [{ field: 'storage', snippet, start: 10, end: 10 + snippet.length, truncatedAfter: true, highlights: [{ start: snippet.indexOf('避光保存'), end: snippet.indexOf('避光保存') + 4 }] }],
+}] };
+
+it('highlights original fragments as text and opens the requested field without selecting or linking', async () => {
+  vi.mocked(api.searchKnowledgeText).mockResolvedValue(textPage);
+  vi.mocked(api.knowledgeDocument).mockResolvedValue({ ...doc, source: 'user', fields: { ...fields, storage: '完整上文\n' + snippet + '\n完整下文' } });
+  render(<KnowledgePanel settings={{} as Settings} medicines={[]} />);
+  const input = screen.getByPlaceholderText(/按正文条件搜索.*避光保存.*肝功能不全/);
+  fireEvent.change(input, { target: { value: '避光保存' } });
+  fireEvent.click(screen.getByRole('button', { name: '搜索资料正文' }));
+  const results = await screen.findByLabelText('原文检索结果');
+  expect(results.querySelector('mark')).toHaveTextContent('避光保存');
+  expect(results.textContent).toContain(snippet);
+  expect(results.querySelector('b')).toBeNull();
+  expect(api.knowledgeDocument).not.toHaveBeenCalled();
+  fireEvent.click(within(results).getByRole('button', { name: '查看完整资料并定位储存要求' }));
+  const detail = await screen.findByLabelText('原文检索详情');
+  expect(detail.querySelector('details[open] summary')).toHaveTextContent('储存要求');
+  expect(detail.textContent).toContain('完整下文');
+  expect(screen.getByRole('button', { name: '查看所选药品资料' })).toBeDisabled();
+  expect(api.knowledgeFacts).not.toHaveBeenCalled();
+  fireEvent.click(within(results).getByRole('button', { name: '加入已选资料' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: '查看所选药品资料' })).toBeEnabled());
+  expect(api.linkKnowledge).not.toHaveBeenCalled();
+  expect(api.askKnowledge).not.toHaveBeenCalled();
+});
+
+it('keeps filters on pagination and restarts at the first page when a search changes', async () => {
+  vi.mocked(api.searchKnowledgeText).mockImplementation(async (query, _source, offset = 0) => ({ ...textPage, query, offset }));
+  render(<KnowledgePanel settings={{} as Settings} medicines={[]} />);
+  const input = screen.getByLabelText('资料正文关键词');
+  fireEvent.change(input, { target: { value: '避光保存' } });
+  fireEvent.change(screen.getByLabelText('原文检索来源'), { target: { value: 'user' } });
+  fireEvent.click(screen.getByRole('button', { name: '搜索资料正文' }));
+  await screen.findByLabelText('原文检索结果');
+  fireEvent.click(screen.getByRole('button', { name: '下一页正文结果' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: '下一页正文结果' })).toBeDisabled());
+  expect(api.searchKnowledgeText).toHaveBeenLastCalledWith('避光保存', 'user', 20);
+  fireEvent.change(input, { target: { value: '肝功能不全' } });
+  fireEvent.click(screen.getByRole('button', { name: '搜索资料正文' }));
+  await screen.findByLabelText('原文检索结果');
+  expect(api.searchKnowledgeText).toHaveBeenLastCalledWith('肝功能不全', 'user', 0);
 });

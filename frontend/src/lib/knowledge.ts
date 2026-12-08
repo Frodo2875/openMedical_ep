@@ -1,8 +1,10 @@
 import { buildAiHeaders, request } from './api';
 import type { Settings } from '../types';
-import type { KnowledgeAnswer, KnowledgeDocument, KnowledgeDraft, KnowledgeFacts, KnowledgeLink, KnowledgeSearch } from '../types/knowledge';
+import type { KnowledgeAnswer, KnowledgeDocument, KnowledgeDraft, KnowledgeFacts, KnowledgeLink, KnowledgeSearch, KnowledgeTextSearch } from '../types/knowledge';
 export const knowledgePost = <T>(path: string, body: unknown, headers: Record<string, string> = {}) => request<{ data: T }>(`/knowledge${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) }).then(r => r.data);
 export const searchKnowledge = (identity: Record<string, string>, refresh = false) => knowledgePost<KnowledgeSearch>('/search', { identity, refresh });
+export const searchKnowledgeText = (query: string, source: string, offset = 0) => knowledgePost<KnowledgeTextSearch>('/text-search', { query, source, limit: 20, offset });
+export const knowledgeDocument = (id: string) => request<{ data: KnowledgeDocument }>(`/knowledge/documents/${encodeURIComponent(id)}`).then(r => r.data);
 export const searchMedicineKnowledge = (id: number, refresh = false) => knowledgePost<{ result: KnowledgeSearch; medicine: KnowledgeLink['medicine']; fingerprint: string; linkage: KnowledgeLink }>(`/medicines/${id}/search`, { refresh });
 export const knowledgeFacts = (documentIds: string[]) => knowledgePost<KnowledgeFacts>('/facts', { documentIds });
 export const knowledgeMaterials = () => request<{ data: KnowledgeDocument[] }>('/knowledge/materials').then(r => r.data);

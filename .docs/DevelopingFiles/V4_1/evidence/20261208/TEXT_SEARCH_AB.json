@@ -1,0 +1,1086 @@
+{
+  "timestamp": "2026-12-08T13:09:27.664Z",
+  "baseline": {
+    "commit": "4f911d6",
+    "preexistingConversationPatchRetained": true,
+    "artifactSha256": "23862fe73cb80cd2299e975a9219e5363b339ec0bafa100df102094a2f0eb4ca"
+  },
+  "feature": {
+    "artifactSha256": "45d4272b42ce2bfd1afc4df18c09305cad8358b648914dfff9ec7ecdc52aa876"
+  },
+  "corpus": {
+    "versions": 142,
+    "sha256": "d8576dea0c39c7096461efb7cf5f989917823bbe477c556c450d1b954f58252b",
+    "sameInsertionOrder": true,
+    "inputs": {
+      "historic": 10,
+      "openFDAOnline": 118,
+      "DailyMed": 9,
+      "user": 5
+    }
+  },
+  "results": [
+    {
+      "id": "EN-01",
+      "query": "allergy alert",
+      "fields": [
+        "warnings"
+      ],
+      "expectedDocs": 51,
+      "expectedFields": 51,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 37,
+        "visibleFieldMatches": 37,
+        "nonEmptyFieldsInVisibleListAfterFilters": 91,
+        "unavailableViaList": 14
+      },
+      "feature": {
+        "docMatches": 51,
+        "fieldMatches": 51,
+        "pages": 3,
+        "firstPageMs": 57.23,
+        "bytes": 49281
+      }
+    },
+    {
+      "id": "EN-02",
+      "query": "liver disease",
+      "fields": [
+        "warnings",
+        "contraindications"
+      ],
+      "expectedDocs": 93,
+      "expectedFields": 93,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 64,
+        "visibleFieldMatches": 64,
+        "nonEmptyFieldsInVisibleListAfterFilters": 171,
+        "unavailableViaList": 29
+      },
+      "feature": {
+        "docMatches": 93,
+        "fieldMatches": 93,
+        "pages": 5,
+        "firstPageMs": 118.63,
+        "bytes": 132610
+      }
+    },
+    {
+      "id": "EN-03",
+      "query": "hepatic impairment",
+      "expectedDocs": 25,
+      "expectedFields": 25,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 14,
+        "visibleFieldMatches": 14,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 11
+      },
+      "feature": {
+        "docMatches": 25,
+        "fieldMatches": 25,
+        "pages": 2,
+        "firstPageMs": 88.03,
+        "bytes": 38991
+      }
+    },
+    {
+      "id": "EN-04",
+      "query": "protect from light",
+      "fields": [
+        "storage"
+      ],
+      "expectedDocs": 0,
+      "expectedFields": 0,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 0,
+        "visibleFieldMatches": 0,
+        "nonEmptyFieldsInVisibleListAfterFilters": 42,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 0,
+        "fieldMatches": 0,
+        "pages": 1,
+        "firstPageMs": 11.88,
+        "bytes": 98
+      }
+    },
+    {
+      "id": "EN-05",
+      "query": "room temperature",
+      "fields": [
+        "storage"
+      ],
+      "expectedDocs": 3,
+      "expectedFields": 3,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 3,
+        "visibleFieldMatches": 3,
+        "nonEmptyFieldsInVisibleListAfterFilters": 42,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 3,
+        "fieldMatches": 3,
+        "pages": 1,
+        "firstPageMs": 10.84,
+        "bytes": 2775
+      }
+    },
+    {
+      "id": "EN-06",
+      "query": "store at",
+      "fields": [
+        "storage"
+      ],
+      "expectedDocs": 49,
+      "expectedFields": 49,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 36,
+        "visibleFieldMatches": 36,
+        "nonEmptyFieldsInVisibleListAfterFilters": 42,
+        "unavailableViaList": 13
+      },
+      "feature": {
+        "docMatches": 49,
+        "fieldMatches": 49,
+        "pages": 3,
+        "firstPageMs": 17.27,
+        "bytes": 47752
+      }
+    },
+    {
+      "id": "EN-07",
+      "query": "stomach bleeding",
+      "fields": [
+        "warnings"
+      ],
+      "expectedDocs": 41,
+      "expectedFields": 41,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 28,
+        "visibleFieldMatches": 28,
+        "nonEmptyFieldsInVisibleListAfterFilters": 91,
+        "unavailableViaList": 13
+      },
+      "feature": {
+        "docMatches": 41,
+        "fieldMatches": 41,
+        "pages": 3,
+        "firstPageMs": 84.41,
+        "bytes": 65849
+      }
+    },
+    {
+      "id": "EN-08",
+      "query": "shortness of breath",
+      "expectedDocs": 14,
+      "expectedFields": 21,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 11,
+        "visibleFieldMatches": 15,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 3
+      },
+      "feature": {
+        "docMatches": 14,
+        "fieldMatches": 21,
+        "pages": 1,
+        "firstPageMs": 35.49,
+        "bytes": 25703
+      }
+    },
+    {
+      "id": "EN-09",
+      "query": "do not use",
+      "fields": [
+        "contraindications",
+        "warnings"
+      ],
+      "expectedDocs": 129,
+      "expectedFields": 184,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 87,
+        "visibleFieldMatches": 126,
+        "nonEmptyFieldsInVisibleListAfterFilters": 171,
+        "unavailableViaList": 42
+      },
+      "feature": {
+        "docMatches": 129,
+        "fieldMatches": 184,
+        "pages": 7,
+        "firstPageMs": 127.18,
+        "bytes": 226863
+      }
+    },
+    {
+      "id": "EN-10",
+      "query": "difficulty breathing",
+      "expectedDocs": 2,
+      "expectedFields": 2,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 2,
+        "visibleFieldMatches": 2,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 2,
+        "fieldMatches": 2,
+        "pages": 1,
+        "firstPageMs": 32.34,
+        "bytes": 2284
+      }
+    },
+    {
+      "id": "EN-11",
+      "query": "pregnancy",
+      "expectedDocs": 75,
+      "expectedFields": 75,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 46,
+        "visibleFieldMatches": 46,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 29
+      },
+      "feature": {
+        "docMatches": 75,
+        "fieldMatches": 75,
+        "pages": 4,
+        "firstPageMs": 114.9,
+        "bytes": 99878
+      }
+    },
+    {
+      "id": "EN-12",
+      "query": "hypersensitivity",
+      "fields": [
+        "contraindications"
+      ],
+      "expectedDocs": 53,
+      "expectedFields": 53,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 35,
+        "visibleFieldMatches": 35,
+        "nonEmptyFieldsInVisibleListAfterFilters": 80,
+        "unavailableViaList": 18
+      },
+      "feature": {
+        "docMatches": 53,
+        "fieldMatches": 53,
+        "pages": 3,
+        "firstPageMs": 29.68,
+        "bytes": 63486
+      }
+    },
+    {
+      "id": "EN-13",
+      "query": "warfarin",
+      "expectedDocs": 34,
+      "expectedFields": 48,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 26,
+        "visibleFieldMatches": 35,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 8
+      },
+      "feature": {
+        "docMatches": 34,
+        "fieldMatches": 48,
+        "pages": 2,
+        "firstPageMs": 99.01,
+        "bytes": 50258
+      }
+    },
+    {
+      "id": "EN-14",
+      "query": "allergic reaction",
+      "expectedDocs": 94,
+      "expectedFields": 131,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 63,
+        "visibleFieldMatches": 90,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 31
+      },
+      "feature": {
+        "docMatches": 94,
+        "fieldMatches": 131,
+        "pages": 5,
+        "firstPageMs": 55.44,
+        "bytes": 149880
+      }
+    },
+    {
+      "id": "EN-15",
+      "query": "do not use allergy",
+      "fields": [
+        "warnings"
+      ],
+      "expectedDocs": 48,
+      "expectedFields": 48,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 34,
+        "visibleFieldMatches": 34,
+        "nonEmptyFieldsInVisibleListAfterFilters": 91,
+        "unavailableViaList": 14
+      },
+      "feature": {
+        "docMatches": 48,
+        "fieldMatches": 48,
+        "pages": 3,
+        "firstPageMs": 42.11,
+        "bytes": 79653
+      }
+    },
+    {
+      "id": "EN-16",
+      "query": "do not freeze",
+      "fields": [
+        "storage"
+      ],
+      "expectedDocs": 3,
+      "expectedFields": 3,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 3,
+        "visibleFieldMatches": 3,
+        "nonEmptyFieldsInVisibleListAfterFilters": 42,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 3,
+        "fieldMatches": 3,
+        "pages": 1,
+        "firstPageMs": 11.3,
+        "bytes": 3078
+      }
+    },
+    {
+      "id": "EN-17",
+      "query": "20°",
+      "fields": [
+        "storage"
+      ],
+      "expectedDocs": 15,
+      "expectedFields": 15,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 12,
+        "visibleFieldMatches": 12,
+        "nonEmptyFieldsInVisibleListAfterFilters": 42,
+        "unavailableViaList": 3
+      },
+      "feature": {
+        "docMatches": 15,
+        "fieldMatches": 15,
+        "pages": 1,
+        "firstPageMs": 12.64,
+        "bytes": 13211
+      }
+    },
+    {
+      "id": "EN-18",
+      "query": "mg/mL",
+      "expectedDocs": 4,
+      "expectedFields": 4,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 3,
+        "visibleFieldMatches": 3,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 1
+      },
+      "feature": {
+        "docMatches": 4,
+        "fieldMatches": 4,
+        "pages": 1,
+        "firstPageMs": 20.36,
+        "bytes": 3796
+      }
+    },
+    {
+      "id": "EN-19",
+      "query": "photosensitivity",
+      "fields": [
+        "warnings",
+        "adverse"
+      ],
+      "expectedDocs": 22,
+      "expectedFields": 22,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 15,
+        "visibleFieldMatches": 15,
+        "nonEmptyFieldsInVisibleListAfterFilters": 126,
+        "unavailableViaList": 7
+      },
+      "feature": {
+        "docMatches": 22,
+        "fieldMatches": 22,
+        "pages": 2,
+        "firstPageMs": 42.82,
+        "bytes": 20206
+      }
+    },
+    {
+      "id": "EN-20",
+      "query": "LIVER DiSeAsE",
+      "expectedDocs": 95,
+      "expectedFields": 113,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 66,
+        "visibleFieldMatches": 79,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 29
+      },
+      "feature": {
+        "docMatches": 95,
+        "fieldMatches": 113,
+        "pages": 5,
+        "firstPageMs": 128.88,
+        "bytes": 150061
+      }
+    },
+    {
+      "id": "EN-21",
+      "query": "renal impairment",
+      "expectedDocs": 33,
+      "expectedFields": 65,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 21,
+        "visibleFieldMatches": 40,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 12
+      },
+      "feature": {
+        "docMatches": 33,
+        "fieldMatches": 65,
+        "pages": 2,
+        "firstPageMs": 118.13,
+        "bytes": 80730
+      }
+    },
+    {
+      "id": "EN-22",
+      "query": "keep out of reach",
+      "fields": [
+        "warnings",
+        "storage"
+      ],
+      "expectedDocs": 52,
+      "expectedFields": 52,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 37,
+        "visibleFieldMatches": 37,
+        "nonEmptyFieldsInVisibleListAfterFilters": 133,
+        "unavailableViaList": 15
+      },
+      "feature": {
+        "docMatches": 52,
+        "fieldMatches": 52,
+        "pages": 3,
+        "firstPageMs": 38.68,
+        "bytes": 80769
+      }
+    },
+    {
+      "id": "EN-23",
+      "query": "acetaminophen 500",
+      "fields": [
+        "ingredients"
+      ],
+      "expectedDocs": 9,
+      "expectedFields": 9,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 6,
+        "visibleFieldMatches": 6,
+        "nonEmptyFieldsInVisibleListAfterFilters": 95,
+        "unavailableViaList": 3
+      },
+      "feature": {
+        "docMatches": 9,
+        "fieldMatches": 9,
+        "pages": 1,
+        "firstPageMs": 11.89,
+        "bytes": 8019
+      }
+    },
+    {
+      "id": "EN-24",
+      "query": "anticoagulant",
+      "expectedDocs": 54,
+      "expectedFields": 68,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 35,
+        "visibleFieldMatches": 44,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 19
+      },
+      "feature": {
+        "docMatches": 54,
+        "fieldMatches": 68,
+        "pages": 3,
+        "firstPageMs": 102.81,
+        "bytes": 75805
+      }
+    },
+    {
+      "id": "EN-25",
+      "query": "contraindicated",
+      "fields": [
+        "contraindications"
+      ],
+      "expectedDocs": 57,
+      "expectedFields": 57,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 36,
+        "visibleFieldMatches": 36,
+        "nonEmptyFieldsInVisibleListAfterFilters": 80,
+        "unavailableViaList": 21
+      },
+      "feature": {
+        "docMatches": 57,
+        "fieldMatches": 57,
+        "pages": 3,
+        "firstPageMs": 29,
+        "bytes": 54103
+      }
+    },
+    {
+      "id": "EN-26",
+      "query": "allergy",
+      "fields": [
+        "warnings"
+      ],
+      "source": "DailyMed",
+      "expectedDocs": 2,
+      "expectedFields": 2,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 2,
+        "visibleFieldMatches": 2,
+        "nonEmptyFieldsInVisibleListAfterFilters": 5,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 2,
+        "fieldMatches": 2,
+        "pages": 1,
+        "firstPageMs": 18.68,
+        "bytes": 2000
+      }
+    },
+    {
+      "id": "EN-27",
+      "query": "allergy",
+      "fields": [
+        "warnings"
+      ],
+      "source": "openFDA",
+      "expectedDocs": 52,
+      "expectedFields": 52,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 38,
+        "visibleFieldMatches": 38,
+        "nonEmptyFieldsInVisibleListAfterFilters": 86,
+        "unavailableViaList": 14
+      },
+      "feature": {
+        "docMatches": 52,
+        "fieldMatches": 52,
+        "pages": 3,
+        "firstPageMs": 37.84,
+        "bytes": 49959
+      }
+    },
+    {
+      "id": "CN-01",
+      "query": "避光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "expectedDocs": 2,
+      "expectedFields": 2,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 2,
+        "visibleFieldMatches": 2,
+        "nonEmptyFieldsInVisibleListAfterFilters": 4,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 2,
+        "fieldMatches": 2,
+        "pages": 1,
+        "firstPageMs": 11.59,
+        "bytes": 1562
+      }
+    },
+    {
+      "id": "CN-02",
+      "query": "冷藏保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "expectedDocs": 1,
+      "expectedFields": 1,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 1,
+        "visibleFieldMatches": 1,
+        "nonEmptyFieldsInVisibleListAfterFilters": 4,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 1,
+        "fieldMatches": 1,
+        "pages": 1,
+        "firstPageMs": 10.14,
+        "bytes": 828
+      }
+    },
+    {
+      "id": "CN-03",
+      "query": "肝功能不全",
+      "expectedDocs": 1,
+      "expectedFields": 1,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 1,
+        "visibleFieldMatches": 1,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 1,
+        "fieldMatches": 1,
+        "pages": 1,
+        "firstPageMs": 9.24,
+        "bytes": 826
+      }
+    },
+    {
+      "id": "CN-04",
+      "query": "遮光 保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "expectedDocs": 1,
+      "expectedFields": 1,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 1,
+        "visibleFieldMatches": 1,
+        "nonEmptyFieldsInVisibleListAfterFilters": 4,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 1,
+        "fieldMatches": 1,
+        "pages": 1,
+        "firstPageMs": 9.63,
+        "bytes": 760
+      }
+    },
+    {
+      "id": "CN-05",
+      "query": "遮光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "expectedDocs": 0,
+      "expectedFields": 0,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 0,
+        "visibleFieldMatches": 0,
+        "nonEmptyFieldsInVisibleListAfterFilters": 4,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 0,
+        "fieldMatches": 0,
+        "pages": 1,
+        "firstPageMs": 10.1,
+        "bytes": 92
+      }
+    },
+    {
+      "id": "CN-06",
+      "query": "防潮 30℃",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "expectedDocs": 1,
+      "expectedFields": 1,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 1,
+        "visibleFieldMatches": 1,
+        "nonEmptyFieldsInVisibleListAfterFilters": 4,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 1,
+        "fieldMatches": 1,
+        "pages": 1,
+        "firstPageMs": 9.69,
+        "bytes": 778
+      }
+    },
+    {
+      "id": "CN-07",
+      "query": "勿冷冻",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "expectedDocs": 1,
+      "expectedFields": 1,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 1,
+        "visibleFieldMatches": 1,
+        "nonEmptyFieldsInVisibleListAfterFilters": 4,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 1,
+        "fieldMatches": 1,
+        "pages": 1,
+        "firstPageMs": 8.68,
+        "bytes": 821
+      }
+    },
+    {
+      "id": "CN-08",
+      "query": "光",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "expectedDocs": 3,
+      "expectedFields": 3,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 3,
+        "visibleFieldMatches": 3,
+        "nonEmptyFieldsInVisibleListAfterFilters": 4,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 3,
+        "fieldMatches": 3,
+        "pages": 1,
+        "firstPageMs": 11.49,
+        "bytes": 2199
+      }
+    },
+    {
+      "id": "CN-09",
+      "query": "２～８℃",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "expectedDocs": 1,
+      "expectedFields": 1,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 1,
+        "visibleFieldMatches": 1,
+        "nonEmptyFieldsInVisibleListAfterFilters": 4,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 1,
+        "fieldMatches": 1,
+        "pages": 1,
+        "firstPageMs": 9.87,
+        "bytes": 827
+      }
+    },
+    {
+      "id": "CN-10",
+      "query": "避光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "openFDA",
+      "expectedDocs": 0,
+      "expectedFields": 0,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 0,
+        "visibleFieldMatches": 0,
+        "nonEmptyFieldsInVisibleListAfterFilters": 33,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 0,
+        "fieldMatches": 0,
+        "pages": 1,
+        "firstPageMs": 9.59,
+        "bytes": 92
+      }
+    },
+    {
+      "id": "CN-11",
+      "query": "缬沙坦 遮光",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "expectedDocs": 0,
+      "expectedFields": 0,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 0,
+        "visibleFieldMatches": 0,
+        "nonEmptyFieldsInVisibleListAfterFilters": 4,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 0,
+        "fieldMatches": 0,
+        "pages": 1,
+        "firstPageMs": 8.43,
+        "bytes": 96
+      }
+    },
+    {
+      "id": "CN-12",
+      "query": "避光，保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user",
+      "expectedDocs": 0,
+      "expectedFields": 0,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 0,
+        "visibleFieldMatches": 0,
+        "nonEmptyFieldsInVisibleListAfterFilters": 4,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 0,
+        "fieldMatches": 0,
+        "pages": 1,
+        "firstPageMs": 9.41,
+        "bytes": 95
+      }
+    },
+    {
+      "id": "NA-01",
+      "query": "占位未确认QZ918",
+      "expectedDocs": 0,
+      "expectedFields": 0,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 0,
+        "visibleFieldMatches": 0,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 0,
+        "fieldMatches": 0,
+        "pages": 1,
+        "firstPageMs": 8.5,
+        "bytes": 100
+      }
+    },
+    {
+      "id": "NA-02",
+      "query": "占位核对删去QZ919",
+      "expectedDocs": 0,
+      "expectedFields": 0,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 0,
+        "visibleFieldMatches": 0,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 0,
+        "fieldMatches": 0,
+        "pages": 1,
+        "firstPageMs": 8.48,
+        "bytes": 103
+      }
+    },
+    {
+      "id": "NA-03",
+      "query": "zzmedkit-unknown-20991231",
+      "expectedDocs": 0,
+      "expectedFields": 0,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 0,
+        "visibleFieldMatches": 0,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 0,
+        "fieldMatches": 0,
+        "pages": 1,
+        "firstPageMs": 17.46,
+        "bytes": 105
+      }
+    },
+    {
+      "id": "NA-04",
+      "query": "\"allergy\" OR *",
+      "expectedDocs": 0,
+      "expectedFields": 0,
+      "baseline": {
+        "directSearchHttp": 404,
+        "localChat": "clarify",
+        "visibleDocMatches": 0,
+        "visibleFieldMatches": 0,
+        "nonEmptyFieldsInVisibleListAfterFilters": 471,
+        "unavailableViaList": 0
+      },
+      "feature": {
+        "docMatches": 0,
+        "fieldMatches": 0,
+        "pages": 1,
+        "firstPageMs": 20.65,
+        "bytes": 96
+      }
+    }
+  ],
+  "materials": {
+    "visible": 100,
+    "corpus": 142,
+    "coveragePct": 70.42,
+    "bytes": 1171317
+  },
+  "summary": {
+    "cases": 43,
+    "positiveCases": 34,
+    "negativeCases": 9,
+    "expectedDocs": 1120,
+    "expectedFields": 1297,
+    "oldApiNoRoute": 43,
+    "oldQuestionOutcomes": {
+      "clarify": 43
+    },
+    "oldMaterialsDocMatches": 771,
+    "newDocMatches": 1120,
+    "oldMaterialsDocRecallPct": 68.84,
+    "oldMaterialsFieldMatches": 891,
+    "newFieldMatches": 1297,
+    "oldMaterialsFieldRecallPct": 68.7,
+    "oldMaterialsPositiveWithAny": 34,
+    "oldMaterialsPositiveComplete": 12,
+    "positiveMissingViaOldMaterials": [
+      "EN-01",
+      "EN-02",
+      "EN-03",
+      "EN-06",
+      "EN-07",
+      "EN-08",
+      "EN-09",
+      "EN-11",
+      "EN-12",
+      "EN-13",
+      "EN-14",
+      "EN-15",
+      "EN-17",
+      "EN-18",
+      "EN-19",
+      "EN-20",
+      "EN-21",
+      "EN-22",
+      "EN-23",
+      "EN-24",
+      "EN-25",
+      "EN-27"
+    ],
+    "newPositiveComplete": 34,
+    "extraDocMatches": 349,
+    "extraFieldMatches": 406,
+    "averageFieldsInVisibleListAfterFilters": 199
+  },
+  "checks": {
+    "originalDocsPreserved": true,
+    "inventoryAndLinksEmpty": true,
+    "separateDbs": true
+  }
+}

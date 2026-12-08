@@ -32,3 +32,33 @@ it('returns no fabricated facts for unknown IDs and malformed inputs', async () 
   const res = await app.request('/knowledge/facts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ documentIds: ['invented'] }) });
   expect(res.status).toBe(404); expect((await res.json()).error).toContain('不存在');
 });
+
+const searchRequest = (body: unknown) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+it('returns original local evidence without calling the model, linking, or changing documents', async () => {
+  const res = await app.request('/knowledge/text-search', searchRequest({ query: 'allergy alert', fields: ['warnings'] }));
+  expect(res.status).toBe(200);
+  expect((await res.json()).data).toMatchObject({ total: 1, items: [{ document: { id: doc.id, source: doc.source }, hits: [{ field: 'warnings', snippet: doc.fields.warnings }] }] });
+  expect(callAiJson).not.toHaveBeenCalled();
+  expect(db.prepare('SELECT * FROM knowledge_links').all()).toEqual([]);
+  expect(db.prepare('SELECT json FROM knowledge_documents').all()).toEqual([{ json: JSON.stringify(doc) }]);
+  expect(db.prepare('SELECT * FROM medicines').all()).toEqual([]);
+});
+
+it('protects local text search with existing authentication', async () => {
+  vi.stubEnv('AUTH_PASSWORD_HASH', 'configured');
+  const protectedApp = new Hono();
+  protectedApp.use('/api/*', authMiddleware);
+  protectedApp.route('/api/knowledge', knowledgeRouter);
+  expect((await protectedApp.request('/api/knowledge/text-search', searchRequest({ query: 'allergy' }))).status).toBe(401);
+});
+
+it.each([{ query: '' }, { query: 'a'.repeat(101) }, { query: 'allergy', fields: ['__proto__'] }, { query: 'allergy', source: 'unknown' }, { query: 'allergy', offset: -1 }, { query: 'allergy', limit: 51 }])('rejects invalid text search parameters %j', async body => {
+  expect((await app.request('/knowledge/text-search', searchRequest(body))).status).toBe(400);
+});
+
+it('treats FTS punctuation and operators as literal query text', async () => {
+  const res = await app.request('/knowledge/text-search', searchRequest({ query: '"allergy" OR *' }));
+  expect(res.status).toBe(200);
+  expect((await res.json()).data.total).toBe(0);
+});

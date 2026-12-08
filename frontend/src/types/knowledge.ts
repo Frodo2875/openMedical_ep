@@ -12,3 +12,11 @@ export interface KnowledgeFacts {filteredExplanations?:{documentId:string;field:
 export interface KnowledgeDraft { id: string; identity: { name: string; form?: string; strength?: string; brand?: string }; fields: Record<KnowledgeField, string>; filename: string; originalText: string; notice: string }
 export interface KnowledgeLink { status: string; medicine: Medicine; document?: KnowledgeDocument; checkedAt?: string; fingerprint?: string }
 export interface KnowledgeAnswer extends Partial<KnowledgeFacts> { kind: string; message: string; results?: KnowledgeSearch[] }
+export interface KnowledgeTextHit {
+  field: KnowledgeField; snippet: string; start: number; end: number; truncatedAfter: boolean;
+  highlights: { start: number; end: number }[];
+}
+export interface KnowledgeTextSearch {
+  query: string; engine: 'fts5' | 'scan'; total: number; limit: number; offset: number;
+  items: { document: Omit<KnowledgeDocument, 'fields'>; hitCount: number; hits: KnowledgeTextHit[] }[];
+}

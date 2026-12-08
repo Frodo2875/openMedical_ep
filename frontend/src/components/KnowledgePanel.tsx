@@ -4,6 +4,7 @@ import { knowledgeFields, type KnowledgeAnswer, type KnowledgeDocument, type Kno
 import { askKnowledge, confirmKnowledgeUpload, knowledgeFacts, knowledgeHistory, knowledgeMaterials, linkKnowledge, previewKnowledgeUpload, searchKnowledge, searchMedicineKnowledge } from '../lib/knowledge';
 import { ChineseKnowledgeResources } from './ChineseKnowledgeResources';
 import { downloadKnowledgeReview } from '../lib/knowledge-review';
+import { KnowledgeTextSearchPanel } from './KnowledgeTextSearch';
 const card = 'rounded-2xl border border-border bg-surface p-4 space-y-3';
 const button = 'theme-button-secondary rounded-lg border px-3 py-2 text-sm disabled:opacity-40';
 const input = 'w-full rounded-lg border border-border bg-surface px-3 py-2 text-ink';
@@ -23,6 +24,11 @@ export function KnowledgePanel({ settings, medicines, initialMedicineId }: { set
   }
   useEffect(() => { if (initialMedicineId) { setMedicineId(initialMedicineId); void run(() => lookup(false, initialMedicineId)); } }, [initialMedicineId]);
   const choose = (d: KnowledgeDocument) => { setConfirmLink(false); setResult(null); setSelected(current => current.some(x => x.id === d.id) ? current.filter(x => x.id !== d.id) : current.length < 4 ? [...current, d] : current); };
+  const addSearchResult = (d: KnowledgeDocument) => {
+    setConfirmLink(false);
+    setResult(null);
+    setSelected(current => current.length < 4 && !current.some(x => x.id === d.id) ? [...current, d] : current);
+  };
   const candidates = (docs: KnowledgeDocument[]) => docs.map(d => <article key={d.id} className="rounded-xl border border-border p-3 text-sm space-y-2">
     <label className="flex items-start gap-2"><input type="checkbox" aria-label={`选择资料 ${d.id}`} checked={selected.some(x => x.id === d.id)} disabled={busy || selected.length >= 4 && !selected.some(x => x.id === d.id)} onChange={() => choose(d)} /><span className="font-semibold break-words">{d.title} · {d.strength || '规格待核对'} · {d.form || '剂型待核对'}</span></label>
     <p className="break-words">成分身份：{d.ingredient || '未知'}；厂家：{d.manufacturer || '未提供'}</p>
@@ -45,6 +51,7 @@ export function KnowledgePanel({ settings, medicines, initialMedicineId }: { set
       <div className="grid gap-3 sm:grid-cols-2"><label>药品名称<input aria-label="知识药品名称" className={input} value={name} onChange={e => setName(e.target.value)} disabled={!!medicineId} /></label><label>规格<input aria-label="知识规格" className={input} value={strength} onChange={e => setStrength(e.target.value)} disabled={!!medicineId} placeholder="如200mg；未知请留空" /></label><label>剂型<input aria-label="知识剂型" className={input} value={form} onChange={e => setForm(e.target.value)} disabled={!!medicineId} placeholder="如tablet或片剂" /></label><label>厂家<input aria-label="知识厂家" className={input} value={manufacturer} onChange={e => setManufacturer(e.target.value)} disabled={!!medicineId} placeholder="可选，须与资料一致" /></label></div>
       <div className="flex flex-wrap gap-2"><button className={button} disabled={busy}>检索可信资料</button><button type="button" className={button} disabled={busy} onClick={() => void run(() => lookup(true))}>在线重新核验</button></div>
     </form>
+    <KnowledgeTextSearchPanel selectedIds={selected.map(d => d.id)} onChoose={addSearchResult} />
     {busy && <p role="status">正在检索并核对资料，请稍候…</p>}{error && <p role="alert" className="text-status-danger break-words">{error}</p>}{message && <p role="status" className="whitespace-pre-wrap text-sm">{message}</p>}
     {linkage && <section className={card} aria-label="药箱知识关联"><h3>{statusNames[linkage.status]}</h3><p>{linkage.medicine.name} · 库存 {linkage.medicine.quantity || '未知'} · 实际有效期 {linkage.medicine.expires_at || '未知'} · 位置 {linkage.medicine.location || '未填写'}</p><p className="text-sm text-ink2">知识资料不会替换这盒药的库存和有效期。{linkage.document && `当前参考：${linkage.document.title}`}</p></section>}
     {search && <section className={card} aria-label="知识检索候选"><h3 className="font-semibold">{statusNames[search.status]} · {statusNames[search.mode]}</h3><p className="text-xs text-ink2">检索时间：{new Date(search.retrievedAt).toLocaleString()}。{search.notice}</p>{search.errors.length > 0 && <p className="text-sm text-status-warn">来源反馈：{search.errors.join('；')}</p>}{!search.candidates.length && <p>没有可靠资料可用。请补充批准文号、厂家和规格，或上传已核对的说明书；不会用相似药品替代。</p>}{candidates(search.candidates)}</section>}

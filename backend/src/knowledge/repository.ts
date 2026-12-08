@@ -4,12 +4,16 @@ import { initializeKnowledge } from './database';
 import { compatible, normalizeIdentity } from './identity';
 import { fromDailyMed, fromFda, type Fetcher, officialFetch } from './sources';
 import { KnowledgeError, notice, type Document, type SearchResult } from './types';
+import { indexSavedDocument } from './text-index';
 export const TTL = 24 * 60 * 60 * 1000;
 export function record(db: SqliteDatabase, kind: string, query: unknown, result: unknown) {
   db.prepare('INSERT INTO knowledge_history VALUES(?,?,?,?,?)').run(randomUUID(), kind, JSON.stringify(query), JSON.stringify(result), new Date().toISOString());
 }
 export function storeDocument(db: SqliteDatabase, doc: Document) {
-  db.prepare('INSERT OR IGNORE INTO knowledge_documents VALUES(?,?,?)').run(doc.id, JSON.stringify(doc), doc.retrievedAt);
+  db.transaction(() => {
+    db.prepare('INSERT OR IGNORE INTO knowledge_documents VALUES(?,?,?)').run(doc.id, JSON.stringify(doc), doc.retrievedAt);
+    indexSavedDocument(db, doc.id);
+  })();
 }
 export function document(db: SqliteDatabase, id: string): Document {
   const row = db.prepare('SELECT json FROM knowledge_documents WHERE id=?').get(id) as { json: string } | undefined;
