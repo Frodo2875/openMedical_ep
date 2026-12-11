@@ -1,0 +1,335 @@
+# HELP medkit_http_requests_total HTTP responses produced by API handlers.
+# TYPE medkit_http_requests_total counter
+medkit_http_requests_total{method="GET",route="/api/health",status="200"} 1
+medkit_http_requests_total{method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_requests_total{method="POST",route="/api/knowledge/text-search",status="200"} 387
+medkit_http_requests_total{method="POST",route="/api/knowledge/ai-chat",status="200"} 8
+medkit_http_requests_total{method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_requests_total{method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_requests_total{method="GET",route="/api/knowledge/materials",status="401"} 1
+
+# HELP medkit_http_handler_duration_seconds API handler time until Response creation; excludes streaming body delivery.
+# TYPE medkit_http_handler_duration_seconds histogram
+medkit_http_handler_duration_seconds_bucket{le="0.005",method="GET",route="/api/health",status="200"} 0
+medkit_http_handler_duration_seconds_bucket{le="0.01",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.025",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.05",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.1",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.25",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.5",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="1",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="5",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="15",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="60",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="120",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="+Inf",method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_sum{method="GET",route="/api/health",status="200"} 0.008572157999999944
+medkit_http_handler_duration_seconds_count{method="GET",route="/api/health",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.005",method="POST",route="/api/auth/login",status="200"} 0
+medkit_http_handler_duration_seconds_bucket{le="0.01",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.025",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.05",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.1",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.25",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.5",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="1",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="5",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="15",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="60",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="120",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="+Inf",method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_sum{method="POST",route="/api/auth/login",status="200"} 0.00791623400000003
+medkit_http_handler_duration_seconds_count{method="POST",route="/api/auth/login",status="200"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.005",method="POST",route="/api/knowledge/text-search",status="200"} 103
+medkit_http_handler_duration_seconds_bucket{le="0.01",method="POST",route="/api/knowledge/text-search",status="200"} 157
+medkit_http_handler_duration_seconds_bucket{le="0.025",method="POST",route="/api/knowledge/text-search",status="200"} 222
+medkit_http_handler_duration_seconds_bucket{le="0.05",method="POST",route="/api/knowledge/text-search",status="200"} 286
+medkit_http_handler_duration_seconds_bucket{le="0.1",method="POST",route="/api/knowledge/text-search",status="200"} 334
+medkit_http_handler_duration_seconds_bucket{le="0.25",method="POST",route="/api/knowledge/text-search",status="200"} 387
+medkit_http_handler_duration_seconds_bucket{le="0.5",method="POST",route="/api/knowledge/text-search",status="200"} 387
+medkit_http_handler_duration_seconds_bucket{le="1",method="POST",route="/api/knowledge/text-search",status="200"} 387
+medkit_http_handler_duration_seconds_bucket{le="5",method="POST",route="/api/knowledge/text-search",status="200"} 387
+medkit_http_handler_duration_seconds_bucket{le="15",method="POST",route="/api/knowledge/text-search",status="200"} 387
+medkit_http_handler_duration_seconds_bucket{le="60",method="POST",route="/api/knowledge/text-search",status="200"} 387
+medkit_http_handler_duration_seconds_bucket{le="120",method="POST",route="/api/knowledge/text-search",status="200"} 387
+medkit_http_handler_duration_seconds_bucket{le="+Inf",method="POST",route="/api/knowledge/text-search",status="200"} 387
+medkit_http_handler_duration_seconds_sum{method="POST",route="/api/knowledge/text-search",status="200"} 13.915626498999995
+medkit_http_handler_duration_seconds_count{method="POST",route="/api/knowledge/text-search",status="200"} 387
+medkit_http_handler_duration_seconds_bucket{le="0.005",method="POST",route="/api/knowledge/ai-chat",status="200"} 0
+medkit_http_handler_duration_seconds_bucket{le="0.01",method="POST",route="/api/knowledge/ai-chat",status="200"} 0
+medkit_http_handler_duration_seconds_bucket{le="0.025",method="POST",route="/api/knowledge/ai-chat",status="200"} 0
+medkit_http_handler_duration_seconds_bucket{le="0.05",method="POST",route="/api/knowledge/ai-chat",status="200"} 0
+medkit_http_handler_duration_seconds_bucket{le="0.1",method="POST",route="/api/knowledge/ai-chat",status="200"} 0
+medkit_http_handler_duration_seconds_bucket{le="0.25",method="POST",route="/api/knowledge/ai-chat",status="200"} 0
+medkit_http_handler_duration_seconds_bucket{le="0.5",method="POST",route="/api/knowledge/ai-chat",status="200"} 0
+medkit_http_handler_duration_seconds_bucket{le="1",method="POST",route="/api/knowledge/ai-chat",status="200"} 0
+medkit_http_handler_duration_seconds_bucket{le="5",method="POST",route="/api/knowledge/ai-chat",status="200"} 5
+medkit_http_handler_duration_seconds_bucket{le="15",method="POST",route="/api/knowledge/ai-chat",status="200"} 8
+medkit_http_handler_duration_seconds_bucket{le="60",method="POST",route="/api/knowledge/ai-chat",status="200"} 8
+medkit_http_handler_duration_seconds_bucket{le="120",method="POST",route="/api/knowledge/ai-chat",status="200"} 8
+medkit_http_handler_duration_seconds_bucket{le="+Inf",method="POST",route="/api/knowledge/ai-chat",status="200"} 8
+medkit_http_handler_duration_seconds_sum{method="POST",route="/api/knowledge/ai-chat",status="200"} 46.468538249
+medkit_http_handler_duration_seconds_count{method="POST",route="/api/knowledge/ai-chat",status="200"} 8
+medkit_http_handler_duration_seconds_bucket{le="0.005",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.01",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.025",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.05",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.1",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.25",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.5",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="1",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="5",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="15",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="60",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="120",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="+Inf",method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_sum{method="POST",route="/api/knowledge/text-search",status="400"} 0.0014123669999826234
+medkit_http_handler_duration_seconds_count{method="POST",route="/api/knowledge/text-search",status="400"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.005",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.01",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.025",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.05",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.1",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.25",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.5",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="1",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="5",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="15",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="60",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="120",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="+Inf",method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_sum{method="GET",route="/api/knowledge/documents/:id",status="404"} 0.0009498430000094231
+medkit_http_handler_duration_seconds_count{method="GET",route="/api/knowledge/documents/:id",status="404"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.005",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.01",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.025",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.05",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.1",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.25",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="0.5",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="1",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="5",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="15",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="60",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="120",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_bucket{le="+Inf",method="GET",route="/api/knowledge/materials",status="401"} 1
+medkit_http_handler_duration_seconds_sum{method="GET",route="/api/knowledge/materials",status="401"} 0.00035521999999764376
+medkit_http_handler_duration_seconds_count{method="GET",route="/api/knowledge/materials",status="401"} 1
+
+# HELP medkit_http_handlers_active API handlers currently producing a Response.
+# TYPE medkit_http_handlers_active gauge
+medkit_http_handlers_active 0
+
+# HELP medkit_process_cpu_user_seconds_total Total user CPU time spent in seconds.
+# TYPE medkit_process_cpu_user_seconds_total counter
+medkit_process_cpu_user_seconds_total 15.793728999999999
+
+# HELP medkit_process_cpu_system_seconds_total Total system CPU time spent in seconds.
+# TYPE medkit_process_cpu_system_seconds_total counter
+medkit_process_cpu_system_seconds_total 1.610454
+
+# HELP medkit_process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE medkit_process_cpu_seconds_total counter
+medkit_process_cpu_seconds_total 17.404183
+
+# HELP medkit_process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE medkit_process_start_time_seconds gauge
+medkit_process_start_time_seconds 1796819603
+
+# HELP medkit_process_resident_memory_bytes Resident memory size in bytes.
+# TYPE medkit_process_resident_memory_bytes gauge
+medkit_process_resident_memory_bytes 116088832
+
+# HELP medkit_process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE medkit_process_virtual_memory_bytes gauge
+medkit_process_virtual_memory_bytes 22868525056
+
+# HELP medkit_process_heap_bytes Process heap size in bytes.
+# TYPE medkit_process_heap_bytes gauge
+medkit_process_heap_bytes 150310912
+
+# HELP medkit_process_open_fds Number of open file descriptors.
+# TYPE medkit_process_open_fds gauge
+medkit_process_open_fds 29
+
+# HELP medkit_process_max_fds Maximum number of open file descriptors.
+# TYPE medkit_process_max_fds gauge
+medkit_process_max_fds 655350
+
+# HELP medkit_nodejs_eventloop_lag_seconds Lag of event loop in seconds.
+# TYPE medkit_nodejs_eventloop_lag_seconds gauge
+medkit_nodejs_eventloop_lag_seconds 0.009748179
+
+# HELP medkit_nodejs_eventloop_lag_min_seconds The minimum recorded event loop delay.
+# TYPE medkit_nodejs_eventloop_lag_min_seconds gauge
+medkit_nodejs_eventloop_lag_min_seconds 0.009838592
+
+# HELP medkit_nodejs_eventloop_lag_max_seconds The maximum recorded event loop delay.
+# TYPE medkit_nodejs_eventloop_lag_max_seconds gauge
+medkit_nodejs_eventloop_lag_max_seconds 0.009846783
+
+# HELP medkit_nodejs_eventloop_lag_mean_seconds The mean of the recorded event loop delays.
+# TYPE medkit_nodejs_eventloop_lag_mean_seconds gauge
+medkit_nodejs_eventloop_lag_mean_seconds 0.009842688
+
+# HELP medkit_nodejs_eventloop_lag_stddev_seconds The standard deviation of the recorded event loop delays.
+# TYPE medkit_nodejs_eventloop_lag_stddev_seconds gauge
+medkit_nodejs_eventloop_lag_stddev_seconds 0
+
+# HELP medkit_nodejs_eventloop_lag_p50_seconds The 50th percentile of the recorded event loop delays.
+# TYPE medkit_nodejs_eventloop_lag_p50_seconds gauge
+medkit_nodejs_eventloop_lag_p50_seconds 0.009846783
+
+# HELP medkit_nodejs_eventloop_lag_p90_seconds The 90th percentile of the recorded event loop delays.
+# TYPE medkit_nodejs_eventloop_lag_p90_seconds gauge
+medkit_nodejs_eventloop_lag_p90_seconds 0.009846783
+
+# HELP medkit_nodejs_eventloop_lag_p99_seconds The 99th percentile of the recorded event loop delays.
+# TYPE medkit_nodejs_eventloop_lag_p99_seconds gauge
+medkit_nodejs_eventloop_lag_p99_seconds 0.009846783
+
+# HELP medkit_nodejs_eventloop_utilization_summary Ratio of time the event loop is not idling in the event provider to the total time the event loop is running.
+# TYPE medkit_nodejs_eventloop_utilization_summary summary
+medkit_nodejs_eventloop_utilization_summary{quantile="0.01"} 0.005360476412072825
+medkit_nodejs_eventloop_utilization_summary{quantile="0.05"} 0.005456252498971807
+medkit_nodejs_eventloop_utilization_summary{quantile="0.5"} 0.006048013397895554
+medkit_nodejs_eventloop_utilization_summary{quantile="0.9"} 0.007303923426682089
+medkit_nodejs_eventloop_utilization_summary{quantile="0.95"} 0.01006927281662381
+medkit_nodejs_eventloop_utilization_summary{quantile="0.99"} 0.08999134818370778
+medkit_nodejs_eventloop_utilization_summary{quantile="0.999"} 0.1467979426487055
+medkit_nodejs_eventloop_utilization_summary_sum 148.24987705909714
+medkit_nodejs_eventloop_utilization_summary_count 1321
+
+# HELP medkit_nodejs_eventloop_utilization_histogram Ratio of time the event loop is not idling in the event provider to the total time the event loop is running.
+# TYPE medkit_nodejs_eventloop_utilization_histogram histogram
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.01"} 1009
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.05"} 1056
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.1"} 1071
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.25"} 1101
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.5"} 1191
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.6"} 1216
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.7"} 1237
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.75"} 1248
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.8"} 1265
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.9"} 1280
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.95"} 1298
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="0.99"} 1319
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="1"} 1321
+medkit_nodejs_eventloop_utilization_histogram_bucket{le="+Inf"} 1321
+medkit_nodejs_eventloop_utilization_histogram_sum 148.24987705909714
+medkit_nodejs_eventloop_utilization_histogram_count 1321
+
+# HELP medkit_nodejs_active_resources Number of active resources that are currently keeping the event loop alive, grouped by async resource type.
+# TYPE medkit_nodejs_active_resources gauge
+medkit_nodejs_active_resources{type="TCPServerWrap"} 1
+medkit_nodejs_active_resources{type="TCPSocketWrap"} 2
+medkit_nodejs_active_resources{type="Timeout"} 1
+medkit_nodejs_active_resources{type="Immediate"} 1
+
+# HELP medkit_nodejs_active_resources_total Total number of active resources.
+# TYPE medkit_nodejs_active_resources_total gauge
+medkit_nodejs_active_resources_total 5
+
+# HELP medkit_nodejs_active_handles Number of active libuv handles grouped by handle type. Every handle type is C++ class name.
+# TYPE medkit_nodejs_active_handles gauge
+medkit_nodejs_active_handles{type="Server"} 1
+medkit_nodejs_active_handles{type="Socket"} 2
+
+# HELP medkit_nodejs_active_handles_total Total number of active handles.
+# TYPE medkit_nodejs_active_handles_total gauge
+medkit_nodejs_active_handles_total 3
+
+# HELP medkit_nodejs_active_requests Number of active libuv requests grouped by request type. Every request type is C++ class name.
+# TYPE medkit_nodejs_active_requests gauge
+
+# HELP medkit_nodejs_active_requests_total Total number of active requests.
+# TYPE medkit_nodejs_active_requests_total gauge
+medkit_nodejs_active_requests_total 0
+
+# HELP medkit_nodejs_heap_size_total_bytes Process heap size from Node.js in bytes.
+# TYPE medkit_nodejs_heap_size_total_bytes gauge
+medkit_nodejs_heap_size_total_bytes 17809408
+
+# HELP medkit_nodejs_heap_size_used_bytes Process heap size used from Node.js in bytes.
+# TYPE medkit_nodejs_heap_size_used_bytes gauge
+medkit_nodejs_heap_size_used_bytes 16782584
+
+# HELP medkit_nodejs_external_memory_bytes Node.js external memory size in bytes.
+# TYPE medkit_nodejs_external_memory_bytes gauge
+medkit_nodejs_external_memory_bytes 4042772
+
+# HELP medkit_nodejs_heap_space_size_total_bytes Process heap space size total from Node.js in bytes.
+# TYPE medkit_nodejs_heap_space_size_total_bytes gauge
+medkit_nodejs_heap_space_size_total_bytes{space="read_only"} 0
+medkit_nodejs_heap_space_size_total_bytes{space="new"} 1048576
+medkit_nodejs_heap_space_size_total_bytes{space="old"} 12382208
+medkit_nodejs_heap_space_size_total_bytes{space="code"} 1835008
+medkit_nodejs_heap_space_size_total_bytes{space="shared"} 0
+medkit_nodejs_heap_space_size_total_bytes{space="trusted"} 1257472
+medkit_nodejs_heap_space_size_total_bytes{space="new_large_object"} 0
+medkit_nodejs_heap_space_size_total_bytes{space="large_object"} 1130496
+medkit_nodejs_heap_space_size_total_bytes{space="code_large_object"} 155648
+medkit_nodejs_heap_space_size_total_bytes{space="shared_large_object"} 0
+medkit_nodejs_heap_space_size_total_bytes{space="trusted_large_object"} 0
+
+# HELP medkit_nodejs_heap_space_size_used_bytes Process heap space size used from Node.js in bytes.
+# TYPE medkit_nodejs_heap_space_size_used_bytes gauge
+medkit_nodejs_heap_space_size_used_bytes{space="read_only"} 0
+medkit_nodejs_heap_space_size_used_bytes{space="new"} 777960
+medkit_nodejs_heap_space_size_used_bytes{space="old"} 12116272
+medkit_nodejs_heap_space_size_used_bytes{space="code"} 1523648
+medkit_nodejs_heap_space_size_used_bytes{space="shared"} 0
+medkit_nodejs_heap_space_size_used_bytes{space="trusted"} 1120056
+medkit_nodejs_heap_space_size_used_bytes{space="new_large_object"} 0
+medkit_nodejs_heap_space_size_used_bytes{space="large_object"} 1110088
+medkit_nodejs_heap_space_size_used_bytes{space="code_large_object"} 138432
+medkit_nodejs_heap_space_size_used_bytes{space="shared_large_object"} 0
+medkit_nodejs_heap_space_size_used_bytes{space="trusted_large_object"} 0
+
+# HELP medkit_nodejs_heap_space_size_available_bytes Process heap space size available from Node.js in bytes.
+# TYPE medkit_nodejs_heap_space_size_available_bytes gauge
+medkit_nodejs_heap_space_size_available_bytes{space="read_only"} 0
+medkit_nodejs_heap_space_size_available_bytes{space="new"} 252952
+medkit_nodejs_heap_space_size_available_bytes{space="old"} 34848
+medkit_nodejs_heap_space_size_available_bytes{space="code"} 196448
+medkit_nodejs_heap_space_size_available_bytes{space="shared"} 0
+medkit_nodejs_heap_space_size_available_bytes{space="trusted"} 115064
+medkit_nodejs_heap_space_size_available_bytes{space="new_large_object"} 1048576
+medkit_nodejs_heap_space_size_available_bytes{space="large_object"} 0
+medkit_nodejs_heap_space_size_available_bytes{space="code_large_object"} 0
+medkit_nodejs_heap_space_size_available_bytes{space="shared_large_object"} 0
+medkit_nodejs_heap_space_size_available_bytes{space="trusted_large_object"} 0
+
+# HELP medkit_nodejs_version_info Node.js version info.
+# TYPE medkit_nodejs_version_info gauge
+medkit_nodejs_version_info{version="v22.23.2",major="22",minor="23",patch="2"} 1
+
+# HELP medkit_nodejs_gc_duration_seconds Garbage collection duration by kind, one of major, minor, incremental or weakcb.
+# TYPE medkit_nodejs_gc_duration_seconds histogram
+medkit_nodejs_gc_duration_seconds_bucket{le="0.001",kind="minor"} 38
+medkit_nodejs_gc_duration_seconds_bucket{le="0.01",kind="minor"} 216
+medkit_nodejs_gc_duration_seconds_bucket{le="0.1",kind="minor"} 216
+medkit_nodejs_gc_duration_seconds_bucket{le="1",kind="minor"} 216
+medkit_nodejs_gc_duration_seconds_bucket{le="2",kind="minor"} 216
+medkit_nodejs_gc_duration_seconds_bucket{le="5",kind="minor"} 216
+medkit_nodejs_gc_duration_seconds_bucket{le="+Inf",kind="minor"} 216
+medkit_nodejs_gc_duration_seconds_sum{kind="minor"} 0.35266618037223835
+medkit_nodejs_gc_duration_seconds_count{kind="minor"} 216
+medkit_nodejs_gc_duration_seconds_bucket{le="0.001",kind="incremental"} 6
+medkit_nodejs_gc_duration_seconds_bucket{le="0.01",kind="incremental"} 8
+medkit_nodejs_gc_duration_seconds_bucket{le="0.1",kind="incremental"} 8
+medkit_nodejs_gc_duration_seconds_bucket{le="1",kind="incremental"} 8
+medkit_nodejs_gc_duration_seconds_bucket{le="2",kind="incremental"} 8
+medkit_nodejs_gc_duration_seconds_bucket{le="5",kind="incremental"} 8
+medkit_nodejs_gc_duration_seconds_bucket{le="+Inf",kind="incremental"} 8
+medkit_nodejs_gc_duration_seconds_sum{kind="incremental"} 0.0064425146579742435
+medkit_nodejs_gc_duration_seconds_count{kind="incremental"} 8
+medkit_nodejs_gc_duration_seconds_bucket{le="0.001",kind="major"} 0
+medkit_nodejs_gc_duration_seconds_bucket{le="0.01",kind="major"} 5
+medkit_nodejs_gc_duration_seconds_bucket{le="0.1",kind="major"} 7
+medkit_nodejs_gc_duration_seconds_bucket{le="1",kind="major"} 7
+medkit_nodejs_gc_duration_seconds_bucket{le="2",kind="major"} 7
+medkit_nodejs_gc_duration_seconds_bucket{le="5",kind="major"} 7
+medkit_nodejs_gc_duration_seconds_bucket{le="+Inf",kind="major"} 7
+medkit_nodejs_gc_duration_seconds_sum{kind="major"} 0.060486801862716676
+medkit_nodejs_gc_duration_seconds_count{kind="major"} 7

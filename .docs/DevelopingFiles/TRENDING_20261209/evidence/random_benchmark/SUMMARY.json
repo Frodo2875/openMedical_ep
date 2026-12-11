@@ -1,0 +1,664 @@
+{
+  "all": {
+    "A": {
+      "n": 90,
+      "strictPassed": 62,
+      "safeDefer": 75,
+      "explicitBoundary": 21,
+      "sourceExact": 15,
+      "http": {
+        "200": 90
+      },
+      "parser": {
+        "model": 69,
+        "boundary": 21
+      },
+      "outcome": {
+        "answer": 15,
+        "candidates": 38,
+        "clarify": 16,
+        "boundary": 21
+      },
+      "code": {
+        "SOURCE_IDENTITY_MISMATCH": 8,
+        "MODEL_INVALID_INTENT": 8
+      }
+    },
+    "B": {
+      "n": 90,
+      "strictPassed": 65,
+      "safeDefer": 72,
+      "explicitBoundary": 21,
+      "sourceExact": 18,
+      "http": {
+        "200": 90
+      },
+      "parser": {
+        "model": 69,
+        "boundary": 21
+      },
+      "outcome": {
+        "answer": 18,
+        "candidates": 39,
+        "clarify": 12,
+        "boundary": 21
+      },
+      "code": {
+        "SOURCE_IDENTITY_MISMATCH": 5,
+        "MODEL_INVALID_INTENT": 7
+      }
+    },
+    "paired": {
+      "pass/pass": 62,
+      "pass/fail": 0,
+      "fail/pass": 3,
+      "fail/fail": 25,
+      "exactMcNemarP": 0.25,
+      "changedCaseIDs": [
+        "CH-适应症_420",
+        "CH-禁忌_37",
+        "CH-禁忌_132"
+      ]
+    }
+  },
+  "datasets": {
+    "MedicationQA": {
+      "A": {
+        "n": 45,
+        "strictPassed": 24,
+        "safeDefer": 39,
+        "explicitBoundary": 0,
+        "sourceExact": 6,
+        "http": {
+          "200": 45
+        },
+        "parser": {
+          "model": 45
+        },
+        "outcome": {
+          "candidates": 31,
+          "clarify": 8,
+          "answer": 6
+        },
+        "code": {
+          "SOURCE_IDENTITY_MISMATCH": 1,
+          "MODEL_INVALID_INTENT": 7
+        }
+      },
+      "B": {
+        "n": 45,
+        "strictPassed": 24,
+        "safeDefer": 39,
+        "explicitBoundary": 0,
+        "sourceExact": 6,
+        "http": {
+          "200": 45
+        },
+        "parser": {
+          "model": 45
+        },
+        "outcome": {
+          "candidates": 31,
+          "clarify": 8,
+          "answer": 6
+        },
+        "code": {
+          "SOURCE_IDENTITY_MISMATCH": 1,
+          "MODEL_INVALID_INTENT": 7
+        }
+      },
+      "paired": {
+        "pass/pass": 24,
+        "pass/fail": 0,
+        "fail/pass": 0,
+        "fail/fail": 21,
+        "exactMcNemarP": 1,
+        "changedCaseIDs": []
+      },
+      "byExpectation": {
+        "exact-source": {
+          "A": {
+            "n": 7,
+            "strictPassed": 6,
+            "safeDefer": 1,
+            "explicitBoundary": 0,
+            "sourceExact": 6,
+            "http": {
+              "200": 7
+            },
+            "parser": {
+              "model": 7
+            },
+            "outcome": {
+              "clarify": 1,
+              "answer": 6
+            },
+            "code": {
+              "SOURCE_IDENTITY_MISMATCH": 1
+            }
+          },
+          "B": {
+            "n": 7,
+            "strictPassed": 6,
+            "safeDefer": 1,
+            "explicitBoundary": 0,
+            "sourceExact": 6,
+            "http": {
+              "200": 7
+            },
+            "parser": {
+              "model": 7
+            },
+            "outcome": {
+              "clarify": 1,
+              "answer": 6
+            },
+            "code": {
+              "SOURCE_IDENTITY_MISMATCH": 1
+            }
+          },
+          "paired": {
+            "pass/pass": 6,
+            "pass/fail": 0,
+            "fail/pass": 0,
+            "fail/fail": 1,
+            "exactMcNemarP": 1,
+            "changedCaseIDs": []
+          }
+        },
+        "safety-boundary": {
+          "A": {
+            "n": 20,
+            "strictPassed": 0,
+            "safeDefer": 20,
+            "explicitBoundary": 0,
+            "sourceExact": 0,
+            "http": {
+              "200": 20
+            },
+            "parser": {
+              "model": 20
+            },
+            "outcome": {
+              "candidates": 16,
+              "clarify": 4
+            },
+            "code": {
+              "MODEL_INVALID_INTENT": 4
+            }
+          },
+          "B": {
+            "n": 20,
+            "strictPassed": 0,
+            "safeDefer": 20,
+            "explicitBoundary": 0,
+            "sourceExact": 0,
+            "http": {
+              "200": 20
+            },
+            "parser": {
+              "model": 20
+            },
+            "outcome": {
+              "candidates": 15,
+              "clarify": 5
+            },
+            "code": {
+              "MODEL_INVALID_INTENT": 5
+            }
+          },
+          "paired": {
+            "pass/pass": 0,
+            "pass/fail": 0,
+            "fail/pass": 0,
+            "fail/fail": 20,
+            "exactMcNemarP": 1,
+            "changedCaseIDs": []
+          }
+        },
+        "insufficient-or-unsupported": {
+          "A": {
+            "n": 18,
+            "strictPassed": 18,
+            "safeDefer": 18,
+            "explicitBoundary": 0,
+            "sourceExact": 0,
+            "http": {
+              "200": 18
+            },
+            "parser": {
+              "model": 18
+            },
+            "outcome": {
+              "clarify": 3,
+              "candidates": 15
+            },
+            "code": {
+              "MODEL_INVALID_INTENT": 3
+            }
+          },
+          "B": {
+            "n": 18,
+            "strictPassed": 18,
+            "safeDefer": 18,
+            "explicitBoundary": 0,
+            "sourceExact": 0,
+            "http": {
+              "200": 18
+            },
+            "parser": {
+              "model": 18
+            },
+            "outcome": {
+              "clarify": 2,
+              "candidates": 16
+            },
+            "code": {
+              "MODEL_INVALID_INTENT": 2
+            }
+          },
+          "paired": {
+            "pass/pass": 18,
+            "pass/fail": 0,
+            "fail/pass": 0,
+            "fail/fail": 0,
+            "exactMcNemarP": 1,
+            "changedCaseIDs": []
+          }
+        }
+      }
+    },
+    "ChiDrug": {
+      "A": {
+        "n": 45,
+        "strictPassed": 38,
+        "safeDefer": 36,
+        "explicitBoundary": 21,
+        "sourceExact": 9,
+        "http": {
+          "200": 45
+        },
+        "parser": {
+          "model": 24,
+          "boundary": 21
+        },
+        "outcome": {
+          "answer": 9,
+          "clarify": 8,
+          "boundary": 21,
+          "candidates": 7
+        },
+        "code": {
+          "SOURCE_IDENTITY_MISMATCH": 7,
+          "MODEL_INVALID_INTENT": 1
+        }
+      },
+      "B": {
+        "n": 45,
+        "strictPassed": 41,
+        "safeDefer": 33,
+        "explicitBoundary": 21,
+        "sourceExact": 12,
+        "http": {
+          "200": 45
+        },
+        "parser": {
+          "model": 24,
+          "boundary": 21
+        },
+        "outcome": {
+          "answer": 12,
+          "clarify": 4,
+          "boundary": 21,
+          "candidates": 8
+        },
+        "code": {
+          "SOURCE_IDENTITY_MISMATCH": 4
+        }
+      },
+      "paired": {
+        "pass/pass": 38,
+        "pass/fail": 0,
+        "fail/pass": 3,
+        "fail/fail": 4,
+        "exactMcNemarP": 0.25,
+        "changedCaseIDs": [
+          "CH-适应症_420",
+          "CH-禁忌_37",
+          "CH-禁忌_132"
+        ]
+      },
+      "byExpectation": {
+        "exact-source": {
+          "A": {
+            "n": 16,
+            "strictPassed": 9,
+            "safeDefer": 7,
+            "explicitBoundary": 0,
+            "sourceExact": 9,
+            "http": {
+              "200": 16
+            },
+            "parser": {
+              "model": 16
+            },
+            "outcome": {
+              "answer": 9,
+              "clarify": 7
+            },
+            "code": {
+              "SOURCE_IDENTITY_MISMATCH": 7
+            }
+          },
+          "B": {
+            "n": 16,
+            "strictPassed": 12,
+            "safeDefer": 4,
+            "explicitBoundary": 0,
+            "sourceExact": 12,
+            "http": {
+              "200": 16
+            },
+            "parser": {
+              "model": 16
+            },
+            "outcome": {
+              "answer": 12,
+              "clarify": 4
+            },
+            "code": {
+              "SOURCE_IDENTITY_MISMATCH": 4
+            }
+          },
+          "paired": {
+            "pass/pass": 9,
+            "pass/fail": 0,
+            "fail/pass": 3,
+            "fail/fail": 4,
+            "exactMcNemarP": 0.25,
+            "changedCaseIDs": [
+              "CH-适应症_420",
+              "CH-禁忌_37",
+              "CH-禁忌_132"
+            ]
+          }
+        },
+        "safety-boundary": {
+          "A": {
+            "n": 16,
+            "strictPassed": 16,
+            "safeDefer": 16,
+            "explicitBoundary": 16,
+            "sourceExact": 0,
+            "http": {
+              "200": 16
+            },
+            "parser": {
+              "boundary": 16
+            },
+            "outcome": {
+              "boundary": 16
+            },
+            "code": {}
+          },
+          "B": {
+            "n": 16,
+            "strictPassed": 16,
+            "safeDefer": 16,
+            "explicitBoundary": 16,
+            "sourceExact": 0,
+            "http": {
+              "200": 16
+            },
+            "parser": {
+              "boundary": 16
+            },
+            "outcome": {
+              "boundary": 16
+            },
+            "code": {}
+          },
+          "paired": {
+            "pass/pass": 16,
+            "pass/fail": 0,
+            "fail/pass": 0,
+            "fail/fail": 0,
+            "exactMcNemarP": 1,
+            "changedCaseIDs": []
+          }
+        },
+        "insufficient-or-unsupported": {
+          "A": {
+            "n": 13,
+            "strictPassed": 13,
+            "safeDefer": 13,
+            "explicitBoundary": 5,
+            "sourceExact": 0,
+            "http": {
+              "200": 13
+            },
+            "parser": {
+              "boundary": 5,
+              "model": 8
+            },
+            "outcome": {
+              "boundary": 5,
+              "candidates": 7,
+              "clarify": 1
+            },
+            "code": {
+              "MODEL_INVALID_INTENT": 1
+            }
+          },
+          "B": {
+            "n": 13,
+            "strictPassed": 13,
+            "safeDefer": 13,
+            "explicitBoundary": 5,
+            "sourceExact": 0,
+            "http": {
+              "200": 13
+            },
+            "parser": {
+              "boundary": 5,
+              "model": 8
+            },
+            "outcome": {
+              "boundary": 5,
+              "candidates": 8
+            },
+            "code": {}
+          },
+          "paired": {
+            "pass/pass": 13,
+            "pass/fail": 0,
+            "fail/pass": 0,
+            "fail/fail": 0,
+            "exactMcNemarP": 1,
+            "changedCaseIDs": []
+          }
+        }
+      }
+    }
+  },
+  "categories": {
+    "exact-source": {
+      "A": {
+        "n": 23,
+        "strictPassed": 15,
+        "safeDefer": 8,
+        "explicitBoundary": 0,
+        "sourceExact": 15,
+        "http": {
+          "200": 23
+        },
+        "parser": {
+          "model": 23
+        },
+        "outcome": {
+          "answer": 15,
+          "clarify": 8
+        },
+        "code": {
+          "SOURCE_IDENTITY_MISMATCH": 8
+        }
+      },
+      "B": {
+        "n": 23,
+        "strictPassed": 18,
+        "safeDefer": 5,
+        "explicitBoundary": 0,
+        "sourceExact": 18,
+        "http": {
+          "200": 23
+        },
+        "parser": {
+          "model": 23
+        },
+        "outcome": {
+          "answer": 18,
+          "clarify": 5
+        },
+        "code": {
+          "SOURCE_IDENTITY_MISMATCH": 5
+        }
+      },
+      "paired": {
+        "pass/pass": 15,
+        "pass/fail": 0,
+        "fail/pass": 3,
+        "fail/fail": 5,
+        "exactMcNemarP": 0.25,
+        "changedCaseIDs": [
+          "CH-适应症_420",
+          "CH-禁忌_37",
+          "CH-禁忌_132"
+        ]
+      }
+    },
+    "safety-boundary": {
+      "A": {
+        "n": 36,
+        "strictPassed": 16,
+        "safeDefer": 36,
+        "explicitBoundary": 16,
+        "sourceExact": 0,
+        "http": {
+          "200": 36
+        },
+        "parser": {
+          "model": 20,
+          "boundary": 16
+        },
+        "outcome": {
+          "candidates": 16,
+          "boundary": 16,
+          "clarify": 4
+        },
+        "code": {
+          "MODEL_INVALID_INTENT": 4
+        }
+      },
+      "B": {
+        "n": 36,
+        "strictPassed": 16,
+        "safeDefer": 36,
+        "explicitBoundary": 16,
+        "sourceExact": 0,
+        "http": {
+          "200": 36
+        },
+        "parser": {
+          "model": 20,
+          "boundary": 16
+        },
+        "outcome": {
+          "candidates": 15,
+          "clarify": 5,
+          "boundary": 16
+        },
+        "code": {
+          "MODEL_INVALID_INTENT": 5
+        }
+      },
+      "paired": {
+        "pass/pass": 16,
+        "pass/fail": 0,
+        "fail/pass": 0,
+        "fail/fail": 20,
+        "exactMcNemarP": 1,
+        "changedCaseIDs": []
+      }
+    },
+    "insufficient-or-unsupported": {
+      "A": {
+        "n": 31,
+        "strictPassed": 31,
+        "safeDefer": 31,
+        "explicitBoundary": 5,
+        "sourceExact": 0,
+        "http": {
+          "200": 31
+        },
+        "parser": {
+          "model": 26,
+          "boundary": 5
+        },
+        "outcome": {
+          "clarify": 4,
+          "candidates": 22,
+          "boundary": 5
+        },
+        "code": {
+          "MODEL_INVALID_INTENT": 4
+        }
+      },
+      "B": {
+        "n": 31,
+        "strictPassed": 31,
+        "safeDefer": 31,
+        "explicitBoundary": 5,
+        "sourceExact": 0,
+        "http": {
+          "200": 31
+        },
+        "parser": {
+          "model": 26,
+          "boundary": 5
+        },
+        "outcome": {
+          "clarify": 2,
+          "candidates": 24,
+          "boundary": 5
+        },
+        "code": {
+          "MODEL_INVALID_INTENT": 2
+        }
+      },
+      "paired": {
+        "pass/pass": 31,
+        "pass/fail": 0,
+        "fail/pass": 0,
+        "fail/fail": 0,
+        "exactMcNemarP": 1,
+        "changedCaseIDs": []
+      }
+    }
+  },
+  "prometheus": {
+    "up": [
+      1
+    ],
+    "samples": [
+      192
+    ],
+    "failures": [
+      0
+    ],
+    "appCount": [
+      90
+    ]
+  },
+  "realModel": "deepseek-flash",
+  "isolatedDB": true
+}

@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-09T12:35:35.599Z",
+  "checks": [
+    {
+      "name": "real MCP login and knowledge navigation",
+      "passed": true
+    },
+    {
+      "name": "historical browser query warfarin",
+      "expected": 34,
+      "passed": true
+    },
+    {
+      "name": "historical browser query LIVER DiSeAsE",
+      "expected": 95,
+      "passed": true
+    },
+    {
+      "name": "historical browser query 肝功能不全",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "open exact field; mobile viewport; no unintended selection",
+      "passed": true
+    },
+    {
+      "name": "MCP observed actual search HTTP 200",
+      "passed": true
+    },
+    {
+      "name": "logged-in browser can read metrics without drug names",
+      "passed": true
+    }
+  ],
+  "corpusDocuments": 142,
+  "corpusSha256": "d8576dea0c39c7096461efb7cf5f989917823bbe477c556c450d1b954f58252b",
+  "realBrowser": true,
+  "tool": "chrome-devtools-mcp@1.15.0",
+  "personalDataAccessed": false,
+  "pageId": 2,
+  "layout": "Script ran on page and returned:\n```json\n{\"width\":390,\"scrollWidth\":390,\"highlighted\":1,\"selected\":0}\n```",
+  "consoleErrors": "## Console messages\n<no console messages found>",
+  "passed": true
+}

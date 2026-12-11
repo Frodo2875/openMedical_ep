@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "backend": 813,
+    "frontend": 70,
+    "total": 883,
+    "passed": true,
+    "sandboxFailedMcp": 4
+  },
+  "final": {
+    "backend": 819,
+    "frontend": 70,
+    "total": 889,
+    "passed": true
+  },
+  "newMetricsTests": 6,
+  "buildPassed": true,
+  "browserScreenshotsVisuallyInspected": true,
+  "node": "22.23.2",
+  "browser": "Chromium 159.0.8154.6",
+  "chromeDevtoolsMcp": "1.15.0",
+  "client": "@prometheus-io/client@0.16.1",
+  "prometheus": {
+    "version": "3.16.0",
+    "tarballSha256": "68727009472a2c02e1ff7f062fd5b3e637285bffc8fc2d340c76fb449d6e0f34"
+  },
+  "knownAttempts": [
+    "baseline sandbox MCP: 4 connection-closed failures; full host rerun passed",
+    "initial metrics unit test assumed empty registry serializes without newline; changed to inspect registered metrics",
+    "comparison harness duplicated fields across snippet hits; corrected only harness",
+    "real production GET wildcard hid registered route labels; product fix and regression test added, final full suite rerun",
+    "MCP initial page selection chose about:blank; parsed selected page ID",
+    "MCP login click timeout; actual Enter submission worked",
+    "snapshot split count into text nodes; asserted actual DOM text after wait_for"
+  ],
+  "limitations": [
+    "HTTP200 can be source fallback or refusal; HTTP status is not model correctness",
+    "no qualified medical review or human efficiency study",
+    "no long-term monitoring, public deployment, Docker or external notifications",
+    "Prometheus and browser processes were temporary; real medkit not read or modified"
+  ]
+}

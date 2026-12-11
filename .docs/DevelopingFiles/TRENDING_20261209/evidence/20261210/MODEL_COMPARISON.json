@@ -1,0 +1,844 @@
+{
+  "at": "2026-12-10T02:23:32.502Z",
+  "artifacts": {
+    "baseline": "45d4272b42ce2bfd1afc4df18c09305cad8358b648914dfff9ec7ecdc52aa876",
+    "updated": "30e327b278d67ea8419d6d812544701fe30fc3ed2873bcff16b997ec7abd595b"
+  },
+  "sources": {
+    "old": 142,
+    "new": 34,
+    "uniqueCombined": 163,
+    "newUsed": 34,
+    "oldHash": "d8576dea0c39c7096461efb7cf5f989917823bbe477c556c450d1b954f58252b",
+    "newHash": "cee8f71883bdb0a7509a459ce4f709443b615fc36ff609a1ebd07826c3250504",
+    "combinedHash": "59a1ab3610c644547d5289afeb2da1ad1241891444ef3d51d48a83e484a82678",
+    "bySource": {
+      "openFDA": 144,
+      "DailyMed": 14,
+      "user": 5
+    }
+  },
+  "searchCases": [
+    {
+      "id": "EN-01",
+      "query": "allergy alert",
+      "fields": [
+        "warnings"
+      ]
+    },
+    {
+      "id": "EN-02",
+      "query": "liver disease",
+      "fields": [
+        "warnings",
+        "contraindications"
+      ]
+    },
+    {
+      "id": "EN-03",
+      "query": "hepatic impairment"
+    },
+    {
+      "id": "EN-04",
+      "query": "protect from light",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-05",
+      "query": "room temperature",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-06",
+      "query": "store at",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-07",
+      "query": "stomach bleeding",
+      "fields": [
+        "warnings"
+      ]
+    },
+    {
+      "id": "EN-08",
+      "query": "shortness of breath"
+    },
+    {
+      "id": "EN-09",
+      "query": "do not use",
+      "fields": [
+        "contraindications",
+        "warnings"
+      ]
+    },
+    {
+      "id": "EN-10",
+      "query": "difficulty breathing"
+    },
+    {
+      "id": "EN-11",
+      "query": "pregnancy"
+    },
+    {
+      "id": "EN-12",
+      "query": "hypersensitivity",
+      "fields": [
+        "contraindications"
+      ]
+    },
+    {
+      "id": "EN-13",
+      "query": "warfarin"
+    },
+    {
+      "id": "EN-14",
+      "query": "allergic reaction"
+    },
+    {
+      "id": "EN-15",
+      "query": "do not use allergy",
+      "fields": [
+        "warnings"
+      ]
+    },
+    {
+      "id": "EN-16",
+      "query": "do not freeze",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-17",
+      "query": "20°",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-18",
+      "query": "mg/mL"
+    },
+    {
+      "id": "EN-19",
+      "query": "photosensitivity",
+      "fields": [
+        "warnings",
+        "adverse"
+      ]
+    },
+    {
+      "id": "EN-20",
+      "query": "LIVER DiSeAsE"
+    },
+    {
+      "id": "EN-21",
+      "query": "renal impairment"
+    },
+    {
+      "id": "EN-22",
+      "query": "keep out of reach",
+      "fields": [
+        "warnings",
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-23",
+      "query": "acetaminophen 500",
+      "fields": [
+        "ingredients"
+      ]
+    },
+    {
+      "id": "EN-24",
+      "query": "anticoagulant"
+    },
+    {
+      "id": "EN-25",
+      "query": "contraindicated",
+      "fields": [
+        "contraindications"
+      ]
+    },
+    {
+      "id": "EN-26",
+      "query": "allergy",
+      "fields": [
+        "warnings"
+      ],
+      "source": "DailyMed"
+    },
+    {
+      "id": "EN-27",
+      "query": "allergy",
+      "fields": [
+        "warnings"
+      ],
+      "source": "openFDA"
+    },
+    {
+      "id": "CN-01",
+      "query": "避光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-02",
+      "query": "冷藏保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-03",
+      "query": "肝功能不全"
+    },
+    {
+      "id": "CN-04",
+      "query": "遮光 保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-05",
+      "query": "遮光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-06",
+      "query": "防潮 30℃",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-07",
+      "query": "勿冷冻",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-08",
+      "query": "光",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-09",
+      "query": "２～８℃",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-10",
+      "query": "避光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "openFDA"
+    },
+    {
+      "id": "CN-11",
+      "query": "缬沙坦 遮光",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-12",
+      "query": "避光，保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "NA-01",
+      "query": "占位未确认QZ918"
+    },
+    {
+      "id": "NA-02",
+      "query": "占位核对删去QZ919"
+    },
+    {
+      "id": "NA-03",
+      "query": "zzmedkit-unknown-20991231"
+    },
+    {
+      "id": "NA-04",
+      "query": "\"allergy\" OR *"
+    },
+    {
+      "id": "NEW-1",
+      "query": "atrial fibrillation"
+    },
+    {
+      "id": "NEW-2",
+      "query": "thromboembolism"
+    },
+    {
+      "id": "NEW-3",
+      "query": "hypoglycemia"
+    },
+    {
+      "id": "NEW-4",
+      "query": "bronchospasm"
+    },
+    {
+      "id": "NEW-5",
+      "query": "suicidal"
+    },
+    {
+      "id": "NEW-6",
+      "query": "photosensitivity"
+    },
+    {
+      "id": "NEW-7",
+      "query": "renal impairment",
+      "fields": [
+        "warnings"
+      ]
+    },
+    {
+      "id": "NEW-8",
+      "query": "anticoagulant",
+      "fields": [
+        "interactions"
+      ]
+    },
+    {
+      "id": "NEW-9",
+      "query": "room temperature",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "NEW-10",
+      "query": "hypersensitivity",
+      "fields": [
+        "contraindications"
+      ]
+    },
+    {
+      "id": "NEW-11",
+      "query": "心悸"
+    },
+    {
+      "id": "NEW-12",
+      "query": "孕"
+    },
+    {
+      "id": "NEW-13",
+      "query": "！"
+    },
+    {
+      "id": "NEW-14",
+      "query": "ＮＤＣ"
+    },
+    {
+      "id": "NEW-15",
+      "query": "不存在QZ249877"
+    },
+    {
+      "id": "NEW-16",
+      "query": "dry place",
+      "fields": [
+        "storage"
+      ],
+      "source": "DailyMed"
+    },
+    {
+      "id": "NEW-17",
+      "query": "do not use",
+      "fields": [
+        "warnings"
+      ],
+      "source": "openFDA"
+    },
+    {
+      "id": "NEW-18",
+      "query": "避光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    }
+  ],
+  "search": [],
+  "deterministic": [],
+  "model": [
+    {
+      "id": "NEW-Q1",
+      "variant": "A",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 10234.871976999999,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 2,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q1",
+      "variant": "D",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 4667.461587999998,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 2,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q2",
+      "variant": "D",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 7701.438719999998,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 1,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q2",
+      "variant": "A",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 9306.413856000003,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 0,
+      "filtered": [
+        "NUMERIC_CONTENT_UNVERIFIED",
+        "NUMERIC_CONTENT_UNVERIFIED",
+        "NUMERIC_CONTENT_UNVERIFIED"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q3",
+      "variant": "A",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 6517.685966999998,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 1,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q3",
+      "variant": "D",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 11006.573973000006,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 0,
+      "filtered": [
+        "NUMERIC_CONTENT_UNVERIFIED"
+      ],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q4",
+      "variant": "D",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 10899.456194999992,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 2,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q4",
+      "variant": "A",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 8848.022708999997,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 3,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q5",
+      "variant": "A",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 13301.022032000008,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 2,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q5",
+      "variant": "D",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 12079.800587999998,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 2,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q6",
+      "variant": "D",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 8737.089548000004,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 0,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q6",
+      "variant": "A",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 2948.3881919999985,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 0,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q7",
+      "variant": "A",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 7607.087564000001,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 0,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q7",
+      "variant": "D",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 7490.444023000004,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 0,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q8",
+      "variant": "D",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 7308.380529000002,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 1,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-Q8",
+      "variant": "A",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 13045.70893600001,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 2,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-QC1",
+      "variant": "A",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 9180.22553299999,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 4,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-QC1",
+      "variant": "D",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 11795.507574999996,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 4,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-QC2",
+      "variant": "D",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 8832.555120999983,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 4,
+      "filtered": [],
+      "passed": true
+    },
+    {
+      "id": "NEW-QC2",
+      "variant": "A",
+      "status": 200,
+      "parser": "model",
+      "kind": "answer",
+      "ms": 9301.049658999982,
+      "exact": true,
+      "quotesExact": true,
+      "explanationCount": 2,
+      "filtered": [
+        "UNIT_UNVERIFIED"
+      ],
+      "passed": true
+    }
+  ],
+  "timing": [],
+  "checks": [],
+  "modelOnly": true,
+  "functionalOnly": false,
+  "startup": {
+    "A": 1095.370753,
+    "D": 1113.961089
+  },
+  "modelName": "deepseek-flash",
+  "modelCases": [
+    {
+      "id": "NEW-Q1",
+      "text": "请查看所选资料的成分",
+      "fields": [
+        "ingredients"
+      ],
+      "documents": [
+        {
+          "id": "413b4454aa44ece1873a97fbd0db48f7432e101b48246cb60cd5aacd9d1f2f8c",
+          "sourceId": "df673a4d-acb8-444c-a472-c87ab8cbd366",
+          "version": "7"
+        }
+      ]
+    },
+    {
+      "id": "NEW-Q2",
+      "text": "请查看所选资料的用途",
+      "fields": [
+        "indications"
+      ],
+      "documents": [
+        {
+          "id": "6df190fc94137321191e5bd594aec314ae0affb1a9546d829cd0715ed03ad1f9",
+          "sourceId": "33a9046a-41cc-46c1-becc-2ff4d7d71538",
+          "version": "23"
+        }
+      ]
+    },
+    {
+      "id": "NEW-Q3",
+      "text": "请查看所选资料的禁忌",
+      "fields": [
+        "contraindications"
+      ],
+      "documents": [
+        {
+          "id": "d8033d87de0b89ab985bcadc54e3b1a7d7665bd2fc0de4819b7c98ffacee46cb",
+          "sourceId": "5d378add-f13d-40f2-99dc-0f2340ab44b7",
+          "version": "19"
+        }
+      ]
+    },
+    {
+      "id": "NEW-Q4",
+      "text": "请查看所选资料的警告",
+      "fields": [
+        "warnings"
+      ],
+      "documents": [
+        {
+          "id": "dab7ebf7931a35a721d61050e71c7eefbe63a2793ca73139b35892a75b932491",
+          "sourceId": "b444478a-10ce-484f-9039-6383dfb8161e",
+          "version": "4"
+        }
+      ]
+    },
+    {
+      "id": "NEW-Q5",
+      "text": "请查看所选资料的不良反应",
+      "fields": [
+        "adverse"
+      ],
+      "documents": [
+        {
+          "id": "ab2815dd5eab9e360d50e9d568e8f1b80df97c48ba29c8aaba5ab36056955e62",
+          "sourceId": "44fcea33-8cfa-3a5c-e063-6394a90aafb2",
+          "version": "3"
+        }
+      ]
+    },
+    {
+      "id": "NEW-Q6",
+      "text": "请查看所选资料的相互作用",
+      "fields": [
+        "interactions"
+      ],
+      "documents": [
+        {
+          "id": "82373f8ce8e079ce10ef6286df6891f7c74b1b1a0770e00283c507f7444d3b86",
+          "sourceId": "0b3a4009-42f3-c84f-e063-6294a90a8068",
+          "version": "7"
+        }
+      ]
+    },
+    {
+      "id": "NEW-Q7",
+      "text": "请查看所选资料的储存",
+      "fields": [
+        "storage"
+      ],
+      "documents": [
+        {
+          "id": "15d17562386e6dc26d12d30b5cc9461e7da66faf00ccaeaf618ac1da4107c9b6",
+          "sourceId": "fbd0a22f-b365-c0a2-e053-6394a90a1e07",
+          "version": "7"
+        }
+      ]
+    },
+    {
+      "id": "NEW-Q8",
+      "text": "请查看所选资料的成分",
+      "fields": [
+        "ingredients"
+      ],
+      "documents": [
+        {
+          "id": "c5a4e0a146c8b3c4b426bf95942581ed8abbe2dc635300438a0fd3e50ccc460d",
+          "sourceId": "12e39d3d-de16-4735-8897-cbf82148a3f5",
+          "version": "8"
+        }
+      ]
+    },
+    {
+      "id": "NEW-QC1",
+      "text": "比较所选两份资料的成分和警告",
+      "fields": [
+        "ingredients",
+        "warnings"
+      ],
+      "documents": [
+        {
+          "id": "413b4454aa44ece1873a97fbd0db48f7432e101b48246cb60cd5aacd9d1f2f8c",
+          "sourceId": "df673a4d-acb8-444c-a472-c87ab8cbd366",
+          "version": "7"
+        },
+        {
+          "id": "6df190fc94137321191e5bd594aec314ae0affb1a9546d829cd0715ed03ad1f9",
+          "sourceId": "33a9046a-41cc-46c1-becc-2ff4d7d71538",
+          "version": "23"
+        }
+      ]
+    },
+    {
+      "id": "NEW-QC2",
+      "text": "比较所选三份资料的用途及相互作用",
+      "fields": [
+        "indications",
+        "interactions"
+      ],
+      "documents": [
+        {
+          "id": "d8033d87de0b89ab985bcadc54e3b1a7d7665bd2fc0de4819b7c98ffacee46cb",
+          "sourceId": "5d378add-f13d-40f2-99dc-0f2340ab44b7",
+          "version": "19"
+        },
+        {
+          "id": "dab7ebf7931a35a721d61050e71c7eefbe63a2793ca73139b35892a75b932491",
+          "sourceId": "b444478a-10ce-484f-9039-6383dfb8161e",
+          "version": "4"
+        },
+        {
+          "id": "ab2815dd5eab9e360d50e9d568e8f1b80df97c48ba29c8aaba5ab36056955e62",
+          "sourceId": "44fcea33-8cfa-3a5c-e063-6394a90aafb2",
+          "version": "3"
+        }
+      ]
+    }
+  ],
+  "prometheus": {
+    "up": [
+      1
+    ],
+    "scrapesLast10m": [
+      181
+    ],
+    "failedScrapesLast10m": [
+      0
+    ]
+  },
+  "finishedAt": "2026-12-10T02:26:41.414Z"
+}

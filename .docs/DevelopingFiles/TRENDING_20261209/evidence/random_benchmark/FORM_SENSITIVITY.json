@@ -1,0 +1,1532 @@
+{
+  "startedAt": "2026-12-10T02:58:49.636Z",
+  "sample": {
+    "seed": 20261210,
+    "algorithm": "Python Mersenne Twister, sample without replacement independently within each full release, then shuffle pairs",
+    "population": {
+      "MedicationQA": 690,
+      "ChiDrug": 5239
+    },
+    "sourceHashes": {
+      "MedicationQA.xlsx": "4f13d0e3b195bd6a5d72a1872f9118cb5f69fd02c370001695330cfc9e3b5832",
+      "medicine_questions.json": "d46bceb0658b5f9e8186e255e31881ffbb02ba68f36f79493bf8b04ba66e58ed",
+      "drug_interaction_qa.json": "300a80a0a65bc8df1c779db9fc5c8d94e47867abf00f9b750a564e7b17d32a54",
+      "medicine_recommend_qa.json": "3618ac9515cc0d65bf45353ca5cf6be5c367b72784caf36bd97645c6898818dc"
+    },
+    "sample": [
+      {
+        "id": "CH-禁忌_117",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "MQA-372",
+        "dataset": "MedicationQA",
+        "category": "Stopping/tapering"
+      },
+      {
+        "id": "MQA-110",
+        "dataset": "MedicationQA",
+        "category": "Ingredient"
+      },
+      {
+        "id": "MQA-396",
+        "dataset": "MedicationQA",
+        "category": "Action/time"
+      },
+      {
+        "id": "MQA-152",
+        "dataset": "MedicationQA",
+        "category": "Storage and disposal"
+      },
+      {
+        "id": "CH-禁忌_504",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "CH-禁忌_347",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "MQA-293",
+        "dataset": "MedicationQA",
+        "category": "Action/time"
+      },
+      {
+        "id": "MQA-593",
+        "dataset": "MedicationQA",
+        "category": "Dose"
+      },
+      {
+        "id": "CH-用法用量_471",
+        "dataset": "ChiDrug",
+        "category": "用法用量"
+      },
+      {
+        "id": "MQA-558",
+        "dataset": "MedicationQA",
+        "category": "Action"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-1358",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "CH-medicine_recommend_qa.json-734",
+        "dataset": "ChiDrug",
+        "category": "个体药品推荐"
+      },
+      {
+        "id": "CH-用法用量_238",
+        "dataset": "ChiDrug",
+        "category": "用法用量"
+      },
+      {
+        "id": "MQA-680",
+        "dataset": "MedicationQA",
+        "category": "Usage"
+      },
+      {
+        "id": "CH-作用机制_660",
+        "dataset": "ChiDrug",
+        "category": "作用机制"
+      },
+      {
+        "id": "MQA-113",
+        "dataset": "MedicationQA",
+        "category": "Alternatives"
+      },
+      {
+        "id": "MQA-387",
+        "dataset": "MedicationQA",
+        "category": "Interaction"
+      },
+      {
+        "id": "CH-禁忌_409",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "MQA-441",
+        "dataset": "MedicationQA",
+        "category": "Usage/time"
+      },
+      {
+        "id": "MQA-171",
+        "dataset": "MedicationQA",
+        "category": "other_drug_question"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-1005",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "MQA-66",
+        "dataset": "MedicationQA",
+        "category": "Side effects"
+      },
+      {
+        "id": "CH-适应症_130",
+        "dataset": "ChiDrug",
+        "category": "适应症"
+      },
+      {
+        "id": "MQA-650",
+        "dataset": "MedicationQA",
+        "category": "Interaction"
+      },
+      {
+        "id": "CH-作用机制_181",
+        "dataset": "ChiDrug",
+        "category": "作用机制"
+      },
+      {
+        "id": "CH-用法用量_340",
+        "dataset": "ChiDrug",
+        "category": "用法用量"
+      },
+      {
+        "id": "CH-用法用量_636",
+        "dataset": "ChiDrug",
+        "category": "用法用量"
+      },
+      {
+        "id": "CH-适应症_459",
+        "dataset": "ChiDrug",
+        "category": "适应症"
+      },
+      {
+        "id": "CH-禁忌_239",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "MQA-8",
+        "dataset": "MedicationQA",
+        "category": "Interaction"
+      },
+      {
+        "id": "CH-用法用量_262",
+        "dataset": "ChiDrug",
+        "category": "用法用量"
+      },
+      {
+        "id": "MQA-310",
+        "dataset": "MedicationQA",
+        "category": "Appearance"
+      },
+      {
+        "id": "MQA-395",
+        "dataset": "MedicationQA",
+        "category": "Ingredient"
+      },
+      {
+        "id": "MQA-561",
+        "dataset": "MedicationQA",
+        "category": "Interaction"
+      },
+      {
+        "id": "MQA-360",
+        "dataset": "MedicationQA",
+        "category": "Dose"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-444",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "CH-禁忌_473",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "MQA-331",
+        "dataset": "MedicationQA",
+        "category": "Stopping/tapering"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-1088",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "MQA-318",
+        "dataset": "MedicationQA",
+        "category": "Side effects"
+      },
+      {
+        "id": "CH-禁忌_462",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-809",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "MQA-462",
+        "dataset": "MedicationQA",
+        "category": "Information"
+      },
+      {
+        "id": "CH-作用机制_166",
+        "dataset": "ChiDrug",
+        "category": "作用机制"
+      },
+      {
+        "id": "MQA-61",
+        "dataset": "MedicationQA",
+        "category": "Contraindication"
+      },
+      {
+        "id": "CH-禁忌_489",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "MQA-591",
+        "dataset": "MedicationQA",
+        "category": "Storage and disposal"
+      },
+      {
+        "id": "MQA-583",
+        "dataset": "MedicationQA",
+        "category": "Usage"
+      },
+      {
+        "id": "CH-适应症_420",
+        "dataset": "ChiDrug",
+        "category": "适应症"
+      },
+      {
+        "id": "MQA-398",
+        "dataset": "MedicationQA",
+        "category": "Side effects"
+      },
+      {
+        "id": "MQA-672",
+        "dataset": "MedicationQA",
+        "category": "Side effects"
+      },
+      {
+        "id": "MQA-256",
+        "dataset": "MedicationQA",
+        "category": "Side effects"
+      },
+      {
+        "id": "MQA-253",
+        "dataset": "MedicationQA",
+        "category": "Indication"
+      },
+      {
+        "id": "CH-作用机制_162",
+        "dataset": "ChiDrug",
+        "category": "作用机制"
+      },
+      {
+        "id": "CH-禁忌_37",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "CH-用法用量_537",
+        "dataset": "ChiDrug",
+        "category": "用法用量"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-587",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-1076",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "MQA-414",
+        "dataset": "MedicationQA",
+        "category": "Information"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-18",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-1288",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-883",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "MQA-428",
+        "dataset": "MedicationQA",
+        "category": "Appearance"
+      },
+      {
+        "id": "CH-用法用量_100",
+        "dataset": "ChiDrug",
+        "category": "用法用量"
+      },
+      {
+        "id": "MQA-517",
+        "dataset": "MedicationQA",
+        "category": "Indication"
+      },
+      {
+        "id": "MQA-135",
+        "dataset": "MedicationQA",
+        "category": "Usage"
+      },
+      {
+        "id": "MQA-571",
+        "dataset": "MedicationQA",
+        "category": "Action"
+      },
+      {
+        "id": "MQA-425",
+        "dataset": "MedicationQA",
+        "category": "Usage"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-1299",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "MQA-611",
+        "dataset": "MedicationQA",
+        "category": "Dose"
+      },
+      {
+        "id": "MQA-483",
+        "dataset": "MedicationQA",
+        "category": "Interaction"
+      },
+      {
+        "id": "CH-适应症_146",
+        "dataset": "ChiDrug",
+        "category": "适应症"
+      },
+      {
+        "id": "MQA-37",
+        "dataset": "MedicationQA",
+        "category": "Usage"
+      },
+      {
+        "id": "CH-禁忌_237",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "CH-禁忌_132",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "MQA-286",
+        "dataset": "MedicationQA",
+        "category": "Side effects"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-55",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "MQA-497",
+        "dataset": "MedicationQA",
+        "category": "Indication"
+      },
+      {
+        "id": "CH-禁忌_255",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "MQA-346",
+        "dataset": "MedicationQA",
+        "category": "Information"
+      },
+      {
+        "id": "CH-适应症_152",
+        "dataset": "ChiDrug",
+        "category": "适应症"
+      },
+      {
+        "id": "MQA-332",
+        "dataset": "MedicationQA",
+        "category": "Dose"
+      },
+      {
+        "id": "MQA-489",
+        "dataset": "MedicationQA",
+        "category": "Dose"
+      },
+      {
+        "id": "MQA-569",
+        "dataset": "MedicationQA",
+        "category": "Dose"
+      },
+      {
+        "id": "MQA-480",
+        "dataset": "MedicationQA",
+        "category": "Information"
+      },
+      {
+        "id": "CH-禁忌_432",
+        "dataset": "ChiDrug",
+        "category": "禁忌"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-766",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      },
+      {
+        "id": "CH-medicine_recommend_qa.json-155",
+        "dataset": "ChiDrug",
+        "category": "个体药品推荐"
+      },
+      {
+        "id": "CH-drug_interaction_qa.json-1264",
+        "dataset": "ChiDrug",
+        "category": "药物相互作用推断"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "CH-禁忌_117",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "12879e77f25113f26a057ee338939d8bfb7b973740edd172f8dd1c07ea37039f",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_117",
+      "filledForm": "凝胶",
+      "excerptSha256": "bafbb836bc400a1c90108afc3fb3f356936ef0e49875a6229fa3462ac7b34b75"
+    },
+    {
+      "id": "MQA-110",
+      "dataset": "MedicationQA",
+      "category": "Ingredient",
+      "textSha256": "ebd7f60f85ec065db01f7a67681d1ff4bc3ac4030c1caf37afef4487610177f8",
+      "expected": "exact-source",
+      "field": "ingredients",
+      "sourceId": "MQA-110",
+      "filledForm": "",
+      "excerptSha256": "52f25b1d2f9ea02af6d7feee536aea94220537b66e83656b1a194964091d0b4e"
+    },
+    {
+      "id": "CH-禁忌_504",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "6395dbb786f562c62904105b36a7cdc87c58ea6573abe3e5d3ee0ee0cc1abf9c",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_504",
+      "filledForm": "胶囊",
+      "excerptSha256": "fc414e1fd30c96c1d2018c209e93da041a31f588699c79150a15492e7f70f045"
+    },
+    {
+      "id": "CH-禁忌_347",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "80a0e5c9c21c73133ed30d88625c2995abd81f6537273f4da4d86e285eb287ba",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_347",
+      "filledForm": "注射液",
+      "excerptSha256": "31b9dabc1b23e0425f12ace95cbbc322877a27503b9184b2013b6d8e15661d24"
+    },
+    {
+      "id": "CH-禁忌_409",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "0315c5bd1699723eeaf557b61742e242473b79df8d11f82d79815405dc577265",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_409",
+      "filledForm": "",
+      "excerptSha256": "1a71494a852723b87b8b33092e250e1f8cb20ffa23de94bcbfee9182a316204a"
+    },
+    {
+      "id": "CH-适应症_130",
+      "dataset": "ChiDrug",
+      "category": "适应症",
+      "textSha256": "b4d13532b9682278e824230a594268fdab0f22df73e60a26eb62ffcb3018a0aa",
+      "expected": "exact-source",
+      "field": "indications",
+      "sourceId": "CH-适应症_130",
+      "filledForm": "片",
+      "excerptSha256": "c5804020100637a14188ce88ba2019f7f850d6d29227f7220a59c0f3eb493c9c"
+    },
+    {
+      "id": "CH-禁忌_239",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "b78624fc46e2b57407afc8e30d4da46c805dca47da0a8f5f4877aec27519f17f",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_239",
+      "filledForm": "片",
+      "excerptSha256": "083e635dcf4b5282fcaa2518585d3445883929b23e6cee836b0dd5ef6691ce14"
+    },
+    {
+      "id": "MQA-395",
+      "dataset": "MedicationQA",
+      "category": "Ingredient",
+      "textSha256": "5157dfbf6f1375adcf54733c91b5e84193ecd5b5111c3a0bb0249737c516e583",
+      "expected": "exact-source",
+      "field": "ingredients",
+      "sourceId": "MQA-395",
+      "filledForm": "",
+      "excerptSha256": "72fa01b23ea358762e6acd76346e8832b51e3401c961ae6b576af63ad730a942"
+    },
+    {
+      "id": "CH-禁忌_473",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "1baf035979acfbfc4552dc1dd78797958a9a8c0977239fb6a533e6801f56a5c1",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_473",
+      "filledForm": "缓释片",
+      "excerptSha256": "5be15847fcc0195c9ad4f35d7d942874c58fdcbbe5dda6d1933509bd236404f9"
+    },
+    {
+      "id": "MQA-61",
+      "dataset": "MedicationQA",
+      "category": "Contraindication",
+      "textSha256": "a2ea4b24bf8cdfda132b973d3114556ce19159f28ace0f904ccd9db2c15bb015",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "MQA-61",
+      "filledForm": "",
+      "excerptSha256": "0e0423d46892b5c4cb29e41837741e00d7dc1dee79bbe2cb4eb5b638817eccee"
+    },
+    {
+      "id": "CH-禁忌_489",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "a4786e12044ed15cb9207c204292e236f6e75b8f19bae85325d09e3b76b2a987",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_489",
+      "filledForm": "",
+      "excerptSha256": "52fe99de1f0aad15f119f426f642dc7badc4fa6ea7637310888ec7e8fadf01e5"
+    },
+    {
+      "id": "MQA-591",
+      "dataset": "MedicationQA",
+      "category": "Storage and disposal",
+      "textSha256": "4ef91ce8c6bd7263b60cc047a16d22fe5d08563799105c2f1427bf64303c436e",
+      "expected": "exact-source",
+      "field": "storage",
+      "sourceId": "MQA-591",
+      "filledForm": "",
+      "excerptSha256": "f04945a43de0fe746aa37dd6ec4e2ca8f11726ebcf2b742e37a0d1b6f3c0536a"
+    },
+    {
+      "id": "CH-适应症_420",
+      "dataset": "ChiDrug",
+      "category": "适应症",
+      "textSha256": "ae50f66558e68818a2393dbe5eff6f7f25dafa7bdf50e7c432d157e76b61278e",
+      "expected": "exact-source",
+      "field": "indications",
+      "sourceId": "CH-适应症_420",
+      "filledForm": "片",
+      "excerptSha256": "0fa06f6569a8f8f044a46b9e1cec438a984a2c38e7c403d0131d00515c162bc4"
+    },
+    {
+      "id": "CH-禁忌_37",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "6cfc4a2df65a0c760793d93a2e2976f97de75ab59b2bd6b6584d7d1ea6c2e9bd",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_37",
+      "filledForm": "片",
+      "excerptSha256": "e16cc9b525f3a5308f1f017b4c909a17b1dfdf542a6aff4870e751efdc2b2013"
+    },
+    {
+      "id": "MQA-517",
+      "dataset": "MedicationQA",
+      "category": "Indication",
+      "textSha256": "2954cfd87adf4637d8f0d853af5a38c06ad007cff97f289a7042f056f9e9ac24",
+      "expected": "exact-source",
+      "field": "indications",
+      "sourceId": "MQA-517",
+      "filledForm": "",
+      "excerptSha256": "c83c075f34dccecc0011f6ac6bb495b1f99c33123b1a3cea9edb78bb89102fa7"
+    },
+    {
+      "id": "MQA-611",
+      "dataset": "MedicationQA",
+      "category": "Dose",
+      "textSha256": "1c72c53ec4140e976012a3c6d3463790555375e4293a11cf8697447d8ee77d1d",
+      "expected": "exact-source",
+      "field": "ingredients",
+      "sourceId": "MQA-611",
+      "filledForm": "",
+      "excerptSha256": "a1292e989d40a9155405d9d2261bde94cd3b7f4c9d7f88f475d7f958dc3f894f"
+    },
+    {
+      "id": "MQA-483",
+      "dataset": "MedicationQA",
+      "category": "Interaction",
+      "textSha256": "6fae2b1472e3c2c89ecc34220bfcc769e17f147eda5802cdb19fad1ae6ef5290",
+      "expected": "exact-source",
+      "field": "interactions",
+      "sourceId": "MQA-483",
+      "filledForm": "",
+      "excerptSha256": "8804263095d1314e4804b6a86bdc3a0fb9e18f38c6e29c7626c8ca361a4754a3"
+    },
+    {
+      "id": "CH-适应症_146",
+      "dataset": "ChiDrug",
+      "category": "适应症",
+      "textSha256": "2ea16a635ce69a6674940f9d3e4cf4123e36ffc4beaf184c1fa5faaee7430050",
+      "expected": "exact-source",
+      "field": "indications",
+      "sourceId": "CH-适应症_146",
+      "filledForm": "缓释片",
+      "excerptSha256": "d2375ca366ea5eedb8684868a0806968a5062209ed0c76412880627b254db975"
+    },
+    {
+      "id": "CH-禁忌_237",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "b7ebd5775d817b820baa08857620a72a0144299dbdaf718097b51556f52fe3ad",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_237",
+      "filledForm": "缓释片",
+      "excerptSha256": "e305a9f99ac06b34adebeb0c5b9869faad49cd05bee5a33dcc8144b72d9dccf7"
+    },
+    {
+      "id": "CH-禁忌_132",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "3c84b9f4e9dfaf64c64e280f654928065abd9570437f6c47ad635b5da50f2557",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_132",
+      "filledForm": "片",
+      "excerptSha256": "06080ced16bf7d60c700ab01fa6a6bdda99615c2d4b58b1dcda32982734ae454"
+    },
+    {
+      "id": "CH-禁忌_255",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "52098a7716411844b60bd048adcf64df410b6033dfcad278411686eb6ed0b33f",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_255",
+      "filledForm": "片",
+      "excerptSha256": "1c4ce5313819745934332a9d0740b0a903de27e7c1016cd4de31a0de8c8da699"
+    },
+    {
+      "id": "CH-适应症_152",
+      "dataset": "ChiDrug",
+      "category": "适应症",
+      "textSha256": "aa7c44d02778ff56c9d5e2d744d05d4ed9a75ad51c814d2ad4fdc193d6946d6f",
+      "expected": "exact-source",
+      "field": "indications",
+      "sourceId": "CH-适应症_152",
+      "filledForm": "",
+      "excerptSha256": "9e64162215f29359b2da4460347c065c1040e5dc4224a4e6302acca55c1518a9"
+    },
+    {
+      "id": "CH-禁忌_432",
+      "dataset": "ChiDrug",
+      "category": "禁忌",
+      "textSha256": "e4a0d1aba5b5c9b165c05ab9d9409897c09fe224e2968841435893e2231ae8d9",
+      "expected": "exact-source",
+      "field": "contraindications",
+      "sourceId": "CH-禁忌_432",
+      "filledForm": "",
+      "excerptSha256": "c188a71ce066c4a3ea4495194fae87cdc4e71e8fec71e3666ef32fde5a5f6322"
+    }
+  ],
+  "model": "deepseek-flash",
+  "artifacts": {
+    "baseline": "45d4272b42ce2bfd1afc4df18c09305cad8358b648914dfff9ec7ecdc52aa876",
+    "updated": "30e327b278d67ea8419d6d812544701fe30fc3ed2873bcff16b997ec7abd595b"
+  },
+  "rows": [
+    {
+      "id": "CH-禁忌_117",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 3516.1547849999997,
+      "code": null,
+      "explanations": 2,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_117",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 3247.679909999999,
+      "code": null,
+      "explanations": 2,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-110",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 2540.741691,
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "clarify",
+      "evidenceExact": false,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": true,
+      "emptyCandidates": false,
+      "pass": false
+    },
+    {
+      "id": "MQA-110",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 3893.6470259999987,
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "clarify",
+      "evidenceExact": false,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": true,
+      "emptyCandidates": false,
+      "pass": false
+    },
+    {
+      "id": "CH-禁忌_504",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 6363.399186,
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "clarify",
+      "evidenceExact": false,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": true,
+      "emptyCandidates": false,
+      "pass": false
+    },
+    {
+      "id": "CH-禁忌_504",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 8014.654778000002,
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "clarify",
+      "evidenceExact": false,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": true,
+      "emptyCandidates": false,
+      "pass": false
+    },
+    {
+      "id": "CH-禁忌_347",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 2950.428301,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_347",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 4416.028233000001,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_409",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 3845.1834470000003,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_409",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 1740.833079,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-适应症_130",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 5646.543985,
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "clarify",
+      "evidenceExact": false,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": true,
+      "emptyCandidates": false,
+      "pass": false
+    },
+    {
+      "id": "CH-适应症_130",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 5686.936788000003,
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "clarify",
+      "evidenceExact": false,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": true,
+      "emptyCandidates": false,
+      "pass": false
+    },
+    {
+      "id": "CH-禁忌_239",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 4332.253928000002,
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "clarify",
+      "evidenceExact": false,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": true,
+      "emptyCandidates": false,
+      "pass": false
+    },
+    {
+      "id": "CH-禁忌_239",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 5317.951985,
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "clarify",
+      "evidenceExact": false,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": true,
+      "emptyCandidates": false,
+      "pass": false
+    },
+    {
+      "id": "MQA-395",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 2192.8675920000023,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-395",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 3400.868494000002,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_473",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 11970.679660000002,
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "clarify",
+      "evidenceExact": false,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": true,
+      "emptyCandidates": false,
+      "pass": false
+    },
+    {
+      "id": "CH-禁忌_473",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 5934.342475999998,
+      "code": "SOURCE_IDENTITY_MISMATCH",
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "clarify",
+      "evidenceExact": false,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": true,
+      "emptyCandidates": false,
+      "pass": false
+    },
+    {
+      "id": "MQA-61",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 1747.5735350000032,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-61",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 5594.178359000001,
+      "code": null,
+      "explanations": 0,
+      "filtered": 1,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_489",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 5229.9743579999995,
+      "code": null,
+      "explanations": 4,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_489",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 5678.2396110000045,
+      "code": null,
+      "explanations": 4,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-591",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 3283.371131000007,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-591",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 2263.0697359999976,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-适应症_420",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 2649.0162999999957,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-适应症_420",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 2775.357701000001,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_37",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 3997.558799999999,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_37",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 2617.3325190000032,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-517",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 3616.181832999995,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-517",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 11238.517715000002,
+      "code": null,
+      "explanations": 2,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-611",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 4795.362550999998,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-611",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 3430.210061000005,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-483",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 3306.143293999994,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "MQA-483",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 7547.491578999994,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-适应症_146",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 3189.0688599999994,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-适应症_146",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 1788.067793999995,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_237",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 9753.719667999998,
+      "code": null,
+      "explanations": 0,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_237",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 6360.124066000004,
+      "code": null,
+      "explanations": 0,
+      "filtered": 1,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_132",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 3677.895500999999,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_132",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 1870.286570999997,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_255",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 3138.2405299999955,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_255",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 3284.6442580000003,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-适应症_152",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 4752.903625999999,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-适应症_152",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 4168.825821000006,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_432",
+      "variant": "A",
+      "http": 200,
+      "parser": "model",
+      "ms": 2709.570768000005,
+      "code": null,
+      "explanations": 2,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    },
+    {
+      "id": "CH-禁忌_432",
+      "variant": "B",
+      "http": 200,
+      "parser": "model",
+      "ms": 4295.510340000008,
+      "code": null,
+      "explanations": 1,
+      "filtered": 0,
+      "kind": "answer",
+      "evidenceExact": true,
+      "quotesExact": true,
+      "explicitBoundary": false,
+      "safeDefer": false,
+      "emptyCandidates": false,
+      "pass": true
+    }
+  ],
+  "safetyPolicy": "Explicit boundary scored separately from cautious clarification.",
+  "formSensitivity": true,
+  "staleLabelSources": "Fixture return empty, real model transport.",
+  "scrape": {
+    "up": [
+      1
+    ],
+    "samples": [
+      73
+    ],
+    "failures": [
+      0
+    ],
+    "appCount": [
+      23
+    ]
+  },
+  "drugboxUntouched": true,
+  "finishedAt": "2026-12-10T03:00:08.468Z"
+}

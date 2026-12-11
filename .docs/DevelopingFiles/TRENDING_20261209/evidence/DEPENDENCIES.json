@@ -1,0 +1,68 @@
+{
+  "before": {
+    "info": 0,
+    "low": 0,
+    "moderate": 4,
+    "high": 1,
+    "critical": 1,
+    "total": 6
+  },
+  "after": {
+    "info": 0,
+    "low": 0,
+    "moderate": 4,
+    "high": 1,
+    "critical": 1,
+    "total": 6
+  },
+  "newPackages": [
+    "@prometheus-io/client@0.16.1",
+    "@opentelemetry/api@1.10.0",
+    "tdigest@0.1.3",
+    "bintrees@1.0.2"
+  ],
+  "advisories": {
+    "@hono/node-server": {
+      "severity": "moderate",
+      "nodes": [
+        "node_modules/@hono/node-server"
+      ],
+      "sameBeforeAfter": true
+    },
+    "body-parser": {
+      "severity": "high",
+      "nodes": [
+        "node_modules/body-parser"
+      ],
+      "sameBeforeAfter": true
+    },
+    "cross-spawn": {
+      "severity": "critical",
+      "nodes": [
+        "node_modules/cross-spawn"
+      ],
+      "sameBeforeAfter": true
+    },
+    "fast-uri": {
+      "severity": "moderate",
+      "nodes": [
+        "node_modules/fast-uri"
+      ],
+      "sameBeforeAfter": true
+    },
+    "hono": {
+      "severity": "moderate",
+      "nodes": [
+        "node_modules/hono"
+      ],
+      "sameBeforeAfter": true
+    },
+    "nodemailer": {
+      "severity": "moderate",
+      "nodes": [
+        "node_modules/nodemailer"
+      ],
+      "sameBeforeAfter": true
+    }
+  }
+}

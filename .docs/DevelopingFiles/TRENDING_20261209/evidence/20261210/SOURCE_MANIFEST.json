@@ -1,0 +1,1013 @@
+{
+  "collectedAt": "2026-12-10T02:17:22.088Z",
+  "groups": {
+    "cardiovascular": [
+      "atorvastatin",
+      "amlodipine"
+    ],
+    "anticoagulant": [
+      "apixaban",
+      "warfarin"
+    ],
+    "endocrine": [
+      "levothyroxine",
+      "insulin glargine"
+    ],
+    "respiratory": [
+      "albuterol sulfate",
+      "fluticasone propionate"
+    ],
+    "neurologic": [
+      "gabapentin",
+      "sertraline hydrochloride"
+    ],
+    "infection": [
+      "doxycycline hyclate",
+      "azithromycin"
+    ]
+  },
+  "splNames": [
+    "apixaban",
+    "insulin glargine",
+    "albuterol sulfate",
+    "gabapentin",
+    "azithromycin",
+    "levothyroxine"
+  ],
+  "requests": [
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22ATORVASTATIN%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-atorvastatin.json",
+      "error": "ETIMEDOUT"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22AMLODIPINE%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-amlodipine.json",
+      "status": 200,
+      "sha256": "e0687730da21fc989eac1171b072e084a69d9676b87edaaa2f7ac4f5de93d07b"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22APIXABAN%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-apixaban.json",
+      "status": 200,
+      "sha256": "0fc9565c3199a7db9ec67b50b8b47ce3603f696a820e45d9623266715aa6f6b1"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=apixaban&pagesize=2",
+      "file": "nlm-apixaban.json",
+      "error": "ETIMEDOUT"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22WARFARIN%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-warfarin.json",
+      "error": "ETIMEDOUT"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22LEVOTHYROXINE%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-levothyroxine.json",
+      "error": "ETIMEDOUT"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=levothyroxine&pagesize=2",
+      "file": "nlm-levothyroxine.json",
+      "status": 200,
+      "sha256": "22aa7051d183b39380704cf080ac75e8c3b54dece02add575799f8a9486412ea"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5d378add-f13d-40f2-99dc-0f2340ab44b7.xml",
+      "file": "5d378add-f13d-40f2-99dc-0f2340ab44b7.xml",
+      "status": 200,
+      "sha256": "73869fd75223b3a346c998115c09187cef932dd3a915168d9ae46a9bc32ce3cd"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d28d7202-1278-0486-e053-2995a90af286.xml",
+      "file": "d28d7202-1278-0486-e053-2995a90af286.xml",
+      "status": 200,
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22INSULIN+GLARGINE%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-insulin-glargine.json",
+      "error": "ETIMEDOUT"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=insulin+glargine&pagesize=2",
+      "file": "nlm-insulin-glargine.json",
+      "status": 200,
+      "sha256": "250d0d2c2c0e2b42e1376dc1504b9a529b22ca8255330fa22a0c931a1573eade"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d5e07a0c-7e14-4756-9152-9fea485d654a.xml",
+      "file": "d5e07a0c-7e14-4756-9152-9fea485d654a.xml",
+      "status": 200,
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/536a4b0a-4b7c-2d23-e063-6294a90a7b7c.xml",
+      "file": "536a4b0a-4b7c-2d23-e063-6294a90a7b7c.xml",
+      "status": 200,
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22ALBUTEROL+SULFATE%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-albuterol-sulfate.json",
+      "error": "ETIMEDOUT"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=albuterol+sulfate&pagesize=2",
+      "file": "nlm-albuterol-sulfate.json",
+      "status": 200,
+      "sha256": "27fdede9ff86b028acb55caedb0b9c3cb5775dcecd7f41f0e9213b2fb26be1ba"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2c3f975c-dbd8-0362-e063-6394a90a16dd.xml",
+      "file": "2c3f975c-dbd8-0362-e063-6394a90a16dd.xml",
+      "status": 200,
+      "sha256": "278a03587b35eaf3602db5e14052dc7c4621ebfe37ae24cb2133946ac87935b0"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b444478a-10ce-484f-9039-6383dfb8161e.xml",
+      "file": "b444478a-10ce-484f-9039-6383dfb8161e.xml",
+      "status": 200,
+      "sha256": "ea92e28f17db0d4a7fd6cf36a85e609d351fadf10114aa873c4096f2b1d03b8e"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22FLUTICASONE+PROPIONATE%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-fluticasone-propionate.json",
+      "status": 200,
+      "sha256": "089cddb38119ea4ec2d20ca2a8e69051274042f76bc4b6eab37e6249f32cbf5d"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22GABAPENTIN%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-gabapentin.json",
+      "status": 200,
+      "sha256": "6ff8d4b50dc5abaf9185821f53453e2a5171f8de365a9bddb5e0ac74391c5d7b"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=gabapentin&pagesize=2",
+      "file": "nlm-gabapentin.json",
+      "status": 200,
+      "sha256": "474b8212b2462d22ada4b65a2e3c5c902138f30c24965b99e17135d04bfc7684"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/0b3a4009-42f3-c84f-e063-6294a90a8068.xml",
+      "file": "0b3a4009-42f3-c84f-e063-6294a90a8068.xml",
+      "status": 200,
+      "sha256": "6d34ca9d556d978b9ff8259923e53b1b3ba476acfd39c55dbb9f22d54ffb2c57"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4a975ebe-ae0a-446a-8a3d-2ca325e28f93.xml",
+      "file": "4a975ebe-ae0a-446a-8a3d-2ca325e28f93.xml",
+      "status": 200,
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22SERTRALINE+HYDROCHLORIDE%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-sertraline-hydrochloride.json",
+      "status": 200,
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22DOXYCYCLINE+HYCLATE%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-doxycycline-hyclate.json",
+      "status": 200,
+      "sha256": "7684970d7ca1438b3fffae142056c040d1b129fb00bc8aab866451d7f621dc59"
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name.exact%3A%22AZITHROMYCIN%22&limit=5&sort=effective_time%3Adesc",
+      "file": "fda-azithromycin.json",
+      "status": 200,
+      "sha256": "65106e86520f31842499e32fe728dc05af3d6250e22a40017d8e8d1b709dbba0"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=azithromycin&pagesize=2",
+      "file": "nlm-azithromycin.json",
+      "status": 200,
+      "sha256": "f4f636ebfbc2bbf17ca3e704cb167edb6239f04b887ba4ee8ec55827b63902b4"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1f539955-619f-4774-9424-2fd4df85bfa9.xml",
+      "file": "1f539955-619f-4774-9424-2fd4df85bfa9.xml",
+      "status": 200,
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/12e39d3d-de16-4735-8897-cbf82148a3f5.xml",
+      "file": "12e39d3d-de16-4735-8897-cbf82148a3f5.xml",
+      "status": 200,
+      "sha256": "a3a4073888fad8f87fefe79294dddfdc933167766500d02b368a38a6340b142f"
+    }
+  ],
+  "documents": [
+    {
+      "id": "47bbe544c126ef5cdacff4a23f90bb32b33e8c83039d152a048469a5d8697cee",
+      "drug": "amlodipine",
+      "group": "cardiovascular",
+      "source": "openFDA",
+      "sourceId": "c1730a51-4383-4c61-a9a1-7e1326bd0abe",
+      "version": "3",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c1730a51-4383-4c61-a9a1-7e1326bd0abe",
+      "input": "fda-amlodipine.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "4c3ea8c909594a341b306c2991ecfae33cf8232b4f90f15ad1d37ab4bd5de5cb",
+      "drug": "amlodipine",
+      "group": "cardiovascular",
+      "source": "openFDA",
+      "sourceId": "886a7f97-60a4-4206-a6c7-5206069ed487",
+      "version": "6",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=886a7f97-60a4-4206-a6c7-5206069ed487",
+      "input": "fda-amlodipine.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "b2f1031fbe6a0843f50de851ed8d3476111b4c7d18c3d3dfd6fbf8b1bd31cd64",
+      "drug": "amlodipine",
+      "group": "cardiovascular",
+      "source": "openFDA",
+      "sourceId": "614d974f-51c7-4b18-8171-39eb6e8d4c03",
+      "version": "2",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=614d974f-51c7-4b18-8171-39eb6e8d4c03",
+      "input": "fda-amlodipine.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "413b4454aa44ece1873a97fbd0db48f7432e101b48246cb60cd5aacd9d1f2f8c",
+      "drug": "amlodipine",
+      "group": "cardiovascular",
+      "source": "openFDA",
+      "sourceId": "df673a4d-acb8-444c-a472-c87ab8cbd366",
+      "version": "7",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=df673a4d-acb8-444c-a472-c87ab8cbd366",
+      "input": "fda-amlodipine.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "3fea924dca4b24f4627496303087668ce368f56190236867241cde3ca37f24b9",
+      "drug": "apixaban",
+      "group": "anticoagulant",
+      "source": "openFDA",
+      "sourceId": "a454cd24-0c6d-46e8-b1e4-197388606175",
+      "version": "39",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175",
+      "input": "fda-apixaban.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions",
+        "storage"
+      ]
+    },
+    {
+      "id": "bd2b80c7a06b6f5db68b8018440b5a4eb672be90ba145151811ebcd82aee3cc9",
+      "drug": "apixaban",
+      "group": "anticoagulant",
+      "source": "openFDA",
+      "sourceId": "41a133ef-e461-48ad-8221-b735bdd0ec25",
+      "version": "5",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41a133ef-e461-48ad-8221-b735bdd0ec25",
+      "input": "fda-apixaban.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions",
+        "storage"
+      ]
+    },
+    {
+      "id": "1e1fa2f5dd0aa2b5d3beeaf5dd24a97658a5197f1a3173be30dd5cad2fb22208",
+      "drug": "apixaban",
+      "group": "anticoagulant",
+      "source": "openFDA",
+      "sourceId": "e9481622-7cc6-418a-acb6-c5450daae9b0",
+      "version": "39",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+      "input": "fda-apixaban.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions",
+        "storage"
+      ]
+    },
+    {
+      "id": "42ec68673c34dc61d54f15d268b1dabf8cc8267560e737d94cf76f8541dd1cbe",
+      "drug": "apixaban",
+      "group": "anticoagulant",
+      "source": "openFDA",
+      "sourceId": "1523ab32-2c2c-6501-e063-6394a90aa0b3",
+      "version": "2",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1523ab32-2c2c-6501-e063-6394a90aa0b3",
+      "input": "fda-apixaban.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions",
+        "storage"
+      ]
+    },
+    {
+      "id": "6df190fc94137321191e5bd594aec314ae0affb1a9546d829cd0715ed03ad1f9",
+      "drug": "apixaban",
+      "group": "anticoagulant",
+      "source": "openFDA",
+      "sourceId": "33a9046a-41cc-46c1-becc-2ff4d7d71538",
+      "version": "23",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33a9046a-41cc-46c1-becc-2ff4d7d71538",
+      "input": "fda-apixaban.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "d8033d87de0b89ab985bcadc54e3b1a7d7665bd2fc0de4819b7c98ffacee46cb",
+      "drug": "levothyroxine",
+      "group": "endocrine",
+      "source": "DailyMed",
+      "sourceId": "5d378add-f13d-40f2-99dc-0f2340ab44b7",
+      "version": "19",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5d378add-f13d-40f2-99dc-0f2340ab44b7",
+      "input": "5d378add-f13d-40f2-99dc-0f2340ab44b7.xml",
+      "fields": [
+        "ingredients",
+        "contraindications",
+        "warnings",
+        "storage"
+      ]
+    },
+    {
+      "id": "188a2e03b7376e44e9aa142949f5506c9ac670f030703459c635db71438d5b59",
+      "drug": "albuterol sulfate",
+      "group": "respiratory",
+      "source": "DailyMed",
+      "sourceId": "2c3f975c-dbd8-0362-e063-6394a90a16dd",
+      "version": "4",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2c3f975c-dbd8-0362-e063-6394a90a16dd",
+      "input": "2c3f975c-dbd8-0362-e063-6394a90a16dd.xml",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "interactions",
+        "storage"
+      ]
+    },
+    {
+      "id": "dab7ebf7931a35a721d61050e71c7eefbe63a2793ca73139b35892a75b932491",
+      "drug": "albuterol sulfate",
+      "group": "respiratory",
+      "source": "DailyMed",
+      "sourceId": "b444478a-10ce-484f-9039-6383dfb8161e",
+      "version": "4",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b444478a-10ce-484f-9039-6383dfb8161e",
+      "input": "b444478a-10ce-484f-9039-6383dfb8161e.xml",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse"
+      ]
+    },
+    {
+      "id": "95b5e65e63868ba2730495dc38d5fdbbff1f4dd33357c79d2d15240bac759854",
+      "drug": "fluticasone propionate",
+      "group": "respiratory",
+      "source": "openFDA",
+      "sourceId": "535b2575-8af8-d951-e063-6394a90ac72d",
+      "version": "3",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=535b2575-8af8-d951-e063-6394a90ac72d",
+      "input": "fda-fluticasone-propionate.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "storage"
+      ]
+    },
+    {
+      "id": "6f5d3301ee0ac722e5c618639faa9a7a98d65dabb8b944fdb844e2509b0c04ec",
+      "drug": "fluticasone propionate",
+      "group": "respiratory",
+      "source": "openFDA",
+      "sourceId": "534d78c5-4ba0-4ab1-e063-6294a90a8ff7",
+      "version": "4",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=534d78c5-4ba0-4ab1-e063-6294a90a8ff7",
+      "input": "fda-fluticasone-propionate.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "10d1dbbff88e321cc3f8f8bd919af8c43d3261254107ba09771ceba35a5388d9",
+      "drug": "fluticasone propionate",
+      "group": "respiratory",
+      "source": "openFDA",
+      "sourceId": "ba2b40a1-e28e-48b6-a406-9f720c3e6b39",
+      "version": "1",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ba2b40a1-e28e-48b6-a406-9f720c3e6b39",
+      "input": "fda-fluticasone-propionate.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "storage"
+      ]
+    },
+    {
+      "id": "2c99183bba20ca3c7c7f3fb6a2430d9a97fdc98982a2a7b54d3ff8b5b69d3b70",
+      "drug": "fluticasone propionate",
+      "group": "respiratory",
+      "source": "openFDA",
+      "sourceId": "2b48eee5-4a2a-4876-9179-520348ff4bf8",
+      "version": "1",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b48eee5-4a2a-4876-9179-520348ff4bf8",
+      "input": "fda-fluticasone-propionate.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "storage"
+      ]
+    },
+    {
+      "id": "ab2815dd5eab9e360d50e9d568e8f1b80df97c48ba29c8aaba5ab36056955e62",
+      "drug": "fluticasone propionate",
+      "group": "respiratory",
+      "source": "openFDA",
+      "sourceId": "44fcea33-8cfa-3a5c-e063-6394a90aafb2",
+      "version": "3",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44fcea33-8cfa-3a5c-e063-6394a90aafb2",
+      "input": "fda-fluticasone-propionate.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "8d0bfdeb3e55810f4356c80c26225a988666e041003a1f73f84301b6bcb494ee",
+      "drug": "gabapentin",
+      "group": "neurologic",
+      "source": "openFDA",
+      "sourceId": "1af098ad-28b5-463f-8efa-24d70a77d64c",
+      "version": "103",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1af098ad-28b5-463f-8efa-24d70a77d64c",
+      "input": "fda-gabapentin.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "269c05f6fece41bfa32bdb6cda00ef31db0e3e56eb9fa40b060b43b141d0a759",
+      "drug": "gabapentin",
+      "group": "neurologic",
+      "source": "openFDA",
+      "sourceId": "43cbff48-8219-41ba-b67d-3ae4544b78bb",
+      "version": "103",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43cbff48-8219-41ba-b67d-3ae4544b78bb",
+      "input": "fda-gabapentin.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "32e5d0128651de062349661cad65d75e1c9d1c2ec7c85f8b29bc2ef50949601f",
+      "drug": "gabapentin",
+      "group": "neurologic",
+      "source": "openFDA",
+      "sourceId": "9a2658d5-9b0e-4921-b4c5-4c89f1630d69",
+      "version": "103",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a2658d5-9b0e-4921-b4c5-4c89f1630d69",
+      "input": "fda-gabapentin.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "8d8e936a1926d9595cb9347cb7d32afdc8d21e9218a97fd2b07af4a0f15f2f1a",
+      "drug": "gabapentin",
+      "group": "neurologic",
+      "source": "openFDA",
+      "sourceId": "4c49d34d-bb47-406b-8f2d-b4834b2ee9d0",
+      "version": "3",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c49d34d-bb47-406b-8f2d-b4834b2ee9d0",
+      "input": "fda-gabapentin.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "a1f89c6bb9906ac3d2da7007c02921d2430f3a303eebd1c8cb610c69962188b7",
+      "drug": "gabapentin",
+      "group": "neurologic",
+      "source": "openFDA",
+      "sourceId": "ec1c621b-db2a-1567-e053-2995a90a8695",
+      "version": "6",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ec1c621b-db2a-1567-e053-2995a90a8695",
+      "input": "fda-gabapentin.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "82373f8ce8e079ce10ef6286df6891f7c74b1b1a0770e00283c507f7444d3b86",
+      "drug": "gabapentin",
+      "group": "neurologic",
+      "source": "DailyMed",
+      "sourceId": "0b3a4009-42f3-c84f-e063-6294a90a8068",
+      "version": "7",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b3a4009-42f3-c84f-e063-6294a90a8068",
+      "input": "0b3a4009-42f3-c84f-e063-6294a90a8068.xml",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications"
+      ]
+    },
+    {
+      "id": "5bf7e5802ea0d1c21a490470634abd446e1da5f49adf14056394b65cb50ff674",
+      "drug": "doxycycline hyclate",
+      "group": "infection",
+      "source": "openFDA",
+      "sourceId": "3a85933f-bd73-4ad7-968d-c90cb7c7a60c",
+      "version": "2",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a85933f-bd73-4ad7-968d-c90cb7c7a60c",
+      "input": "fda-doxycycline-hyclate.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse"
+      ]
+    },
+    {
+      "id": "54ff09ef7e0e43a76dffb9c23dd7d013de2d4f3a1055587db1b9dfb7e72f7458",
+      "drug": "doxycycline hyclate",
+      "group": "infection",
+      "source": "openFDA",
+      "sourceId": "c4aae81f-0219-450f-aa60-953964f74172",
+      "version": "18",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4aae81f-0219-450f-aa60-953964f74172",
+      "input": "fda-doxycycline-hyclate.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "dfa2cd09f555a035e7e9aaa2a73de6e7915a1eb683b211cf27dfa5e93429ebb6",
+      "drug": "doxycycline hyclate",
+      "group": "infection",
+      "source": "openFDA",
+      "sourceId": "53deb73a-c828-46e8-994e-d84e3bf8dc98",
+      "version": "15",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53deb73a-c828-46e8-994e-d84e3bf8dc98",
+      "input": "fda-doxycycline-hyclate.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "98248c36fc37485fe949f65defbd279381a9e9bc4b3d6c6fc9acd51ef658374f",
+      "drug": "doxycycline hyclate",
+      "group": "infection",
+      "source": "openFDA",
+      "sourceId": "db53637e-16ac-41b0-b9d5-553471405d64",
+      "version": "18",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db53637e-16ac-41b0-b9d5-553471405d64",
+      "input": "fda-doxycycline-hyclate.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "15d17562386e6dc26d12d30b5cc9461e7da66faf00ccaeaf618ac1da4107c9b6",
+      "drug": "doxycycline hyclate",
+      "group": "infection",
+      "source": "openFDA",
+      "sourceId": "fbd0a22f-b365-c0a2-e053-6394a90a1e07",
+      "version": "7",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbd0a22f-b365-c0a2-e053-6394a90a1e07",
+      "input": "fda-doxycycline-hyclate.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "245c9eb57f0f5156d574203c779e74632fd9c1f71a003668bbce361d06c28b44",
+      "drug": "azithromycin",
+      "group": "infection",
+      "source": "openFDA",
+      "sourceId": "1f539955-619f-4774-9424-2fd4df85bfa9",
+      "version": "1",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1f539955-619f-4774-9424-2fd4df85bfa9",
+      "input": "fda-azithromycin.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "99dfd6ec07fc40689b906cd5f63301d0fa439fef552f5ae6212080cb7a510cc0",
+      "drug": "azithromycin",
+      "group": "infection",
+      "source": "openFDA",
+      "sourceId": "12e39d3d-de16-4735-8897-cbf82148a3f5",
+      "version": "8",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12e39d3d-de16-4735-8897-cbf82148a3f5",
+      "input": "fda-azithromycin.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "e439242a31d16b618a8eaf55f1103c5d1a74370c53d3f787cd392e09b417fd57",
+      "drug": "azithromycin",
+      "group": "infection",
+      "source": "openFDA",
+      "sourceId": "6184143c-5a12-1f3a-e063-6394a90ac54e",
+      "version": "1",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6184143c-5a12-1f3a-e063-6394a90ac54e",
+      "input": "fda-azithromycin.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "56a86aa8d9317f745cdb88549eced64ad40a257db77b63ef7497ad6bcfc9bb2c",
+      "drug": "azithromycin",
+      "group": "infection",
+      "source": "openFDA",
+      "sourceId": "6cb41b00-0589-42d0-9e3e-230385768875",
+      "version": "1",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6cb41b00-0589-42d0-9e3e-230385768875",
+      "input": "fda-azithromycin.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "53fcd6a66a705d1c2c2a42a76745463aa5f3a1aa37d50365a9417293d45dd98d",
+      "drug": "azithromycin",
+      "group": "infection",
+      "source": "openFDA",
+      "sourceId": "33d0a4eb-5076-65c6-e063-6394a90ac13a",
+      "version": "3",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33d0a4eb-5076-65c6-e063-6394a90ac13a",
+      "input": "fda-azithromycin.json",
+      "fields": [
+        "ingredients",
+        "indications",
+        "contraindications",
+        "warnings",
+        "adverse",
+        "interactions"
+      ]
+    },
+    {
+      "id": "c5a4e0a146c8b3c4b426bf95942581ed8abbe2dc635300438a0fd3e50ccc460d",
+      "drug": "azithromycin",
+      "group": "infection",
+      "source": "DailyMed",
+      "sourceId": "12e39d3d-de16-4735-8897-cbf82148a3f5",
+      "version": "8",
+      "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12e39d3d-de16-4735-8897-cbf82148a3f5",
+      "input": "12e39d3d-de16-4735-8897-cbf82148a3f5.xml",
+      "fields": [
+        "ingredients"
+      ]
+    }
+  ],
+  "rawVerification": {
+    "rawHashesPassed": true,
+    "checks": [
+      {
+        "id": "47bbe544c126ef5cdacff4a23f90bb32b33e8c83039d152a048469a5d8697cee",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "4c3ea8c909594a341b306c2991ecfae33cf8232b4f90f15ad1d37ab4bd5de5cb",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "b2f1031fbe6a0843f50de851ed8d3476111b4c7d18c3d3dfd6fbf8b1bd31cd64",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "413b4454aa44ece1873a97fbd0db48f7432e101b48246cb60cd5aacd9d1f2f8c",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "3fea924dca4b24f4627496303087668ce368f56190236867241cde3ca37f24b9",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "bd2b80c7a06b6f5db68b8018440b5a4eb672be90ba145151811ebcd82aee3cc9",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "1e1fa2f5dd0aa2b5d3beeaf5dd24a97658a5197f1a3173be30dd5cad2fb22208",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "42ec68673c34dc61d54f15d268b1dabf8cc8267560e737d94cf76f8541dd1cbe",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "6df190fc94137321191e5bd594aec314ae0affb1a9546d829cd0715ed03ad1f9",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "d8033d87de0b89ab985bcadc54e3b1a7d7665bd2fc0de4819b7c98ffacee46cb",
+        "source": "DailyMed",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "188a2e03b7376e44e9aa142949f5506c9ac670f030703459c635db71438d5b59",
+        "source": "DailyMed",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "dab7ebf7931a35a721d61050e71c7eefbe63a2793ca73139b35892a75b932491",
+        "source": "DailyMed",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "95b5e65e63868ba2730495dc38d5fdbbff1f4dd33357c79d2d15240bac759854",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "6f5d3301ee0ac722e5c618639faa9a7a98d65dabb8b944fdb844e2509b0c04ec",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "10d1dbbff88e321cc3f8f8bd919af8c43d3261254107ba09771ceba35a5388d9",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "2c99183bba20ca3c7c7f3fb6a2430d9a97fdc98982a2a7b54d3ff8b5b69d3b70",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "ab2815dd5eab9e360d50e9d568e8f1b80df97c48ba29c8aaba5ab36056955e62",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "8d0bfdeb3e55810f4356c80c26225a988666e041003a1f73f84301b6bcb494ee",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "269c05f6fece41bfa32bdb6cda00ef31db0e3e56eb9fa40b060b43b141d0a759",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "32e5d0128651de062349661cad65d75e1c9d1c2ec7c85f8b29bc2ef50949601f",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "8d8e936a1926d9595cb9347cb7d32afdc8d21e9218a97fd2b07af4a0f15f2f1a",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "a1f89c6bb9906ac3d2da7007c02921d2430f3a303eebd1c8cb610c69962188b7",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "82373f8ce8e079ce10ef6286df6891f7c74b1b1a0770e00283c507f7444d3b86",
+        "source": "DailyMed",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "5bf7e5802ea0d1c21a490470634abd446e1da5f49adf14056394b65cb50ff674",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "54ff09ef7e0e43a76dffb9c23dd7d013de2d4f3a1055587db1b9dfb7e72f7458",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "dfa2cd09f555a035e7e9aaa2a73de6e7915a1eb683b211cf27dfa5e93429ebb6",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "98248c36fc37485fe949f65defbd279381a9e9bc4b3d6c6fc9acd51ef658374f",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "15d17562386e6dc26d12d30b5cc9461e7da66faf00ccaeaf618ac1da4107c9b6",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "245c9eb57f0f5156d574203c779e74632fd9c1f71a003668bbce361d06c28b44",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "99dfd6ec07fc40689b906cd5f63301d0fa439fef552f5ae6212080cb7a510cc0",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "e439242a31d16b618a8eaf55f1103c5d1a74370c53d3f787cd392e09b417fd57",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "56a86aa8d9317f745cdb88549eced64ad40a257db77b63ef7497ad6bcfc9bb2c",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "53fcd6a66a705d1c2c2a42a76745463aa5f3a1aa37d50365a9417293d45dd98d",
+        "source": "openFDA",
+        "identity": true,
+        "fieldsExact": true
+      },
+      {
+        "id": "c5a4e0a146c8b3c4b426bf95942581ed8abbe2dc635300438a0fd3e50ccc460d",
+        "source": "DailyMed",
+        "identity": true,
+        "fieldsExact": true
+      }
+    ]
+  }
+}

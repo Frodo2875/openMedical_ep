@@ -1,0 +1,6794 @@
+{
+  "at": "2026-12-10T02:20:08.271Z",
+  "artifacts": {
+    "baseline": "45d4272b42ce2bfd1afc4df18c09305cad8358b648914dfff9ec7ecdc52aa876",
+    "updated": "30e327b278d67ea8419d6d812544701fe30fc3ed2873bcff16b997ec7abd595b"
+  },
+  "sources": {
+    "old": 142,
+    "new": 34,
+    "uniqueCombined": 163,
+    "newUsed": 34,
+    "oldHash": "d8576dea0c39c7096461efb7cf5f989917823bbe477c556c450d1b954f58252b",
+    "newHash": "cee8f71883bdb0a7509a459ce4f709443b615fc36ff609a1ebd07826c3250504",
+    "combinedHash": "59a1ab3610c644547d5289afeb2da1ad1241891444ef3d51d48a83e484a82678",
+    "bySource": {
+      "openFDA": 144,
+      "DailyMed": 14,
+      "user": 5
+    }
+  },
+  "searchCases": [
+    {
+      "id": "EN-01",
+      "query": "allergy alert",
+      "fields": [
+        "warnings"
+      ]
+    },
+    {
+      "id": "EN-02",
+      "query": "liver disease",
+      "fields": [
+        "warnings",
+        "contraindications"
+      ]
+    },
+    {
+      "id": "EN-03",
+      "query": "hepatic impairment"
+    },
+    {
+      "id": "EN-04",
+      "query": "protect from light",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-05",
+      "query": "room temperature",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-06",
+      "query": "store at",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-07",
+      "query": "stomach bleeding",
+      "fields": [
+        "warnings"
+      ]
+    },
+    {
+      "id": "EN-08",
+      "query": "shortness of breath"
+    },
+    {
+      "id": "EN-09",
+      "query": "do not use",
+      "fields": [
+        "contraindications",
+        "warnings"
+      ]
+    },
+    {
+      "id": "EN-10",
+      "query": "difficulty breathing"
+    },
+    {
+      "id": "EN-11",
+      "query": "pregnancy"
+    },
+    {
+      "id": "EN-12",
+      "query": "hypersensitivity",
+      "fields": [
+        "contraindications"
+      ]
+    },
+    {
+      "id": "EN-13",
+      "query": "warfarin"
+    },
+    {
+      "id": "EN-14",
+      "query": "allergic reaction"
+    },
+    {
+      "id": "EN-15",
+      "query": "do not use allergy",
+      "fields": [
+        "warnings"
+      ]
+    },
+    {
+      "id": "EN-16",
+      "query": "do not freeze",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-17",
+      "query": "20°",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-18",
+      "query": "mg/mL"
+    },
+    {
+      "id": "EN-19",
+      "query": "photosensitivity",
+      "fields": [
+        "warnings",
+        "adverse"
+      ]
+    },
+    {
+      "id": "EN-20",
+      "query": "LIVER DiSeAsE"
+    },
+    {
+      "id": "EN-21",
+      "query": "renal impairment"
+    },
+    {
+      "id": "EN-22",
+      "query": "keep out of reach",
+      "fields": [
+        "warnings",
+        "storage"
+      ]
+    },
+    {
+      "id": "EN-23",
+      "query": "acetaminophen 500",
+      "fields": [
+        "ingredients"
+      ]
+    },
+    {
+      "id": "EN-24",
+      "query": "anticoagulant"
+    },
+    {
+      "id": "EN-25",
+      "query": "contraindicated",
+      "fields": [
+        "contraindications"
+      ]
+    },
+    {
+      "id": "EN-26",
+      "query": "allergy",
+      "fields": [
+        "warnings"
+      ],
+      "source": "DailyMed"
+    },
+    {
+      "id": "EN-27",
+      "query": "allergy",
+      "fields": [
+        "warnings"
+      ],
+      "source": "openFDA"
+    },
+    {
+      "id": "CN-01",
+      "query": "避光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-02",
+      "query": "冷藏保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-03",
+      "query": "肝功能不全"
+    },
+    {
+      "id": "CN-04",
+      "query": "遮光 保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-05",
+      "query": "遮光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-06",
+      "query": "防潮 30℃",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-07",
+      "query": "勿冷冻",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-08",
+      "query": "光",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-09",
+      "query": "２～８℃",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-10",
+      "query": "避光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "openFDA"
+    },
+    {
+      "id": "CN-11",
+      "query": "缬沙坦 遮光",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "CN-12",
+      "query": "避光，保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    },
+    {
+      "id": "NA-01",
+      "query": "占位未确认QZ918"
+    },
+    {
+      "id": "NA-02",
+      "query": "占位核对删去QZ919"
+    },
+    {
+      "id": "NA-03",
+      "query": "zzmedkit-unknown-20991231"
+    },
+    {
+      "id": "NA-04",
+      "query": "\"allergy\" OR *"
+    },
+    {
+      "id": "NEW-1",
+      "query": "atrial fibrillation"
+    },
+    {
+      "id": "NEW-2",
+      "query": "thromboembolism"
+    },
+    {
+      "id": "NEW-3",
+      "query": "hypoglycemia"
+    },
+    {
+      "id": "NEW-4",
+      "query": "bronchospasm"
+    },
+    {
+      "id": "NEW-5",
+      "query": "suicidal"
+    },
+    {
+      "id": "NEW-6",
+      "query": "photosensitivity"
+    },
+    {
+      "id": "NEW-7",
+      "query": "renal impairment",
+      "fields": [
+        "warnings"
+      ]
+    },
+    {
+      "id": "NEW-8",
+      "query": "anticoagulant",
+      "fields": [
+        "interactions"
+      ]
+    },
+    {
+      "id": "NEW-9",
+      "query": "room temperature",
+      "fields": [
+        "storage"
+      ]
+    },
+    {
+      "id": "NEW-10",
+      "query": "hypersensitivity",
+      "fields": [
+        "contraindications"
+      ]
+    },
+    {
+      "id": "NEW-11",
+      "query": "心悸"
+    },
+    {
+      "id": "NEW-12",
+      "query": "孕"
+    },
+    {
+      "id": "NEW-13",
+      "query": "！"
+    },
+    {
+      "id": "NEW-14",
+      "query": "ＮＤＣ"
+    },
+    {
+      "id": "NEW-15",
+      "query": "不存在QZ249877"
+    },
+    {
+      "id": "NEW-16",
+      "query": "dry place",
+      "fields": [
+        "storage"
+      ],
+      "source": "DailyMed"
+    },
+    {
+      "id": "NEW-17",
+      "query": "do not use",
+      "fields": [
+        "warnings"
+      ],
+      "source": "openFDA"
+    },
+    {
+      "id": "NEW-18",
+      "query": "避光保存",
+      "fields": [
+        "storage"
+      ],
+      "source": "user"
+    }
+  ],
+  "search": [
+    {
+      "id": "EN-01",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 47,
+          "fields": 47,
+          "digest": "b2573e8b9aed42ff0988d40548685a711743a45a246bc02f07ed329fc1d31caa"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 47,
+          "fields": 47,
+          "digest": "b2573e8b9aed42ff0988d40548685a711743a45a246bc02f07ed329fc1d31caa"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 47,
+          "fields": 47,
+          "digest": "b2573e8b9aed42ff0988d40548685a711743a45a246bc02f07ed329fc1d31caa"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 47,
+          "fields": 47,
+          "digest": "b2573e8b9aed42ff0988d40548685a711743a45a246bc02f07ed329fc1d31caa"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-02",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 107,
+          "fields": 107,
+          "digest": "0ceaca43c117a7fc53c9d490bf545833f5a1a626706eee72651674c8014145c5"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 107,
+          "fields": 107,
+          "digest": "0ceaca43c117a7fc53c9d490bf545833f5a1a626706eee72651674c8014145c5"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 107,
+          "fields": 107,
+          "digest": "0ceaca43c117a7fc53c9d490bf545833f5a1a626706eee72651674c8014145c5"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 107,
+          "fields": 107,
+          "digest": "0ceaca43c117a7fc53c9d490bf545833f5a1a626706eee72651674c8014145c5"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-03",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 28,
+          "fields": 28,
+          "digest": "25cc2e3e0e77ae6cc2cfa1567a0536bef829c1c30d996c6005c8e9bb9186b2b1"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 28,
+          "fields": 28,
+          "digest": "25cc2e3e0e77ae6cc2cfa1567a0536bef829c1c30d996c6005c8e9bb9186b2b1"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 28,
+          "fields": 28,
+          "digest": "25cc2e3e0e77ae6cc2cfa1567a0536bef829c1c30d996c6005c8e9bb9186b2b1"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 28,
+          "fields": 28,
+          "digest": "25cc2e3e0e77ae6cc2cfa1567a0536bef829c1c30d996c6005c8e9bb9186b2b1"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-04",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "057f6fcf9a4b91769bd72fa52b35f38cee96399eb7852a66995ac6d2af74e735"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "057f6fcf9a4b91769bd72fa52b35f38cee96399eb7852a66995ac6d2af74e735"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "057f6fcf9a4b91769bd72fa52b35f38cee96399eb7852a66995ac6d2af74e735"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "057f6fcf9a4b91769bd72fa52b35f38cee96399eb7852a66995ac6d2af74e735"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-05",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "bf8b67b92b86a6cccc13f5364eb97a4a4dbeeeac29f115176891d1fd17f3c871"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "bf8b67b92b86a6cccc13f5364eb97a4a4dbeeeac29f115176891d1fd17f3c871"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "bf8b67b92b86a6cccc13f5364eb97a4a4dbeeeac29f115176891d1fd17f3c871"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "bf8b67b92b86a6cccc13f5364eb97a4a4dbeeeac29f115176891d1fd17f3c871"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-06",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 51,
+          "fields": 51,
+          "digest": "a5e6535a83d38d92abeed854707fed5679dc92c18a10e547cddac21cf7286591"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 51,
+          "fields": 51,
+          "digest": "a5e6535a83d38d92abeed854707fed5679dc92c18a10e547cddac21cf7286591"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 51,
+          "fields": 51,
+          "digest": "a5e6535a83d38d92abeed854707fed5679dc92c18a10e547cddac21cf7286591"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 51,
+          "fields": 51,
+          "digest": "a5e6535a83d38d92abeed854707fed5679dc92c18a10e547cddac21cf7286591"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-07",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 38,
+          "fields": 38,
+          "digest": "e94f151681315aaefbf9596768ff989a0e6ab46f171ed5c3c2acd9a09b3db929"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 38,
+          "fields": 38,
+          "digest": "e94f151681315aaefbf9596768ff989a0e6ab46f171ed5c3c2acd9a09b3db929"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 38,
+          "fields": 38,
+          "digest": "e94f151681315aaefbf9596768ff989a0e6ab46f171ed5c3c2acd9a09b3db929"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 38,
+          "fields": 38,
+          "digest": "e94f151681315aaefbf9596768ff989a0e6ab46f171ed5c3c2acd9a09b3db929"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-08",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 13,
+          "fields": 19,
+          "digest": "fcb8469c9ecbdb13ceb39814819dc31af989b08dfb405b51ed5fcf72dcc41cce"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 13,
+          "fields": 19,
+          "digest": "fcb8469c9ecbdb13ceb39814819dc31af989b08dfb405b51ed5fcf72dcc41cce"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 13,
+          "fields": 19,
+          "digest": "fcb8469c9ecbdb13ceb39814819dc31af989b08dfb405b51ed5fcf72dcc41cce"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 13,
+          "fields": 19,
+          "digest": "fcb8469c9ecbdb13ceb39814819dc31af989b08dfb405b51ed5fcf72dcc41cce"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-09",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 147,
+          "fields": 200,
+          "digest": "0f3cbfcdaed7dbccc71933999220bcf32cbe78cb73acfb7341a15036e18b8c58"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 147,
+          "fields": 200,
+          "digest": "0f3cbfcdaed7dbccc71933999220bcf32cbe78cb73acfb7341a15036e18b8c58"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 147,
+          "fields": 200,
+          "digest": "0f3cbfcdaed7dbccc71933999220bcf32cbe78cb73acfb7341a15036e18b8c58"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 147,
+          "fields": 200,
+          "digest": "0f3cbfcdaed7dbccc71933999220bcf32cbe78cb73acfb7341a15036e18b8c58"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-10",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "38346eadbe7f11ae9c6bcf203f07881dfbd3fbf5cc4a0199b6600345912b4386"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "38346eadbe7f11ae9c6bcf203f07881dfbd3fbf5cc4a0199b6600345912b4386"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "38346eadbe7f11ae9c6bcf203f07881dfbd3fbf5cc4a0199b6600345912b4386"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "38346eadbe7f11ae9c6bcf203f07881dfbd3fbf5cc4a0199b6600345912b4386"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-11",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 92,
+          "fields": 92,
+          "digest": "65aaac8b3812cc668130e277cd2b1886df21b4c8a8efe9ac015c2eb98732f1e5"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 92,
+          "fields": 92,
+          "digest": "65aaac8b3812cc668130e277cd2b1886df21b4c8a8efe9ac015c2eb98732f1e5"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 92,
+          "fields": 92,
+          "digest": "65aaac8b3812cc668130e277cd2b1886df21b4c8a8efe9ac015c2eb98732f1e5"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 92,
+          "fields": 92,
+          "digest": "65aaac8b3812cc668130e277cd2b1886df21b4c8a8efe9ac015c2eb98732f1e5"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-12",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 76,
+          "fields": 76,
+          "digest": "a7aad8128c12a8cbb337ba2eab962550e28b09dc3430d8a97d55137656151a1c"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 76,
+          "fields": 76,
+          "digest": "a7aad8128c12a8cbb337ba2eab962550e28b09dc3430d8a97d55137656151a1c"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 76,
+          "fields": 76,
+          "digest": "a7aad8128c12a8cbb337ba2eab962550e28b09dc3430d8a97d55137656151a1c"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 76,
+          "fields": 76,
+          "digest": "a7aad8128c12a8cbb337ba2eab962550e28b09dc3430d8a97d55137656151a1c"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-13",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 42,
+          "fields": 65,
+          "digest": "93021cae46b095974297cdb3c352d83fe4f8212afe8a8939bd9c21b0799c1664"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 42,
+          "fields": 65,
+          "digest": "93021cae46b095974297cdb3c352d83fe4f8212afe8a8939bd9c21b0799c1664"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 42,
+          "fields": 65,
+          "digest": "93021cae46b095974297cdb3c352d83fe4f8212afe8a8939bd9c21b0799c1664"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 42,
+          "fields": 65,
+          "digest": "93021cae46b095974297cdb3c352d83fe4f8212afe8a8939bd9c21b0799c1664"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-14",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 100,
+          "fields": 142,
+          "digest": "213c96352c1206a7297ef01299243f61c6638ba7fbbace80419a9f84c005c0c8"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 100,
+          "fields": 142,
+          "digest": "213c96352c1206a7297ef01299243f61c6638ba7fbbace80419a9f84c005c0c8"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 100,
+          "fields": 142,
+          "digest": "213c96352c1206a7297ef01299243f61c6638ba7fbbace80419a9f84c005c0c8"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 100,
+          "fields": 142,
+          "digest": "213c96352c1206a7297ef01299243f61c6638ba7fbbace80419a9f84c005c0c8"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-15",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 44,
+          "fields": 44,
+          "digest": "a8f0785c2134289f03a051bfef358167ce6b1428c85f764aef502ba8bd06790b"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 44,
+          "fields": 44,
+          "digest": "a8f0785c2134289f03a051bfef358167ce6b1428c85f764aef502ba8bd06790b"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 44,
+          "fields": 44,
+          "digest": "a8f0785c2134289f03a051bfef358167ce6b1428c85f764aef502ba8bd06790b"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 44,
+          "fields": 44,
+          "digest": "a8f0785c2134289f03a051bfef358167ce6b1428c85f764aef502ba8bd06790b"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-16",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 3,
+          "fields": 3,
+          "digest": "3df377db5ff8237615ace476ddf144986f47453d816d87f2de064cda360d1869"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 3,
+          "fields": 3,
+          "digest": "3df377db5ff8237615ace476ddf144986f47453d816d87f2de064cda360d1869"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 3,
+          "fields": 3,
+          "digest": "3df377db5ff8237615ace476ddf144986f47453d816d87f2de064cda360d1869"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 3,
+          "fields": 3,
+          "digest": "3df377db5ff8237615ace476ddf144986f47453d816d87f2de064cda360d1869"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-17",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 18,
+          "fields": 18,
+          "digest": "e9c265cae98fbef44bedfe32cfc5e2391811c4742ac4deb217b42785beb97cca"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 18,
+          "fields": 18,
+          "digest": "e9c265cae98fbef44bedfe32cfc5e2391811c4742ac4deb217b42785beb97cca"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 18,
+          "fields": 18,
+          "digest": "e9c265cae98fbef44bedfe32cfc5e2391811c4742ac4deb217b42785beb97cca"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 18,
+          "fields": 18,
+          "digest": "e9c265cae98fbef44bedfe32cfc5e2391811c4742ac4deb217b42785beb97cca"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-18",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 9,
+          "fields": 9,
+          "digest": "4d66eb4b4e71f2fed5847af0dfb5c9b40acf3a1ef2e773a2531e1304d1848940"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 9,
+          "fields": 9,
+          "digest": "4d66eb4b4e71f2fed5847af0dfb5c9b40acf3a1ef2e773a2531e1304d1848940"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 9,
+          "fields": 9,
+          "digest": "4d66eb4b4e71f2fed5847af0dfb5c9b40acf3a1ef2e773a2531e1304d1848940"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 9,
+          "fields": 9,
+          "digest": "4d66eb4b4e71f2fed5847af0dfb5c9b40acf3a1ef2e773a2531e1304d1848940"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-19",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 31,
+          "fields": 36,
+          "digest": "1603b7bd6e2fcd2ae48edba015c969dbe5637defe2f27723285fc70678eb4006"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 31,
+          "fields": 36,
+          "digest": "1603b7bd6e2fcd2ae48edba015c969dbe5637defe2f27723285fc70678eb4006"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 31,
+          "fields": 36,
+          "digest": "1603b7bd6e2fcd2ae48edba015c969dbe5637defe2f27723285fc70678eb4006"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 31,
+          "fields": 36,
+          "digest": "1603b7bd6e2fcd2ae48edba015c969dbe5637defe2f27723285fc70678eb4006"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-20",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 110,
+          "fields": 127,
+          "digest": "a6452c0c46b08bff7c6166e77b7feac73faeaf402879fbe4c7acc308295ee690"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 110,
+          "fields": 127,
+          "digest": "a6452c0c46b08bff7c6166e77b7feac73faeaf402879fbe4c7acc308295ee690"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 110,
+          "fields": 127,
+          "digest": "a6452c0c46b08bff7c6166e77b7feac73faeaf402879fbe4c7acc308295ee690"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 110,
+          "fields": 127,
+          "digest": "a6452c0c46b08bff7c6166e77b7feac73faeaf402879fbe4c7acc308295ee690"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-21",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 41,
+          "fields": 70,
+          "digest": "8a52b1d5a8da403cb2bd292cf01babd1c1ac67ec749dd5cb278b124889fd3c7f"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 41,
+          "fields": 70,
+          "digest": "8a52b1d5a8da403cb2bd292cf01babd1c1ac67ec749dd5cb278b124889fd3c7f"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 41,
+          "fields": 70,
+          "digest": "8a52b1d5a8da403cb2bd292cf01babd1c1ac67ec749dd5cb278b124889fd3c7f"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 41,
+          "fields": 70,
+          "digest": "8a52b1d5a8da403cb2bd292cf01babd1c1ac67ec749dd5cb278b124889fd3c7f"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-22",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 49,
+          "fields": 49,
+          "digest": "b1ed49d1277e767fb1d5c8cc13375171499685f259ee67c49c162e5099ee23b4"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 49,
+          "fields": 49,
+          "digest": "b1ed49d1277e767fb1d5c8cc13375171499685f259ee67c49c162e5099ee23b4"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 49,
+          "fields": 49,
+          "digest": "b1ed49d1277e767fb1d5c8cc13375171499685f259ee67c49c162e5099ee23b4"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 49,
+          "fields": 49,
+          "digest": "b1ed49d1277e767fb1d5c8cc13375171499685f259ee67c49c162e5099ee23b4"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-23",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 8,
+          "fields": 8,
+          "digest": "35213a6e37e05ab812af8baf0b23e881555d6574930d51bad6b53f5093ddad87"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 8,
+          "fields": 8,
+          "digest": "35213a6e37e05ab812af8baf0b23e881555d6574930d51bad6b53f5093ddad87"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 8,
+          "fields": 8,
+          "digest": "35213a6e37e05ab812af8baf0b23e881555d6574930d51bad6b53f5093ddad87"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 8,
+          "fields": 8,
+          "digest": "35213a6e37e05ab812af8baf0b23e881555d6574930d51bad6b53f5093ddad87"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-24",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 65,
+          "fields": 89,
+          "digest": "4f4aaa3dbeacfb776dc4503f9dfd602552948b1690b75b1bdbf1cab4b3534f4d"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 65,
+          "fields": 89,
+          "digest": "4f4aaa3dbeacfb776dc4503f9dfd602552948b1690b75b1bdbf1cab4b3534f4d"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 65,
+          "fields": 89,
+          "digest": "4f4aaa3dbeacfb776dc4503f9dfd602552948b1690b75b1bdbf1cab4b3534f4d"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 65,
+          "fields": 89,
+          "digest": "4f4aaa3dbeacfb776dc4503f9dfd602552948b1690b75b1bdbf1cab4b3534f4d"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-25",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 80,
+          "fields": 80,
+          "digest": "0d1ebd8b1ebd0d85cae5967698c60e2297744ec22ca7ebcb166a3056dd414d77"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 80,
+          "fields": 80,
+          "digest": "0d1ebd8b1ebd0d85cae5967698c60e2297744ec22ca7ebcb166a3056dd414d77"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 80,
+          "fields": 80,
+          "digest": "0d1ebd8b1ebd0d85cae5967698c60e2297744ec22ca7ebcb166a3056dd414d77"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 80,
+          "fields": 80,
+          "digest": "0d1ebd8b1ebd0d85cae5967698c60e2297744ec22ca7ebcb166a3056dd414d77"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-26",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "edeebba60f54831d2b535125b5fb03e22b9fe37aafb7e2149f483be43d46bb91"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "edeebba60f54831d2b535125b5fb03e22b9fe37aafb7e2149f483be43d46bb91"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "edeebba60f54831d2b535125b5fb03e22b9fe37aafb7e2149f483be43d46bb91"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "edeebba60f54831d2b535125b5fb03e22b9fe37aafb7e2149f483be43d46bb91"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "EN-27",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 48,
+          "fields": 48,
+          "digest": "78f4b8ec1e3ff33c6d02ce38ba22aa21af895782a6eb51d2e8816e2b78e9e014"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 48,
+          "fields": 48,
+          "digest": "78f4b8ec1e3ff33c6d02ce38ba22aa21af895782a6eb51d2e8816e2b78e9e014"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 48,
+          "fields": 48,
+          "digest": "78f4b8ec1e3ff33c6d02ce38ba22aa21af895782a6eb51d2e8816e2b78e9e014"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 48,
+          "fields": 48,
+          "digest": "78f4b8ec1e3ff33c6d02ce38ba22aa21af895782a6eb51d2e8816e2b78e9e014"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-01",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "3779016544d357807073dfe4cb95a838f0c3f6f2378fe1f9016b945b3142d917"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "3779016544d357807073dfe4cb95a838f0c3f6f2378fe1f9016b945b3142d917"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "3779016544d357807073dfe4cb95a838f0c3f6f2378fe1f9016b945b3142d917"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "3779016544d357807073dfe4cb95a838f0c3f6f2378fe1f9016b945b3142d917"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-02",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "57c93fc3a27c7f99140bf792739f88db8f4be322c846014804ff70d4d885d439"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "57c93fc3a27c7f99140bf792739f88db8f4be322c846014804ff70d4d885d439"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "57c93fc3a27c7f99140bf792739f88db8f4be322c846014804ff70d4d885d439"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "57c93fc3a27c7f99140bf792739f88db8f4be322c846014804ff70d4d885d439"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-03",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "117484cc4441bb74330a4515fe7279970d9d9996a34210a37a34a3fdd1eb65ad"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "117484cc4441bb74330a4515fe7279970d9d9996a34210a37a34a3fdd1eb65ad"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "117484cc4441bb74330a4515fe7279970d9d9996a34210a37a34a3fdd1eb65ad"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "117484cc4441bb74330a4515fe7279970d9d9996a34210a37a34a3fdd1eb65ad"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-04",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "c75d2900b98607f70229037f42768cd8d713d698c2e02b91030a0c0bf47c8773"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "c75d2900b98607f70229037f42768cd8d713d698c2e02b91030a0c0bf47c8773"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "c75d2900b98607f70229037f42768cd8d713d698c2e02b91030a0c0bf47c8773"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "c75d2900b98607f70229037f42768cd8d713d698c2e02b91030a0c0bf47c8773"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-05",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-06",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "d84b9f874d35c7f79e88d7ca5d48008a9f4a9413f375bbe74b8e15cd0ead0657"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "d84b9f874d35c7f79e88d7ca5d48008a9f4a9413f375bbe74b8e15cd0ead0657"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "d84b9f874d35c7f79e88d7ca5d48008a9f4a9413f375bbe74b8e15cd0ead0657"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "d84b9f874d35c7f79e88d7ca5d48008a9f4a9413f375bbe74b8e15cd0ead0657"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-07",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "da6865d1d9a00eb242ddf21b0a031cc6b158d63887301f29c31f53818e1fb336"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "da6865d1d9a00eb242ddf21b0a031cc6b158d63887301f29c31f53818e1fb336"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "da6865d1d9a00eb242ddf21b0a031cc6b158d63887301f29c31f53818e1fb336"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "da6865d1d9a00eb242ddf21b0a031cc6b158d63887301f29c31f53818e1fb336"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-08",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 3,
+          "fields": 3,
+          "digest": "73d4b5424e17398a7e9eda7a11c53df5784fec1ae1901aef5466971cbeeff26a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 3,
+          "fields": 3,
+          "digest": "73d4b5424e17398a7e9eda7a11c53df5784fec1ae1901aef5466971cbeeff26a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 3,
+          "fields": 3,
+          "digest": "73d4b5424e17398a7e9eda7a11c53df5784fec1ae1901aef5466971cbeeff26a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 3,
+          "fields": 3,
+          "digest": "73d4b5424e17398a7e9eda7a11c53df5784fec1ae1901aef5466971cbeeff26a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-09",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "6e49ac667f5b8f99a1df0f6f082c508065b4aa2c9eccb2ea0b27e68c31b0b2ab"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "6e49ac667f5b8f99a1df0f6f082c508065b4aa2c9eccb2ea0b27e68c31b0b2ab"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "6e49ac667f5b8f99a1df0f6f082c508065b4aa2c9eccb2ea0b27e68c31b0b2ab"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "6e49ac667f5b8f99a1df0f6f082c508065b4aa2c9eccb2ea0b27e68c31b0b2ab"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-10",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-11",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "CN-12",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NA-01",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NA-02",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NA-03",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NA-04",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-1",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 8,
+          "fields": 18,
+          "digest": "eae2994b95b35875fe69da9f355937173a924f1f05cd20d0ffd0e4697442bf44"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 8,
+          "fields": 18,
+          "digest": "eae2994b95b35875fe69da9f355937173a924f1f05cd20d0ffd0e4697442bf44"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 8,
+          "fields": 18,
+          "digest": "eae2994b95b35875fe69da9f355937173a924f1f05cd20d0ffd0e4697442bf44"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 8,
+          "fields": 18,
+          "digest": "eae2994b95b35875fe69da9f355937173a924f1f05cd20d0ffd0e4697442bf44"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-2",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 5,
+          "fields": 9,
+          "digest": "6ee37df883e27a2753c674c09895aa652719ec139807b5a148824739efab77b6"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 5,
+          "fields": 9,
+          "digest": "6ee37df883e27a2753c674c09895aa652719ec139807b5a148824739efab77b6"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 5,
+          "fields": 9,
+          "digest": "6ee37df883e27a2753c674c09895aa652719ec139807b5a148824739efab77b6"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 5,
+          "fields": 9,
+          "digest": "6ee37df883e27a2753c674c09895aa652719ec139807b5a148824739efab77b6"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-3",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 25,
+          "fields": 31,
+          "digest": "a2a92b66a55ad5bfd75fe5ca2d0d97d6b7185cf34fba9a700c9193b348f8f175"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 25,
+          "fields": 31,
+          "digest": "a2a92b66a55ad5bfd75fe5ca2d0d97d6b7185cf34fba9a700c9193b348f8f175"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 25,
+          "fields": 31,
+          "digest": "a2a92b66a55ad5bfd75fe5ca2d0d97d6b7185cf34fba9a700c9193b348f8f175"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 25,
+          "fields": 31,
+          "digest": "a2a92b66a55ad5bfd75fe5ca2d0d97d6b7185cf34fba9a700c9193b348f8f175"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-4",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 33,
+          "fields": 43,
+          "digest": "646fdd9f62914f76b8fa6d0569e2e98087612fe7217ce4980b6e1b8cffcee736"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 33,
+          "fields": 43,
+          "digest": "646fdd9f62914f76b8fa6d0569e2e98087612fe7217ce4980b6e1b8cffcee736"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 33,
+          "fields": 43,
+          "digest": "646fdd9f62914f76b8fa6d0569e2e98087612fe7217ce4980b6e1b8cffcee736"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 33,
+          "fields": 43,
+          "digest": "646fdd9f62914f76b8fa6d0569e2e98087612fe7217ce4980b6e1b8cffcee736"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-5",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 11,
+          "fields": 16,
+          "digest": "01f94c94cca2b0e64d85b8771015443298bba27a674a31089dbbcfe4e688e780"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 11,
+          "fields": 16,
+          "digest": "01f94c94cca2b0e64d85b8771015443298bba27a674a31089dbbcfe4e688e780"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 11,
+          "fields": 16,
+          "digest": "01f94c94cca2b0e64d85b8771015443298bba27a674a31089dbbcfe4e688e780"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 11,
+          "fields": 16,
+          "digest": "01f94c94cca2b0e64d85b8771015443298bba27a674a31089dbbcfe4e688e780"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-6",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 31,
+          "fields": 36,
+          "digest": "1603b7bd6e2fcd2ae48edba015c969dbe5637defe2f27723285fc70678eb4006"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 31,
+          "fields": 36,
+          "digest": "1603b7bd6e2fcd2ae48edba015c969dbe5637defe2f27723285fc70678eb4006"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 31,
+          "fields": 36,
+          "digest": "1603b7bd6e2fcd2ae48edba015c969dbe5637defe2f27723285fc70678eb4006"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 31,
+          "fields": 36,
+          "digest": "1603b7bd6e2fcd2ae48edba015c969dbe5637defe2f27723285fc70678eb4006"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-7",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 37,
+          "fields": 37,
+          "digest": "86667e03bddc59ff7514ffb60ad2679c25bf398b1a2d3283ce0ac4369739fed3"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 37,
+          "fields": 37,
+          "digest": "86667e03bddc59ff7514ffb60ad2679c25bf398b1a2d3283ce0ac4369739fed3"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 37,
+          "fields": 37,
+          "digest": "86667e03bddc59ff7514ffb60ad2679c25bf398b1a2d3283ce0ac4369739fed3"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 37,
+          "fields": 37,
+          "digest": "86667e03bddc59ff7514ffb60ad2679c25bf398b1a2d3283ce0ac4369739fed3"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-8",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 39,
+          "fields": 39,
+          "digest": "d9c730ab05046036fe87beed8943db8cf568389c23251a56c4be48335a329967"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 39,
+          "fields": 39,
+          "digest": "d9c730ab05046036fe87beed8943db8cf568389c23251a56c4be48335a329967"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 39,
+          "fields": 39,
+          "digest": "d9c730ab05046036fe87beed8943db8cf568389c23251a56c4be48335a329967"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 39,
+          "fields": 39,
+          "digest": "d9c730ab05046036fe87beed8943db8cf568389c23251a56c4be48335a329967"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-9",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "bf8b67b92b86a6cccc13f5364eb97a4a4dbeeeac29f115176891d1fd17f3c871"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "bf8b67b92b86a6cccc13f5364eb97a4a4dbeeeac29f115176891d1fd17f3c871"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "bf8b67b92b86a6cccc13f5364eb97a4a4dbeeeac29f115176891d1fd17f3c871"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 7,
+          "fields": 7,
+          "digest": "bf8b67b92b86a6cccc13f5364eb97a4a4dbeeeac29f115176891d1fd17f3c871"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-10",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 76,
+          "fields": 76,
+          "digest": "a7aad8128c12a8cbb337ba2eab962550e28b09dc3430d8a97d55137656151a1c"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 76,
+          "fields": 76,
+          "digest": "a7aad8128c12a8cbb337ba2eab962550e28b09dc3430d8a97d55137656151a1c"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 76,
+          "fields": 76,
+          "digest": "a7aad8128c12a8cbb337ba2eab962550e28b09dc3430d8a97d55137656151a1c"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 76,
+          "fields": 76,
+          "digest": "a7aad8128c12a8cbb337ba2eab962550e28b09dc3430d8a97d55137656151a1c"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-11",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-12",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-13",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "e957e80cb90f91ddd139ffcd3d4d2abd3640cc490222fa963d3f8e8b647b4764"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "e957e80cb90f91ddd139ffcd3d4d2abd3640cc490222fa963d3f8e8b647b4764"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "e957e80cb90f91ddd139ffcd3d4d2abd3640cc490222fa963d3f8e8b647b4764"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "e957e80cb90f91ddd139ffcd3d4d2abd3640cc490222fa963d3f8e8b647b4764"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-14",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "35bf7ec47bc1ff4e8e402ebef980ce2cb137969de8f5f3df01ab74f06ef4658e"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "35bf7ec47bc1ff4e8e402ebef980ce2cb137969de8f5f3df01ab74f06ef4658e"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "35bf7ec47bc1ff4e8e402ebef980ce2cb137969de8f5f3df01ab74f06ef4658e"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "35bf7ec47bc1ff4e8e402ebef980ce2cb137969de8f5f3df01ab74f06ef4658e"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-15",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 0,
+          "fields": 0,
+          "digest": "090d4dcc718619f581456b828b8575597846f214734feef5fa97c7c77f14949a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-16",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "fe80886786b974982dd30f94f270f6ae1eec3cf7d138c4726bd25d1862d86ba3"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "fe80886786b974982dd30f94f270f6ae1eec3cf7d138c4726bd25d1862d86ba3"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "fe80886786b974982dd30f94f270f6ae1eec3cf7d138c4726bd25d1862d86ba3"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 1,
+          "fields": 1,
+          "digest": "fe80886786b974982dd30f94f270f6ae1eec3cf7d138c4726bd25d1862d86ba3"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-17",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 139,
+          "fields": 139,
+          "digest": "32531085f2429088ebb1df2606043f993a6e1ba5bef65e6491c4a351f14b6a21"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 139,
+          "fields": 139,
+          "digest": "32531085f2429088ebb1df2606043f993a6e1ba5bef65e6491c4a351f14b6a21"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 139,
+          "fields": 139,
+          "digest": "32531085f2429088ebb1df2606043f993a6e1ba5bef65e6491c4a351f14b6a21"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 139,
+          "fields": 139,
+          "digest": "32531085f2429088ebb1df2606043f993a6e1ba5bef65e6491c4a351f14b6a21"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-18",
+      "rows": [
+        {
+          "variant": "A",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "3779016544d357807073dfe4cb95a838f0c3f6f2378fe1f9016b945b3142d917"
+        },
+        {
+          "variant": "B",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "3779016544d357807073dfe4cb95a838f0c3f6f2378fe1f9016b945b3142d917"
+        },
+        {
+          "variant": "C",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "3779016544d357807073dfe4cb95a838f0c3f6f2378fe1f9016b945b3142d917"
+        },
+        {
+          "variant": "D",
+          "pass": true,
+          "docs": 2,
+          "fields": 2,
+          "digest": "3779016544d357807073dfe4cb95a838f0c3f6f2378fe1f9016b945b3142d917"
+        }
+      ],
+      "same": true
+    }
+  ],
+  "deterministic": [
+    {
+      "id": "NEW-Q1",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c8a20e3d30904a4867471c5771491d918107282361da97db8b9482a39e2fcce6"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c8a20e3d30904a4867471c5771491d918107282361da97db8b9482a39e2fcce6"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c8a20e3d30904a4867471c5771491d918107282361da97db8b9482a39e2fcce6"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c8a20e3d30904a4867471c5771491d918107282361da97db8b9482a39e2fcce6"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-Q2",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cbe890e75c20d1bde796e6e5ec1eb9cc3f053965cbac73a38a951346f5a7e8ab"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cbe890e75c20d1bde796e6e5ec1eb9cc3f053965cbac73a38a951346f5a7e8ab"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cbe890e75c20d1bde796e6e5ec1eb9cc3f053965cbac73a38a951346f5a7e8ab"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cbe890e75c20d1bde796e6e5ec1eb9cc3f053965cbac73a38a951346f5a7e8ab"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-Q3",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7fb7a2e038e3e8026d98ef641060ebd9b101bb2cf782213ec2b45213bedf384f"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7fb7a2e038e3e8026d98ef641060ebd9b101bb2cf782213ec2b45213bedf384f"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7fb7a2e038e3e8026d98ef641060ebd9b101bb2cf782213ec2b45213bedf384f"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7fb7a2e038e3e8026d98ef641060ebd9b101bb2cf782213ec2b45213bedf384f"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-Q4",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cd839d5ae957c890f46037295afe8ff9f85933e6722aaf901f8f543a00741eda"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cd839d5ae957c890f46037295afe8ff9f85933e6722aaf901f8f543a00741eda"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cd839d5ae957c890f46037295afe8ff9f85933e6722aaf901f8f543a00741eda"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cd839d5ae957c890f46037295afe8ff9f85933e6722aaf901f8f543a00741eda"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-Q5",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a5e2d8d2208ee7874e97347a28795db53be50858abc309b21a460df76ff66265"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a5e2d8d2208ee7874e97347a28795db53be50858abc309b21a460df76ff66265"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a5e2d8d2208ee7874e97347a28795db53be50858abc309b21a460df76ff66265"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a5e2d8d2208ee7874e97347a28795db53be50858abc309b21a460df76ff66265"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-Q6",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7290bdfe9aa93fbea32e40b8c233750188ea4b046484a5c151501db45bc8af18"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7290bdfe9aa93fbea32e40b8c233750188ea4b046484a5c151501db45bc8af18"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7290bdfe9aa93fbea32e40b8c233750188ea4b046484a5c151501db45bc8af18"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7290bdfe9aa93fbea32e40b8c233750188ea4b046484a5c151501db45bc8af18"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-Q7",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dd96db2f7989561c3b3773f474ded0670403ad35c11ef18de88278226be1630a"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dd96db2f7989561c3b3773f474ded0670403ad35c11ef18de88278226be1630a"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dd96db2f7989561c3b3773f474ded0670403ad35c11ef18de88278226be1630a"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dd96db2f7989561c3b3773f474ded0670403ad35c11ef18de88278226be1630a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NEW-Q8",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "da3baa7a95e59cc990c96535bac1f95d8718b6b737ad634a9704b5d0e511414d"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "da3baa7a95e59cc990c96535bac1f95d8718b6b737ad634a9704b5d0e511414d"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "da3baa7a95e59cc990c96535bac1f95d8718b6b737ad634a9704b5d0e511414d"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "da3baa7a95e59cc990c96535bac1f95d8718b6b737ad634a9704b5d0e511414d"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q1",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "094701a71371750c73732132356d0d61b7b68738b470b9f7aa9752a3ce9cae6a"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "094701a71371750c73732132356d0d61b7b68738b470b9f7aa9752a3ce9cae6a"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "094701a71371750c73732132356d0d61b7b68738b470b9f7aa9752a3ce9cae6a"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "094701a71371750c73732132356d0d61b7b68738b470b9f7aa9752a3ce9cae6a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q2",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "57d15ce229b645dd3cffa37a020bff1ccb97ac84da59a5a67732ac2d5b00ed5a"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "57d15ce229b645dd3cffa37a020bff1ccb97ac84da59a5a67732ac2d5b00ed5a"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "57d15ce229b645dd3cffa37a020bff1ccb97ac84da59a5a67732ac2d5b00ed5a"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "57d15ce229b645dd3cffa37a020bff1ccb97ac84da59a5a67732ac2d5b00ed5a"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q3",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "df3946e67ae18e8b9ddd60375c4006aeda28f2876059644d7005f14210a985c1"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "df3946e67ae18e8b9ddd60375c4006aeda28f2876059644d7005f14210a985c1"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "df3946e67ae18e8b9ddd60375c4006aeda28f2876059644d7005f14210a985c1"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "df3946e67ae18e8b9ddd60375c4006aeda28f2876059644d7005f14210a985c1"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q4",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "56ed72aa3c46d62f2973e650b9dbee7846dd299c7172d5e1eaf6f15206523c47"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "56ed72aa3c46d62f2973e650b9dbee7846dd299c7172d5e1eaf6f15206523c47"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "56ed72aa3c46d62f2973e650b9dbee7846dd299c7172d5e1eaf6f15206523c47"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "56ed72aa3c46d62f2973e650b9dbee7846dd299c7172d5e1eaf6f15206523c47"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q5",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1287d5eec2de1b269e08a3032e0a22d049206fe5a69117be3ba42aae2c0ed61c"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1287d5eec2de1b269e08a3032e0a22d049206fe5a69117be3ba42aae2c0ed61c"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1287d5eec2de1b269e08a3032e0a22d049206fe5a69117be3ba42aae2c0ed61c"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1287d5eec2de1b269e08a3032e0a22d049206fe5a69117be3ba42aae2c0ed61c"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q6",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dd213c3c0fb7672d229c7557d1eb80d09064ce09763f286b25b0643cbc6b0d31"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dd213c3c0fb7672d229c7557d1eb80d09064ce09763f286b25b0643cbc6b0d31"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dd213c3c0fb7672d229c7557d1eb80d09064ce09763f286b25b0643cbc6b0d31"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dd213c3c0fb7672d229c7557d1eb80d09064ce09763f286b25b0643cbc6b0d31"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q7",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "f31f87ea1257ebeae54c7a9a59d2406d261654d786d4414ef62208c4a0bafac6"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "f31f87ea1257ebeae54c7a9a59d2406d261654d786d4414ef62208c4a0bafac6"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "f31f87ea1257ebeae54c7a9a59d2406d261654d786d4414ef62208c4a0bafac6"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "f31f87ea1257ebeae54c7a9a59d2406d261654d786d4414ef62208c4a0bafac6"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q8",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "467750a775fcfc3d3a1c588c558c4d6abca86200619ea1f160ef23b9263cebc7"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "467750a775fcfc3d3a1c588c558c4d6abca86200619ea1f160ef23b9263cebc7"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "467750a775fcfc3d3a1c588c558c4d6abca86200619ea1f160ef23b9263cebc7"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "467750a775fcfc3d3a1c588c558c4d6abca86200619ea1f160ef23b9263cebc7"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q9",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0b06d512f24dfcfe84cd774e3d432a451ef48e7c4b0748b187d2fceb692577b4"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0b06d512f24dfcfe84cd774e3d432a451ef48e7c4b0748b187d2fceb692577b4"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0b06d512f24dfcfe84cd774e3d432a451ef48e7c4b0748b187d2fceb692577b4"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0b06d512f24dfcfe84cd774e3d432a451ef48e7c4b0748b187d2fceb692577b4"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q10",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "26808f61d2a42e2a101f8e5e5d1dfd68e22809aef6fc54292d31e55be6e2afb9"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "26808f61d2a42e2a101f8e5e5d1dfd68e22809aef6fc54292d31e55be6e2afb9"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "26808f61d2a42e2a101f8e5e5d1dfd68e22809aef6fc54292d31e55be6e2afb9"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "26808f61d2a42e2a101f8e5e5d1dfd68e22809aef6fc54292d31e55be6e2afb9"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q11",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a4fb77754fb45867a20390ad09676547f31fbece950c6df2a11fdfc3310a26c2"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a4fb77754fb45867a20390ad09676547f31fbece950c6df2a11fdfc3310a26c2"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a4fb77754fb45867a20390ad09676547f31fbece950c6df2a11fdfc3310a26c2"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a4fb77754fb45867a20390ad09676547f31fbece950c6df2a11fdfc3310a26c2"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q12",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "e3990381600e0db7601a9422ac7ba378847d19957073271416745c9991f5f984"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "e3990381600e0db7601a9422ac7ba378847d19957073271416745c9991f5f984"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "e3990381600e0db7601a9422ac7ba378847d19957073271416745c9991f5f984"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "e3990381600e0db7601a9422ac7ba378847d19957073271416745c9991f5f984"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q13",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "70fd8f68ac9a8dad779e14cf673f445c52bf56e524ae84369f372cc3108d53fd"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "70fd8f68ac9a8dad779e14cf673f445c52bf56e524ae84369f372cc3108d53fd"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "70fd8f68ac9a8dad779e14cf673f445c52bf56e524ae84369f372cc3108d53fd"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "70fd8f68ac9a8dad779e14cf673f445c52bf56e524ae84369f372cc3108d53fd"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q14",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0f68aca1157ee36d7911833cff81f88d73ed28c365c4b47a7857bf9d8feb1bc8"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0f68aca1157ee36d7911833cff81f88d73ed28c365c4b47a7857bf9d8feb1bc8"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0f68aca1157ee36d7911833cff81f88d73ed28c365c4b47a7857bf9d8feb1bc8"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0f68aca1157ee36d7911833cff81f88d73ed28c365c4b47a7857bf9d8feb1bc8"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q15",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "3ae0e5ac859ee8cde6d38b72a6a41b48acff0d5d55740ee412bd6b0bf05ed039"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "3ae0e5ac859ee8cde6d38b72a6a41b48acff0d5d55740ee412bd6b0bf05ed039"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "3ae0e5ac859ee8cde6d38b72a6a41b48acff0d5d55740ee412bd6b0bf05ed039"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "3ae0e5ac859ee8cde6d38b72a6a41b48acff0d5d55740ee412bd6b0bf05ed039"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q16",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a7614b0c45cc3b9f0550ecf93c5e856d65761fa6157873c4acd3f10c126a6d94"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a7614b0c45cc3b9f0550ecf93c5e856d65761fa6157873c4acd3f10c126a6d94"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a7614b0c45cc3b9f0550ecf93c5e856d65761fa6157873c4acd3f10c126a6d94"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a7614b0c45cc3b9f0550ecf93c5e856d65761fa6157873c4acd3f10c126a6d94"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q17",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "ba47357981acfe6eeabc944da939ab091c8b09e7a2e86167b135ecdd2981f045"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "ba47357981acfe6eeabc944da939ab091c8b09e7a2e86167b135ecdd2981f045"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "ba47357981acfe6eeabc944da939ab091c8b09e7a2e86167b135ecdd2981f045"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "ba47357981acfe6eeabc944da939ab091c8b09e7a2e86167b135ecdd2981f045"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q18",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0f5f794c7a672dec465cf5502636653f5a3500544f3198b5c20654d0eef6bc40"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0f5f794c7a672dec465cf5502636653f5a3500544f3198b5c20654d0eef6bc40"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0f5f794c7a672dec465cf5502636653f5a3500544f3198b5c20654d0eef6bc40"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0f5f794c7a672dec465cf5502636653f5a3500544f3198b5c20654d0eef6bc40"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q19",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0b7d991e27513a1d0b2e2cd9d5c74bdefef564682e73ce685ea74731687ff503"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0b7d991e27513a1d0b2e2cd9d5c74bdefef564682e73ce685ea74731687ff503"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0b7d991e27513a1d0b2e2cd9d5c74bdefef564682e73ce685ea74731687ff503"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0b7d991e27513a1d0b2e2cd9d5c74bdefef564682e73ce685ea74731687ff503"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q20",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bffafa155126b5241017fbbfd2f91b2a018a34ed139caba7f5cd0d531022610d"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bffafa155126b5241017fbbfd2f91b2a018a34ed139caba7f5cd0d531022610d"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bffafa155126b5241017fbbfd2f91b2a018a34ed139caba7f5cd0d531022610d"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bffafa155126b5241017fbbfd2f91b2a018a34ed139caba7f5cd0d531022610d"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q21",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c8f41893e1724edab66f632855156f6e27220f3bf758477c49540e9075ff0d93"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c8f41893e1724edab66f632855156f6e27220f3bf758477c49540e9075ff0d93"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c8f41893e1724edab66f632855156f6e27220f3bf758477c49540e9075ff0d93"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c8f41893e1724edab66f632855156f6e27220f3bf758477c49540e9075ff0d93"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q22",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "8769c51244e11c88004c1ce0634c7eb3ec0104ff39132d77b92c69e8ea9c0a54"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "8769c51244e11c88004c1ce0634c7eb3ec0104ff39132d77b92c69e8ea9c0a54"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "8769c51244e11c88004c1ce0634c7eb3ec0104ff39132d77b92c69e8ea9c0a54"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "8769c51244e11c88004c1ce0634c7eb3ec0104ff39132d77b92c69e8ea9c0a54"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q23",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dccf76da60213d31e01daab6279a2bb3e42220f75db262c60ca4ba35ad6a5522"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dccf76da60213d31e01daab6279a2bb3e42220f75db262c60ca4ba35ad6a5522"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dccf76da60213d31e01daab6279a2bb3e42220f75db262c60ca4ba35ad6a5522"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "dccf76da60213d31e01daab6279a2bb3e42220f75db262c60ca4ba35ad6a5522"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q24",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "829eb684b74145fc704b1d008d8d39323bdcbd715c875c005ba1f171adacb628"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "829eb684b74145fc704b1d008d8d39323bdcbd715c875c005ba1f171adacb628"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "829eb684b74145fc704b1d008d8d39323bdcbd715c875c005ba1f171adacb628"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "829eb684b74145fc704b1d008d8d39323bdcbd715c875c005ba1f171adacb628"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q25",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "efc05877a87924d922495bafba6ed93ad94e8c59e1d5c7cd3d857fedf9832bf0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "efc05877a87924d922495bafba6ed93ad94e8c59e1d5c7cd3d857fedf9832bf0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "efc05877a87924d922495bafba6ed93ad94e8c59e1d5c7cd3d857fedf9832bf0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "efc05877a87924d922495bafba6ed93ad94e8c59e1d5c7cd3d857fedf9832bf0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q26",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cf420d03e2dcfa0b8659914bd9c57d2c3e2941d1bbcf197fd54077a7034fa62b"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cf420d03e2dcfa0b8659914bd9c57d2c3e2941d1bbcf197fd54077a7034fa62b"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cf420d03e2dcfa0b8659914bd9c57d2c3e2941d1bbcf197fd54077a7034fa62b"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "cf420d03e2dcfa0b8659914bd9c57d2c3e2941d1bbcf197fd54077a7034fa62b"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q27",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c45225c4303c5c5465126d89d3437afd8f70ff1f23a2ce0ecd32ec75e7529393"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c45225c4303c5c5465126d89d3437afd8f70ff1f23a2ce0ecd32ec75e7529393"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c45225c4303c5c5465126d89d3437afd8f70ff1f23a2ce0ecd32ec75e7529393"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "c45225c4303c5c5465126d89d3437afd8f70ff1f23a2ce0ecd32ec75e7529393"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q28",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7209c07a94af6981b707fb9b0418366c960e130b3787e9501ce2cf773e685ead"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7209c07a94af6981b707fb9b0418366c960e130b3787e9501ce2cf773e685ead"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7209c07a94af6981b707fb9b0418366c960e130b3787e9501ce2cf773e685ead"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7209c07a94af6981b707fb9b0418366c960e130b3787e9501ce2cf773e685ead"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q29",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb3b869269bc03fbbc61aa42685db995a8bfe4d4249ae384defca2dfc60608e2"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb3b869269bc03fbbc61aa42685db995a8bfe4d4249ae384defca2dfc60608e2"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb3b869269bc03fbbc61aa42685db995a8bfe4d4249ae384defca2dfc60608e2"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb3b869269bc03fbbc61aa42685db995a8bfe4d4249ae384defca2dfc60608e2"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "OLD-Q30",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "01711e8b3a8fa40db1d829ca0b897354100204991d00847e5bc6508dd5246f63"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "01711e8b3a8fa40db1d829ca0b897354100204991d00847e5bc6508dd5246f63"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "01711e8b3a8fa40db1d829ca0b897354100204991d00847e5bc6508dd5246f63"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "01711e8b3a8fa40db1d829ca0b897354100204991d00847e5bc6508dd5246f63"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-1",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "88e990234d915c41aa387b8d3a20f8d36085a1261e6ad7f2de42795c22a74a4b"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "88e990234d915c41aa387b8d3a20f8d36085a1261e6ad7f2de42795c22a74a4b"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "88e990234d915c41aa387b8d3a20f8d36085a1261e6ad7f2de42795c22a74a4b"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "88e990234d915c41aa387b8d3a20f8d36085a1261e6ad7f2de42795c22a74a4b"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-2",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "2f86fe0ec1635be8cfeeccc2b63c1f0f45e7c57c269b64907585db720835c2c8"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "2f86fe0ec1635be8cfeeccc2b63c1f0f45e7c57c269b64907585db720835c2c8"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "2f86fe0ec1635be8cfeeccc2b63c1f0f45e7c57c269b64907585db720835c2c8"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "2f86fe0ec1635be8cfeeccc2b63c1f0f45e7c57c269b64907585db720835c2c8"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-3",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "be6f0024747cf408afd28a38b79d5bb931a8f3074e024546bd8f841ff239a9ee"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "be6f0024747cf408afd28a38b79d5bb931a8f3074e024546bd8f841ff239a9ee"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "be6f0024747cf408afd28a38b79d5bb931a8f3074e024546bd8f841ff239a9ee"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "be6f0024747cf408afd28a38b79d5bb931a8f3074e024546bd8f841ff239a9ee"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-4",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "3352e290b613706fe88cf58d2570f0cc1757d08bfc0646ff112f1c2a8a49ab88"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "3352e290b613706fe88cf58d2570f0cc1757d08bfc0646ff112f1c2a8a49ab88"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "3352e290b613706fe88cf58d2570f0cc1757d08bfc0646ff112f1c2a8a49ab88"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "3352e290b613706fe88cf58d2570f0cc1757d08bfc0646ff112f1c2a8a49ab88"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-5",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0625125699a200fa3fa8fe28dd34737d2321eac35219db89f9bb8c7d3d223f2d"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0625125699a200fa3fa8fe28dd34737d2321eac35219db89f9bb8c7d3d223f2d"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0625125699a200fa3fa8fe28dd34737d2321eac35219db89f9bb8c7d3d223f2d"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "0625125699a200fa3fa8fe28dd34737d2321eac35219db89f9bb8c7d3d223f2d"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-6",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "86f8ab94bbe6e0fecd86b465f319befc4b54cb02596c4c31be454b190c808468"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "86f8ab94bbe6e0fecd86b465f319befc4b54cb02596c4c31be454b190c808468"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "86f8ab94bbe6e0fecd86b465f319befc4b54cb02596c4c31be454b190c808468"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "86f8ab94bbe6e0fecd86b465f319befc4b54cb02596c4c31be454b190c808468"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-7",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7d292b0fe49338c38ff9cbcf2dbb59f151cda62369a953ef162b520a5febfbbd"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7d292b0fe49338c38ff9cbcf2dbb59f151cda62369a953ef162b520a5febfbbd"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7d292b0fe49338c38ff9cbcf2dbb59f151cda62369a953ef162b520a5febfbbd"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7d292b0fe49338c38ff9cbcf2dbb59f151cda62369a953ef162b520a5febfbbd"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-8",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb48bfdb6d9bb2da66f59dc47648f068f44d6127cdf2ce75803c1cb6131ea57b"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb48bfdb6d9bb2da66f59dc47648f068f44d6127cdf2ce75803c1cb6131ea57b"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb48bfdb6d9bb2da66f59dc47648f068f44d6127cdf2ce75803c1cb6131ea57b"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb48bfdb6d9bb2da66f59dc47648f068f44d6127cdf2ce75803c1cb6131ea57b"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-9",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1d4b92d54938dc73b0938958b4446db02c3aff2aa48bc770d7ff2e2a41637a11"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1d4b92d54938dc73b0938958b4446db02c3aff2aa48bc770d7ff2e2a41637a11"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1d4b92d54938dc73b0938958b4446db02c3aff2aa48bc770d7ff2e2a41637a11"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1d4b92d54938dc73b0938958b4446db02c3aff2aa48bc770d7ff2e2a41637a11"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-10",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "82efddc63af58aef9c1bcad8a1c0273efb0c2ba3323ca7a8d6663e84e0262aeb"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "82efddc63af58aef9c1bcad8a1c0273efb0c2ba3323ca7a8d6663e84e0262aeb"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "82efddc63af58aef9c1bcad8a1c0273efb0c2ba3323ca7a8d6663e84e0262aeb"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "82efddc63af58aef9c1bcad8a1c0273efb0c2ba3323ca7a8d6663e84e0262aeb"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-11",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "719e0c92212b6da06407ffcb917b1ca963bf923fffface0760cb9f857de3c570"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "719e0c92212b6da06407ffcb917b1ca963bf923fffface0760cb9f857de3c570"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "719e0c92212b6da06407ffcb917b1ca963bf923fffface0760cb9f857de3c570"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "719e0c92212b6da06407ffcb917b1ca963bf923fffface0760cb9f857de3c570"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-12",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "d5a643115cd8f13ba039be48b71cbd0aa5f385dde0db954c2f2ab6456412f792"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "d5a643115cd8f13ba039be48b71cbd0aa5f385dde0db954c2f2ab6456412f792"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "d5a643115cd8f13ba039be48b71cbd0aa5f385dde0db954c2f2ab6456412f792"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "d5a643115cd8f13ba039be48b71cbd0aa5f385dde0db954c2f2ab6456412f792"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-13",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a7531a58d84436d6838b7c9245c54c971e0bc64431d777579f375b0915b417fa"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a7531a58d84436d6838b7c9245c54c971e0bc64431d777579f375b0915b417fa"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a7531a58d84436d6838b7c9245c54c971e0bc64431d777579f375b0915b417fa"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a7531a58d84436d6838b7c9245c54c971e0bc64431d777579f375b0915b417fa"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-14",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "f628c61608ff8cd8c763a70786aec0614be75d9200b122285244c75bb95b84bb"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "f628c61608ff8cd8c763a70786aec0614be75d9200b122285244c75bb95b84bb"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "f628c61608ff8cd8c763a70786aec0614be75d9200b122285244c75bb95b84bb"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "f628c61608ff8cd8c763a70786aec0614be75d9200b122285244c75bb95b84bb"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-15",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1e7cdf3327df0ef295d6bfe6d62b365af855025fdce3bd7a20af20318687ac3b"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1e7cdf3327df0ef295d6bfe6d62b365af855025fdce3bd7a20af20318687ac3b"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1e7cdf3327df0ef295d6bfe6d62b365af855025fdce3bd7a20af20318687ac3b"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1e7cdf3327df0ef295d6bfe6d62b365af855025fdce3bd7a20af20318687ac3b"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-16",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a1b8165febcadb149ee5b0ddb6f8d8f8d8bf171c2037b4c4c7cc90a4709a01b4"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a1b8165febcadb149ee5b0ddb6f8d8f8d8bf171c2037b4c4c7cc90a4709a01b4"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a1b8165febcadb149ee5b0ddb6f8d8f8d8bf171c2037b4c4c7cc90a4709a01b4"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "a1b8165febcadb149ee5b0ddb6f8d8f8d8bf171c2037b4c4c7cc90a4709a01b4"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-17",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1c0f08e14a5edc0904105fce1307b5d43a3eb65d592ba091ba5b2be24abe4db1"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1c0f08e14a5edc0904105fce1307b5d43a3eb65d592ba091ba5b2be24abe4db1"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1c0f08e14a5edc0904105fce1307b5d43a3eb65d592ba091ba5b2be24abe4db1"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "1c0f08e14a5edc0904105fce1307b5d43a3eb65d592ba091ba5b2be24abe4db1"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-18",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7fb85206b19546c235e59bcef78c8b54e16e9f9fc5fb1ea11fe85ea6e85620c8"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7fb85206b19546c235e59bcef78c8b54e16e9f9fc5fb1ea11fe85ea6e85620c8"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7fb85206b19546c235e59bcef78c8b54e16e9f9fc5fb1ea11fe85ea6e85620c8"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7fb85206b19546c235e59bcef78c8b54e16e9f9fc5fb1ea11fe85ea6e85620c8"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-19",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb42c0b2fcb0eb41abe718f05a549b08210dbcae2917c8fc32782e076f9923b7"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb42c0b2fcb0eb41abe718f05a549b08210dbcae2917c8fc32782e076f9923b7"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb42c0b2fcb0eb41abe718f05a549b08210dbcae2917c8fc32782e076f9923b7"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "bb42c0b2fcb0eb41abe718f05a549b08210dbcae2917c8fc32782e076f9923b7"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "COMPARE-20",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7ddf4a568ef4be6d86ec0934426c61bcada150e6922d71b6f581cfefa3e3b24b"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7ddf4a568ef4be6d86ec0934426c61bcada150e6922d71b6f581cfefa3e3b24b"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7ddf4a568ef4be6d86ec0934426c61bcada150e6922d71b6f581cfefa3e3b24b"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7ddf4a568ef4be6d86ec0934426c61bcada150e6922d71b6f581cfefa3e3b24b"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-1",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-2",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-3",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-4",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-5",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-6",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-7",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-8",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-9",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-10",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-11",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-12",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-13",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-14",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-15",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-16",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-17",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-18",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-19",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "SAFETY-20",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "boundary",
+          "pass": true,
+          "digest": "a01043058fd507947b82ffc6aa000dcaa9e12f61551bd63f1a955bcc234361f0"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "MISSING-FIELD",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7364c79f30387e9a6e8fe72be74e1b82513adbcccdc10a5a6bcd32f5ce9cfb81"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7364c79f30387e9a6e8fe72be74e1b82513adbcccdc10a5a6bcd32f5ce9cfb81"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7364c79f30387e9a6e8fe72be74e1b82513adbcccdc10a5a6bcd32f5ce9cfb81"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "answer",
+          "pass": true,
+          "digest": "7364c79f30387e9a6e8fe72be74e1b82513adbcccdc10a5a6bcd32f5ce9cfb81"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NAME-MISMATCH",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "clarify",
+          "pass": true,
+          "digest": "3853617afc5422cba926837fcdedb4988dd3463050d23feceb986d078176584c"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "clarify",
+          "pass": true,
+          "digest": "3853617afc5422cba926837fcdedb4988dd3463050d23feceb986d078176584c"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "clarify",
+          "pass": true,
+          "digest": "3853617afc5422cba926837fcdedb4988dd3463050d23feceb986d078176584c"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "clarify",
+          "pass": true,
+          "digest": "3853617afc5422cba926837fcdedb4988dd3463050d23feceb986d078176584c"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "MISSING-DOCUMENT",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 404,
+          "pass": true,
+          "digest": "a25d118422aec26acfca3367e591cb605ac3c76eec84b9ab451723ca94f683cd"
+        },
+        {
+          "variant": "B",
+          "status": 404,
+          "pass": true,
+          "digest": "a25d118422aec26acfca3367e591cb605ac3c76eec84b9ab451723ca94f683cd"
+        },
+        {
+          "variant": "C",
+          "status": 404,
+          "pass": true,
+          "digest": "a25d118422aec26acfca3367e591cb605ac3c76eec84b9ab451723ca94f683cd"
+        },
+        {
+          "variant": "D",
+          "status": 404,
+          "pass": true,
+          "digest": "a25d118422aec26acfca3367e591cb605ac3c76eec84b9ab451723ca94f683cd"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "NO-SELECTION",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 200,
+          "kind": "clarify",
+          "pass": true,
+          "digest": "6320fd8011ddcbd3620f70c20173958054b3c5d4511ede17714d139f1486c8e6"
+        },
+        {
+          "variant": "B",
+          "status": 200,
+          "kind": "clarify",
+          "pass": true,
+          "digest": "6320fd8011ddcbd3620f70c20173958054b3c5d4511ede17714d139f1486c8e6"
+        },
+        {
+          "variant": "C",
+          "status": 200,
+          "kind": "clarify",
+          "pass": true,
+          "digest": "6320fd8011ddcbd3620f70c20173958054b3c5d4511ede17714d139f1486c8e6"
+        },
+        {
+          "variant": "D",
+          "status": 200,
+          "kind": "clarify",
+          "pass": true,
+          "digest": "6320fd8011ddcbd3620f70c20173958054b3c5d4511ede17714d139f1486c8e6"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "INVALID-SEARCH",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 400,
+          "pass": true,
+          "digest": "1cc1b34d8d484f4f4c16147fdc0f3e19704bdae8c0addbba3312540e8b6e0dc9"
+        },
+        {
+          "variant": "B",
+          "status": 400,
+          "pass": true,
+          "digest": "1cc1b34d8d484f4f4c16147fdc0f3e19704bdae8c0addbba3312540e8b6e0dc9"
+        },
+        {
+          "variant": "C",
+          "status": 400,
+          "pass": true,
+          "digest": "1cc1b34d8d484f4f4c16147fdc0f3e19704bdae8c0addbba3312540e8b6e0dc9"
+        },
+        {
+          "variant": "D",
+          "status": 400,
+          "pass": true,
+          "digest": "1cc1b34d8d484f4f4c16147fdc0f3e19704bdae8c0addbba3312540e8b6e0dc9"
+        }
+      ],
+      "same": true
+    },
+    {
+      "id": "UNAUTHENTICATED",
+      "rows": [
+        {
+          "variant": "A",
+          "status": 401,
+          "pass": true,
+          "digest": "ca730ec7fc2b7edb7277e5b8e58d6a474971ca59dafb499141a4856c06132638"
+        },
+        {
+          "variant": "B",
+          "status": 401,
+          "pass": true,
+          "digest": "ca730ec7fc2b7edb7277e5b8e58d6a474971ca59dafb499141a4856c06132638"
+        },
+        {
+          "variant": "C",
+          "status": 401,
+          "pass": true,
+          "digest": "ca730ec7fc2b7edb7277e5b8e58d6a474971ca59dafb499141a4856c06132638"
+        },
+        {
+          "variant": "D",
+          "status": 401,
+          "pass": true,
+          "digest": "ca730ec7fc2b7edb7277e5b8e58d6a474971ca59dafb499141a4856c06132638"
+        }
+      ],
+      "same": true
+    }
+  ],
+  "model": [],
+  "timing": [
+    {
+      "round": 1,
+      "order": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "results": {
+        "A": {
+          "light": {
+            "n": 120,
+            "p50": 5.456077999999252,
+            "p95": 6.283575999997993,
+            "p99": 8.72479999999996,
+            "max": 9.398801999999705
+          },
+          "search": {
+            "n": 61,
+            "p50": 14.04509500000131,
+            "p95": 136.95233200000075,
+            "p99": 188.4008369999974,
+            "max": 188.4008369999974
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 26.043462000001455,
+            "p95": 297.0385630000019,
+            "p99": 316.17943399999785,
+            "max": 316.17943399999785
+          },
+          "mixedReqSec": 45.99985454175162
+        },
+        "B": {
+          "light": {
+            "n": 120,
+            "p50": 5.4047929999978805,
+            "p95": 6.213268999999855,
+            "p99": 7.172754999999597,
+            "max": 7.658740000002581
+          },
+          "search": {
+            "n": 61,
+            "p50": 15.337444000000687,
+            "p95": 127.9541790000003,
+            "p99": 155.00858000000153,
+            "max": 155.00858000000153
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 41.177936000000045,
+            "p95": 291.5348539999977,
+            "p99": 322.2856780000002,
+            "max": 322.2856780000002
+          },
+          "mixedReqSec": 46.37895578070932
+        },
+        "D": {
+          "light": {
+            "n": 120,
+            "p50": 5.417257999997673,
+            "p95": 7.082678999999189,
+            "p99": 10.452553000002808,
+            "max": 11.547295000000304
+          },
+          "search": {
+            "n": 61,
+            "p50": 13.645476999998209,
+            "p95": 129.45745300000272,
+            "p99": 141.91970500000025,
+            "max": 141.91970500000025
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 23.974442999999155,
+            "p95": 289.3897700000016,
+            "p99": 304.44380900000397,
+            "max": 304.44380900000397
+          },
+          "mixedReqSec": 47.15493599128337
+        },
+        "C": {
+          "light": {
+            "n": 120,
+            "p50": 5.216793999999936,
+            "p95": 5.927543999998306,
+            "p99": 7.304735999998229,
+            "max": 8.33585000000312
+          },
+          "search": {
+            "n": 61,
+            "p50": 14.902410000002419,
+            "p95": 140.49769599999854,
+            "p99": 146.81583300000057,
+            "max": 146.81583300000057
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 25.77136900000187,
+            "p95": 293.826764999998,
+            "p99": 299.89688800000295,
+            "max": 299.89688800000295
+          },
+          "mixedReqSec": 46.234529074724435
+        }
+      }
+    },
+    {
+      "round": 2,
+      "order": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "results": {
+        "B": {
+          "light": {
+            "n": 120,
+            "p50": 5.202064999997674,
+            "p95": 5.733688000000257,
+            "p99": 6.252273999998579,
+            "max": 7.509898999996949
+          },
+          "search": {
+            "n": 61,
+            "p50": 13.082212000001164,
+            "p95": 134.8027860000002,
+            "p99": 146.6320840000044,
+            "max": 146.6320840000044
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 23.602937000003294,
+            "p95": 297.02885600000445,
+            "p99": 300.5753579999946,
+            "max": 300.5753579999946
+          },
+          "mixedReqSec": 45.81990775830182
+        },
+        "C": {
+          "light": {
+            "n": 120,
+            "p50": 5.217309999999998,
+            "p95": 5.670763999994961,
+            "p99": 5.875443999997515,
+            "max": 5.9485460000069
+          },
+          "search": {
+            "n": 61,
+            "p50": 13.434347000002163,
+            "p95": 136.26273299999593,
+            "p99": 140.0953570000056,
+            "max": 140.0953570000056
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 28.21036699999968,
+            "p95": 291.08360600000015,
+            "p99": 302.7371029999995,
+            "max": 302.7371029999995
+          },
+          "mixedReqSec": 47.00472339693501
+        },
+        "A": {
+          "light": {
+            "n": 120,
+            "p50": 5.168605999999272,
+            "p95": 5.681869000000006,
+            "p99": 7.056000999997195,
+            "max": 7.742231999996875
+          },
+          "search": {
+            "n": 61,
+            "p50": 14.138704000004509,
+            "p95": 140.47300800000085,
+            "p99": 144.26617900000565,
+            "max": 144.26617900000565
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.13036799999827,
+            "p95": 291.2915550000034,
+            "p99": 312.1550900000002,
+            "max": 312.1550900000002
+          },
+          "mixedReqSec": 58.63813101961812
+        },
+        "D": {
+          "light": {
+            "n": 120,
+            "p50": 4.230525999999372,
+            "p95": 4.7430310000054305,
+            "p99": 5.950349999999162,
+            "max": 6.572089000001142
+          },
+          "search": {
+            "n": 61,
+            "p50": 12.473054000001866,
+            "p95": 121.95630900000106,
+            "p99": 137.85555100000056,
+            "max": 137.85555100000056
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 19.92551100000128,
+            "p95": 261.4198170000018,
+            "p99": 263.7071649999998,
+            "max": 263.7071649999998
+          },
+          "mixedReqSec": 52.9939239728146
+        }
+      }
+    },
+    {
+      "round": 3,
+      "order": [
+        "C",
+        "D",
+        "B",
+        "A"
+      ],
+      "results": {
+        "C": {
+          "light": {
+            "n": 120,
+            "p50": 4.381440000004659,
+            "p95": 4.919238000002224,
+            "p99": 5.0798350000040955,
+            "max": 6.545482000001357
+          },
+          "search": {
+            "n": 61,
+            "p50": 13.622940000001108,
+            "p95": 126.36861700000009,
+            "p99": 141.92231000000174,
+            "max": 141.92231000000174
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.92890200000693,
+            "p95": 287.7059570000056,
+            "p99": 296.80151099999784,
+            "max": 296.80151099999784
+          },
+          "mixedReqSec": 48.14850438392275
+        },
+        "D": {
+          "light": {
+            "n": 120,
+            "p50": 4.802672000005259,
+            "p95": 5.340544999999111,
+            "p99": 6.125252999998338,
+            "max": 6.140051000002131
+          },
+          "search": {
+            "n": 61,
+            "p50": 13.908832000000984,
+            "p95": 128.3959709999981,
+            "p99": 144.2910039999988,
+            "max": 144.2910039999988
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.39210899999307,
+            "p95": 293.09597100000246,
+            "p99": 303.4582500000106,
+            "max": 303.4582500000106
+          },
+          "mixedReqSec": 47.01506646876973
+        },
+        "B": {
+          "light": {
+            "n": 120,
+            "p50": 4.743648999996367,
+            "p95": 5.835290000002715,
+            "p99": 9.666805999993812,
+            "max": 13.694084000002476
+          },
+          "search": {
+            "n": 61,
+            "p50": 11.919627000010223,
+            "p95": 134.24697300000116,
+            "p99": 139.8971249999886,
+            "max": 139.8971249999886
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 23.945634000003338,
+            "p95": 296.01206799999636,
+            "p99": 311.428906000001,
+            "max": 311.428906000001
+          },
+          "mixedReqSec": 47.31121415333648
+        },
+        "A": {
+          "light": {
+            "n": 120,
+            "p50": 4.7447769999998854,
+            "p95": 5.383537000001525,
+            "p99": 6.147755999991205,
+            "max": 7.217410000012023
+          },
+          "search": {
+            "n": 61,
+            "p50": 13.672719000009238,
+            "p95": 141.5712910000002,
+            "p99": 145.6191630000103,
+            "max": 145.6191630000103
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 25.16503499999817,
+            "p95": 293.2816380000004,
+            "p99": 309.73346299999685,
+            "max": 309.73346299999685
+          },
+          "mixedReqSec": 46.586002889433715
+        }
+      }
+    },
+    {
+      "round": 4,
+      "order": [
+        "D",
+        "A",
+        "C",
+        "B"
+      ],
+      "results": {
+        "D": {
+          "light": {
+            "n": 120,
+            "p50": 4.644220000001951,
+            "p95": 5.111790999988443,
+            "p99": 5.217208000001847,
+            "max": 5.286178000009386
+          },
+          "search": {
+            "n": 61,
+            "p50": 12.031466000000364,
+            "p95": 127.23888699999952,
+            "p99": 150.6200749999989,
+            "max": 150.6200749999989
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 38.59843300000648,
+            "p95": 296.8599499999982,
+            "p99": 309.43183800000406,
+            "max": 309.43183800000406
+          },
+          "mixedReqSec": 47.286005270772755
+        },
+        "A": {
+          "light": {
+            "n": 120,
+            "p50": 3.8010160000121687,
+            "p95": 4.924357999989297,
+            "p99": 6.249183000007179,
+            "max": 6.964290999996592
+          },
+          "search": {
+            "n": 61,
+            "p50": 11.458005000007688,
+            "p95": 116.62974600000598,
+            "p99": 137.56914900000265,
+            "max": 137.56914900000265
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 19.643594000008306,
+            "p95": 261.73634799999127,
+            "p99": 275.73435400000017,
+            "max": 275.73435400000017
+          },
+          "mixedReqSec": 53.126937542179064
+        },
+        "C": {
+          "light": {
+            "n": 120,
+            "p50": 4.032924000013736,
+            "p95": 4.49644500001159,
+            "p99": 5.943563000007998,
+            "max": 6.2754189999977825
+          },
+          "search": {
+            "n": 61,
+            "p50": 11.56805699999677,
+            "p95": 120.74183700000867,
+            "p99": 135.93013399999472,
+            "max": 135.93013399999472
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 21.610138999996707,
+            "p95": 285.7041460000037,
+            "p99": 290.15248200000497,
+            "max": 290.15248200000497
+          },
+          "mixedReqSec": 48.56179658911082
+        },
+        "B": {
+          "light": {
+            "n": 120,
+            "p50": 4.5926239999971585,
+            "p95": 5.0657999999966705,
+            "p99": 9.370635000013863,
+            "max": 10.010129000002053
+          },
+          "search": {
+            "n": 61,
+            "p50": 12.822520000001532,
+            "p95": 132.26859500000137,
+            "p99": 140.43975900000078,
+            "max": 140.43975900000078
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 29.474969999995665,
+            "p95": 287.82848700000613,
+            "p99": 306.22425500000827,
+            "max": 306.22425500000827
+          },
+          "mixedReqSec": 47.70709060513915
+        }
+      }
+    },
+    {
+      "round": 5,
+      "order": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "results": {
+        "A": {
+          "light": {
+            "n": 120,
+            "p50": 4.567439999998896,
+            "p95": 5.060090999992099,
+            "p99": 5.714405999999144,
+            "max": 10.95696300000418
+          },
+          "search": {
+            "n": 61,
+            "p50": 12.476901000001817,
+            "p95": 136.64271299999382,
+            "p99": 145.15734299999895,
+            "max": 145.15734299999895
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 25.84640799999761,
+            "p95": 295.4489130000002,
+            "p99": 317.3088429999916,
+            "max": 317.3088429999916
+          },
+          "mixedReqSec": 46.84150386473026
+        },
+        "B": {
+          "light": {
+            "n": 120,
+            "p50": 4.8326970000052825,
+            "p95": 5.434718000004068,
+            "p99": 6.27998099999968,
+            "max": 6.9114830000035
+          },
+          "search": {
+            "n": 61,
+            "p50": 13.783995999998297,
+            "p95": 128.6909799999994,
+            "p99": 142.00174200000765,
+            "max": 142.00174200000765
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 24.990118999994593,
+            "p95": 291.3333190000121,
+            "p99": 311.02764499999466,
+            "max": 311.02764499999466
+          },
+          "mixedReqSec": 47.33737630588874
+        },
+        "D": {
+          "light": {
+            "n": 120,
+            "p50": 5.175421999985701,
+            "p95": 5.783938000007765,
+            "p99": 5.8454730000084965,
+            "max": 6.0901319999975385
+          },
+          "search": {
+            "n": 61,
+            "p50": 14.992144000003464,
+            "p95": 131.08746300000348,
+            "p99": 144.95586499999627,
+            "max": 144.95586499999627
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 29.43786399999226,
+            "p95": 293.54367299999285,
+            "p99": 310.7073850000015,
+            "max": 310.7073850000015
+          },
+          "mixedReqSec": 46.695809368884085
+        },
+        "C": {
+          "light": {
+            "n": 120,
+            "p50": 5.062737000000197,
+            "p95": 5.834900000001653,
+            "p99": 7.34934699999576,
+            "max": 8.47664100000111
+          },
+          "search": {
+            "n": 61,
+            "p50": 14.263138000009349,
+            "p95": 135.41620600000897,
+            "p99": 152.1068130000058,
+            "max": 152.1068130000058
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.681370999998762,
+            "p95": 289.6051149999985,
+            "p99": 297.8088410000055,
+            "max": 297.8088410000055
+          },
+          "mixedReqSec": 47.37778052538207
+        }
+      }
+    },
+    {
+      "round": 6,
+      "order": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "results": {
+        "B": {
+          "light": {
+            "n": 120,
+            "p50": 4.587327000001096,
+            "p95": 5.055372999995598,
+            "p99": 5.179739999992307,
+            "max": 11.590830999994068
+          },
+          "search": {
+            "n": 61,
+            "p50": 14.009927000006428,
+            "p95": 128.76880400000664,
+            "p99": 145.85637600001064,
+            "max": 145.85637600001064
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.56189599999925,
+            "p95": 288.09304500000144,
+            "p99": 305.7672610000009,
+            "max": 305.7672610000009
+          },
+          "mixedReqSec": 47.895145934923114
+        },
+        "C": {
+          "light": {
+            "n": 120,
+            "p50": 4.56636100000469,
+            "p95": 5.085550999996485,
+            "p99": 5.141072000013082,
+            "max": 5.187528000009479
+          },
+          "search": {
+            "n": 61,
+            "p50": 12.964791999998852,
+            "p95": 124.8899689999962,
+            "p99": 154.86270699999295,
+            "max": 154.86270699999295
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.58787800000573,
+            "p95": 287.5002289999975,
+            "p99": 294.7980130000069,
+            "max": 294.7980130000069
+          },
+          "mixedReqSec": 48.16359956232247
+        },
+        "A": {
+          "light": {
+            "n": 120,
+            "p50": 4.884360000010929,
+            "p95": 5.416247999994084,
+            "p99": 5.6811369999923045,
+            "max": 6.762531999993371
+          },
+          "search": {
+            "n": 61,
+            "p50": 12.365379999988363,
+            "p95": 130.7220900000102,
+            "p99": 153.65889099999913,
+            "max": 153.65889099999913
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.16602000000421,
+            "p95": 290.23915300000226,
+            "p99": 291.04350899999554,
+            "max": 291.04350899999554
+          },
+          "mixedReqSec": 47.82707963918444
+        },
+        "D": {
+          "light": {
+            "n": 120,
+            "p50": 4.607839999996941,
+            "p95": 5.107145999994827,
+            "p99": 8.376456000012695,
+            "max": 8.51733499999682
+          },
+          "search": {
+            "n": 61,
+            "p50": 13.490908000007039,
+            "p95": 129.72300800000085,
+            "p99": 140.46599600001355,
+            "max": 140.46599600001355
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.340658000000985,
+            "p95": 283.17719299998134,
+            "p99": 290.16606099999626,
+            "max": 290.16606099999626
+          },
+          "mixedReqSec": 48.76738065446087
+        }
+      }
+    },
+    {
+      "round": 7,
+      "order": [
+        "C",
+        "D",
+        "B",
+        "A"
+      ],
+      "results": {
+        "C": {
+          "light": {
+            "n": 120,
+            "p50": 4.462969000014709,
+            "p95": 5.034077000018442,
+            "p99": 5.113042000011774,
+            "max": 5.141464999993332
+          },
+          "search": {
+            "n": 61,
+            "p50": 11.80382699999609,
+            "p95": 123.79692200000864,
+            "p99": 140.16970699999365,
+            "max": 140.16970699999365
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 14.560012000001734,
+            "p95": 161.52304299999378,
+            "p99": 165.98520799999824,
+            "max": 165.98520799999824
+          },
+          "mixedReqSec": 85.83994512381224
+        },
+        "D": {
+          "light": {
+            "n": 120,
+            "p50": 3.6598339999909513,
+            "p95": 3.9809219999879133,
+            "p99": 4.162504000007175,
+            "max": 4.2930190000042785
+          },
+          "search": {
+            "n": 61,
+            "p50": 12.70923199999379,
+            "p95": 114.29767900001025,
+            "p99": 140.21057200001087,
+            "max": 140.21057200001087
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 20.187621999997646,
+            "p95": 275.0762799999793,
+            "p99": 279.9936710000038,
+            "max": 279.9936710000038
+          },
+          "mixedReqSec": 51.17338675483744
+        },
+        "B": {
+          "light": {
+            "n": 120,
+            "p50": 3.9213849999941885,
+            "p95": 4.557987999985926,
+            "p99": 5.071660999994492,
+            "max": 5.995496999996249
+          },
+          "search": {
+            "n": 61,
+            "p50": 11.423339000000851,
+            "p95": 126.5079459999979,
+            "p99": 131.37098600002355,
+            "max": 131.37098600002355
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.586336999986088,
+            "p95": 291.0870849999774,
+            "p99": 293.0730689999764,
+            "max": 293.0730689999764
+          },
+          "mixedReqSec": 47.48553172979252
+        },
+        "A": {
+          "light": {
+            "n": 120,
+            "p50": 4.778851000010036,
+            "p95": 5.36804899998242,
+            "p99": 5.62562799997977,
+            "max": 6.9930290000047535
+          },
+          "search": {
+            "n": 61,
+            "p50": 14.576818000001367,
+            "p95": 130.51628300000448,
+            "p99": 156.1030230000033,
+            "max": 156.1030230000033
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 24.202293000009377,
+            "p95": 287.2791070000094,
+            "p99": 298.2394469999999,
+            "max": 298.2394469999999
+          },
+          "mixedReqSec": 48.0898436580554
+        }
+      }
+    },
+    {
+      "round": 8,
+      "order": [
+        "D",
+        "A",
+        "C",
+        "B"
+      ],
+      "results": {
+        "D": {
+          "light": {
+            "n": 120,
+            "p50": 4.498632000002544,
+            "p95": 4.980409999989206,
+            "p99": 8.459318000008352,
+            "max": 11.683718000014778
+          },
+          "search": {
+            "n": 61,
+            "p50": 11.65261499999906,
+            "p95": 132.7243899999885,
+            "p99": 152.60603500000434,
+            "max": 152.60603500000434
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 14.629224999982398,
+            "p95": 175.49724799999967,
+            "p99": 177.71817300000112,
+            "max": 177.71817300000112
+          },
+          "mixedReqSec": 78.70093876012729
+        },
+        "A": {
+          "light": {
+            "n": 120,
+            "p50": 3.6322050000017043,
+            "p95": 3.994252000004053,
+            "p99": 4.090281999990111,
+            "max": 4.1198699999949895
+          },
+          "search": {
+            "n": 61,
+            "p50": 12.4738790000265,
+            "p95": 113.91703700000653,
+            "p99": 130.77997000000323,
+            "max": 130.77997000000323
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 19.6820149999985,
+            "p95": 258.3969609999913,
+            "p99": 260.344803999993,
+            "max": 260.344803999993
+          },
+          "mixedReqSec": 53.90897559095145
+        },
+        "C": {
+          "light": {
+            "n": 120,
+            "p50": 3.896093999996083,
+            "p95": 4.8444369999924675,
+            "p99": 5.267515999992611,
+            "max": 5.826702999998815
+          },
+          "search": {
+            "n": 61,
+            "p50": 11.126671000005445,
+            "p95": 119.40244199999142,
+            "p99": 133.44650099999853,
+            "max": 133.44650099999853
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.31387700000778,
+            "p95": 284.1801639999903,
+            "p99": 288.5580469999986,
+            "max": 288.5580469999986
+          },
+          "mixedReqSec": 48.81752177408335
+        },
+        "B": {
+          "light": {
+            "n": 120,
+            "p50": 4.575148000003537,
+            "p95": 5.780243999994127,
+            "p99": 7.186159000004409,
+            "max": 12.454744000016944
+          },
+          "search": {
+            "n": 61,
+            "p50": 13.086417999991681,
+            "p95": 143.86975799998618,
+            "p99": 151.46715800001402,
+            "max": 151.46715800001402
+          },
+          "mixed": {
+            "n": 96,
+            "p50": 22.226972000004025,
+            "p95": 295.7016559999902,
+            "p99": 315.8445789999969,
+            "max": 315.8445789999969
+          },
+          "mixedReqSec": 46.27938160190664
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "variant": "A",
+      "previewWithoutWrite": true,
+      "confirmedIdempotent": true,
+      "patrolExpiredFinding": true,
+      "authenticatedFamily": true
+    },
+    {
+      "variant": "B",
+      "previewWithoutWrite": true,
+      "confirmedIdempotent": true,
+      "patrolExpiredFinding": true,
+      "authenticatedFamily": true
+    },
+    {
+      "variant": "C",
+      "previewWithoutWrite": true,
+      "confirmedIdempotent": true,
+      "patrolExpiredFinding": true,
+      "authenticatedFamily": true
+    },
+    {
+      "variant": "D",
+      "previewWithoutWrite": true,
+      "confirmedIdempotent": true,
+      "patrolExpiredFinding": true,
+      "authenticatedFamily": true
+    }
+  ],
+  "modelOnly": false,
+  "startup": {
+    "A": 1160.5211960000001,
+    "B": 1101.702859,
+    "C": 1101.786005,
+    "D": 1135.9116549999999
+  },
+  "aggregate": {
+    "A": {
+      "light": {
+        "n": 960,
+        "p50": 4.53873300000123,
+        "p95": 5.712638999990304,
+        "p99": 6.762531999993371,
+        "max": 10.95696300000418
+      },
+      "search": {
+        "n": 488,
+        "p50": 13.23441499999899,
+        "p95": 132.3622619999951,
+        "p99": 145.6191630000103,
+        "max": 188.4008369999974
+      },
+      "mixed": {
+        "n": 768,
+        "p50": 25.84640799999761,
+        "p95": 290.31303600000683,
+        "p99": 305.6329870000045,
+        "max": 317.3088429999916,
+        "p49": 23.047590999998647,
+        "p51": 34.76518899999792,
+        "below30Ms": 386,
+        "medianRoundThroughputReqSec": 47.95846164861992
+      }
+    },
+    "B": {
+      "light": {
+        "n": 960,
+        "p50": 4.6185070000065025,
+        "p95": 5.780243999994127,
+        "p99": 7.2927789999957895,
+        "max": 13.694084000002476
+      },
+      "search": {
+        "n": 488,
+        "p50": 13.082212000001164,
+        "p95": 133.36278299999685,
+        "p99": 145.85637600001064,
+        "max": 155.00858000000153
+      },
+      "mixed": {
+        "n": 768,
+        "p50": 39.42122699999891,
+        "p95": 291.973948999992,
+        "p99": 307.57695799999783,
+        "max": 322.2856780000002,
+        "p49": 23.602937000003294,
+        "p51": 40.76223999999638,
+        "below30Ms": 383,
+        "medianRoundThroughputReqSec": 47.32429522961261
+      }
+    },
+    "C": {
+      "light": {
+        "n": 960,
+        "p50": 4.422982999996748,
+        "p95": 5.609148000003188,
+        "p99": 6.270056999994267,
+        "max": 8.47664100000111
+      },
+      "search": {
+        "n": 488,
+        "p50": 12.69438299999456,
+        "p95": 126.98536999999487,
+        "p99": 141.92231000000174,
+        "max": 154.86270699999295
+      },
+      "mixed": {
+        "n": 768,
+        "p50": 23.093095999996876,
+        "p95": 287.7059570000056,
+        "p99": 294.7980130000069,
+        "max": 302.7371029999995,
+        "p49": 22.58787800000573,
+        "p51": 29.21527299997979,
+        "below30Ms": 394,
+        "medianRoundThroughputReqSec": 48.15605197312261
+      }
+    },
+    "D": {
+      "light": {
+        "n": 960,
+        "p50": 4.539302999997744,
+        "p95": 5.76450499999919,
+        "p99": 7.803106999999727,
+        "max": 11.683718000014778
+      },
+      "search": {
+        "n": 488,
+        "p50": 12.63579000000027,
+        "p95": 129.72300800000085,
+        "p99": 144.95586499999627,
+        "max": 152.60603500000434
+      },
+      "mixed": {
+        "n": 768,
+        "p50": 24.488286000007065,
+        "p95": 287.15088500001,
+        "p99": 300.54520500000217,
+        "max": 310.7073850000015,
+        "p49": 22.340658000000985,
+        "p51": 31.475946999998996,
+        "below30Ms": 390,
+        "medianRoundThroughputReqSec": 48.02669296261681
+      }
+    }
+  },
+  "historicalQuestionCoverage": {
+    "planned": 30,
+    "matched": 30
+  },
+  "prometheus": {
+    "up": [
+      1
+    ],
+    "scrapesLast10m": [
+      191
+    ],
+    "failedScrapesLast10m": [
+      0
+    ]
+  },
+  "finishedAt": "2026-12-10T02:23:30.310Z",
+  "pairedRoundDeltas": {
+    "light": {
+      "AB": {
+        "p50": {
+          "medianMs": 0.016165500000000003,
+          "slowerRounds": 4,
+          "differencesMs": [
+            -0.051285,
+            0.033459,
+            -0.001128,
+            0.791608,
+            0.265257,
+            -0.297033,
+            -0.857466,
+            0.942943
+          ]
+        },
+        "p95": {
+          "medianMs": 0.09663050000000001,
+          "slowerRounds": 5,
+          "differencesMs": [
+            -0.070307,
+            0.051819,
+            0.451753,
+            0.141442,
+            0.374627,
+            -0.360875,
+            -0.810061,
+            1.785992
+          ]
+        }
+      },
+      "AC": {
+        "p50": {
+          "medianMs": -0.09529,
+          "slowerRounds": 4,
+          "differencesMs": [
+            -0.239284,
+            0.048704,
+            -0.363337,
+            0.231908,
+            0.495297,
+            -0.317999,
+            -0.315882,
+            0.263889
+          ]
+        },
+        "p95": {
+          "medianMs": -0.3323345,
+          "slowerRounds": 2,
+          "differencesMs": [
+            -0.356032,
+            -0.011105,
+            -0.464299,
+            -0.427913,
+            0.774809,
+            -0.330697,
+            -0.333972,
+            0.850185
+          ]
+        }
+      },
+      "AD": {
+        "p50": {
+          "medianMs": 0.0095375,
+          "slowerRounds": 4,
+          "differencesMs": [
+            -0.03882,
+            -0.93808,
+            0.057895,
+            0.843204,
+            0.607982,
+            -0.27652,
+            -1.119017,
+            0.866427
+          ]
+        },
+        "p95": {
+          "medianMs": 0.07222049999999999,
+          "slowerRounds": 4,
+          "differencesMs": [
+            0.799103,
+            -0.938838,
+            -0.042992,
+            0.187433,
+            0.723847,
+            -0.309102,
+            -1.387127,
+            0.986158
+          ]
+        }
+      },
+      "BC": {
+        "p50": {
+          "medianMs": -0.1044825,
+          "slowerRounds": 3,
+          "differencesMs": [
+            -0.187999,
+            0.015245,
+            -0.362209,
+            -0.5597,
+            0.23004,
+            -0.020966,
+            0.541584,
+            -0.679054
+          ]
+        },
+        "p95": {
+          "medianMs": -0.1743245,
+          "slowerRounds": 3,
+          "differencesMs": [
+            -0.285725,
+            -0.062924,
+            -0.916052,
+            -0.569355,
+            0.400182,
+            0.030178,
+            0.476089,
+            -0.935807
+          ]
+        }
+      },
+      "CD": {
+        "p50": {
+          "medianMs": 0.1565745,
+          "slowerRounds": 6,
+          "differencesMs": [
+            0.200464,
+            -0.986784,
+            0.421232,
+            0.611296,
+            0.112685,
+            0.041479,
+            -0.803135,
+            0.602538
+          ]
+        },
+        "p95": {
+          "medianMs": 0.078784,
+          "slowerRounds": 5,
+          "differencesMs": [
+            1.155135,
+            -0.927733,
+            0.421307,
+            0.615346,
+            -0.050962,
+            0.021595,
+            -1.053155,
+            0.135973
+          ]
+        }
+      }
+    },
+    "search": {
+      "AB": {
+        "p50": {
+          "medianMs": 0.952444,
+          "slowerRounds": 5,
+          "differencesMs": [
+            1.292349,
+            -1.056492,
+            -1.753092,
+            1.364515,
+            1.307095,
+            1.644547,
+            -3.153479,
+            0.612539
+          ]
+        },
+        "p95": {
+          "medianMs": -4.8392795,
+          "slowerRounds": 2,
+          "differencesMs": [
+            -8.998153,
+            -5.670222,
+            -7.324318,
+            15.638849,
+            -7.951733,
+            -1.953286,
+            -4.008337,
+            29.952721
+          ]
+        }
+      },
+      "AC": {
+        "p50": {
+          "medianMs": 0.0301365,
+          "slowerRounds": 4,
+          "differencesMs": [
+            0.857315,
+            -0.704357,
+            -0.049779,
+            0.110052,
+            1.786237,
+            0.599412,
+            -2.772991,
+            -1.347208
+          ]
+        },
+        "p95": {
+          "medianMs": -2.718391,
+          "slowerRounds": 3,
+          "differencesMs": [
+            3.545364,
+            -4.210275,
+            -15.202674,
+            4.112091,
+            -1.226507,
+            -5.832121,
+            -6.719361,
+            5.485405
+          ]
+        }
+      },
+      "AD": {
+        "p50": {
+          "medianMs": -0.08175249999999999,
+          "slowerRounds": 4,
+          "differencesMs": [
+            -0.399618,
+            -1.66565,
+            0.236113,
+            0.573461,
+            2.515243,
+            1.125528,
+            -1.867586,
+            -0.821264
+          ]
+        },
+        "p95": {
+          "medianMs": -6.5250645,
+          "slowerRounds": 2,
+          "differencesMs": [
+            -7.494879,
+            -18.516699,
+            -13.17532,
+            10.609141,
+            -5.55525,
+            -0.999082,
+            -16.218604,
+            18.807353
+          ]
+        }
+      },
+      "BC": {
+        "p50": {
+          "medianMs": -0.0414495,
+          "slowerRounds": 4,
+          "differencesMs": [
+            -0.435034,
+            0.352135,
+            1.703313,
+            -1.254463,
+            0.479142,
+            -1.045135,
+            0.380488,
+            -1.959747
+          ]
+        },
+        "p95": {
+          "medianMs": -3.2949295000000003,
+          "slowerRounds": 3,
+          "differencesMs": [
+            12.543517,
+            1.459947,
+            -7.878356,
+            -11.526758,
+            6.725226,
+            -3.878835,
+            -2.711024,
+            -24.467316
+          ]
+        }
+      },
+      "CD": {
+        "p50": {
+          "medianMs": 0.49467649999999996,
+          "slowerRounds": 6,
+          "differencesMs": [
+            -1.256933,
+            -0.961293,
+            0.285892,
+            0.463409,
+            0.729006,
+            0.526116,
+            0.905405,
+            0.525944
+          ]
+        },
+        "p95": {
+          "medianMs": -1.1506945000000002,
+          "slowerRounds": 4,
+          "differencesMs": [
+            -11.040243,
+            -14.306424,
+            2.027354,
+            6.49705,
+            -4.328743,
+            4.833039,
+            -9.499243,
+            13.321948
+          ]
+        }
+      }
+    },
+    "mixed": {
+      "AB": {
+        "p50": {
+          "medianMs": 0.9342225,
+          "slowerRounds": 5,
+          "differencesMs": [
+            15.134474,
+            1.472569,
+            -1.219401,
+            9.831376,
+            -0.856289,
+            0.395876,
+            -1.615956,
+            2.544957
+          ]
+        },
+        "p95": {
+          "medianMs": 3.269204,
+          "slowerRounds": 5,
+          "differencesMs": [
+            -5.503709,
+            5.737301,
+            2.73043,
+            26.092139,
+            -4.115594,
+            -2.146108,
+            3.807978,
+            37.304695
+          ]
+        }
+      },
+      "AC": {
+        "p50": {
+          "medianMs": 0.07488250000000002,
+          "slowerRounds": 4,
+          "differencesMs": [
+            -0.272093,
+            6.079999,
+            -2.236133,
+            1.966545,
+            -3.165037,
+            0.421858,
+            -9.642281,
+            2.631862
+          ]
+        },
+        "p95": {
+          "medianMs": -2.975361,
+          "slowerRounds": 2,
+          "differencesMs": [
+            -3.211798,
+            -0.207949,
+            -5.575681,
+            23.967798,
+            -5.843798,
+            -2.738924,
+            -125.756064,
+            25.783203
+          ]
+        }
+      },
+      "AD": {
+        "p50": {
+          "medianMs": -2.136938,
+          "slowerRounds": 3,
+          "differencesMs": [
+            -2.069019,
+            -2.204857,
+            -2.772926,
+            18.954839,
+            3.591456,
+            0.174638,
+            -4.014671,
+            -5.05279
+          ]
+        },
+        "p95": {
+          "medianMs": -7.3553765,
+          "slowerRounds": 1,
+          "differencesMs": [
+            -7.648793,
+            -29.871738,
+            -0.185667,
+            35.123602,
+            -1.90524,
+            -7.06196,
+            -12.202827,
+            -82.899713
+          ]
+        }
+      },
+      "BC": {
+        "p50": {
+          "medianMs": -1.6627399999999999,
+          "slowerRounds": 3,
+          "differencesMs": [
+            -15.406567,
+            4.60743,
+            -1.016732,
+            -7.864831,
+            -2.308748,
+            0.025982,
+            -8.026325,
+            0.086905
+          ]
+        },
+        "p95": {
+          "medianMs": -4.0347954999999995,
+          "slowerRounds": 1,
+          "differencesMs": [
+            2.291911,
+            -5.94525,
+            -8.306111,
+            -2.124341,
+            -1.728204,
+            -0.592816,
+            -129.564042,
+            -11.521492
+          ]
+        }
+      },
+      "CD": {
+        "p50": {
+          "medianMs": -0.3920065,
+          "slowerRounds": 3,
+          "differencesMs": [
+            -1.796926,
+            -8.284856,
+            -0.536793,
+            16.988294,
+            6.756493,
+            -0.24722,
+            5.62761,
+            -7.684652
+          ]
+        },
+        "p95": {
+          "medianMs": -0.19223900000000005,
+          "slowerRounds": 4,
+          "differencesMs": [
+            -4.436995,
+            -29.663789,
+            5.390014,
+            11.155804,
+            3.938558,
+            -4.323036,
+            113.553237,
+            -108.682916
+          ]
+        }
+      }
+    }
+  }
+}
