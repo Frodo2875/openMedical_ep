@@ -24,6 +24,7 @@ import { knowledgeRouter } from './routes/knowledge';
 import { authMiddleware } from './middleware/auth';
 import { startNotificationScheduler } from './services/notifier';
 import { startPatrolScheduler } from './patrol/scheduler';
+import { createMetrics } from './runtime/metrics';
 
 const app = new Hono();
 
@@ -112,11 +113,18 @@ async function serveFile(filePath: string) {
   });
 }
 
+const metrics = createMetrics({
+  enabled: process.env.MEDKIT_METRICS_ENABLED === '1',
+  token: process.env.MEDKIT_METRICS_TOKEN,
+});
+app.use('/api/*', metrics.middleware);
 app.use('/api/*', browserProtection);
 app.use('/api/*', cors({ origin: (origin, c) => allowedOrigin(origin, c.req.url) ? origin : '', credentials: true }));
 
 app.route('/api/auth', authRouter);
 app.get('/api/health', (c) => c.json({ status: 'ok' }));
+// Separate read-only scrape credentials never authorize business API access.
+app.get('/api/metrics', metrics.serve);
 app.use('/api/*', authMiddleware);
 app.use('/api/*', familyProtection);
 
