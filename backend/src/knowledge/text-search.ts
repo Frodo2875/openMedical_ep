@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import type { SqliteDatabase } from '../db/client';
 import { fieldLabels, KnowledgeError, type Document, type Field } from './types';
 import { backfillTextIndex, normalizeSearchText, searchTokens } from './text-index';
@@ -11,21 +12,33 @@ export type TextSearchResult = {
   items: { document: TextSearchDocument; hitCount: number; hits: TextHit[] }[];
 };
 
+const searchFields = Object.keys(fieldLabels) as Field[];
+const queryError = '请输入1至100字的正文关键词，多个条件用空格分隔';
+const fieldsError = '检索字段无效';
+const pagingError = '分页参数无效';
+
+export const textSearchInputSchema = z.object({
+  query: z.string({ error: queryError }).min(1, queryError).max(100, queryError)
+    .regex(/\S/u, queryError).regex(/^[^\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]*$/u, queryError),
+  fields: z.array(z.enum(searchFields, { error: fieldsError }), { error: fieldsError })
+    .min(1, fieldsError).max(searchFields.length, fieldsError).nullish(),
+  source: z.enum(['all', 'openFDA', 'DailyMed', 'user'], { error: '资料来源无效' }).nullish(),
+  limit: z.int({ error: pagingError }).min(1, pagingError).max(50, pagingError).nullish(),
+  offset: z.int({ error: pagingError }).min(0, pagingError).max(10000, pagingError).nullish(),
+}, { error: '检索参数无效' });
+
 function validateInput(raw: unknown) {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new KnowledgeError('检索参数无效');
-  const b = raw as Record<string, unknown>;
-  if (typeof b.query !== 'string' || !b.query.trim() || b.query.length > 100 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(b.query))
-    throw new KnowledgeError('请输入1至100字的正文关键词，多个条件用空格分隔');
-  const fields = b.fields ?? Object.keys(fieldLabels);
-  if (!Array.isArray(fields) || !fields.length || fields.length > Object.keys(fieldLabels).length || fields.some(k => typeof k !== 'string' || !Object.hasOwn(fieldLabels, k)))
-    throw new KnowledgeError('检索字段无效');
-  const source = b.source ?? 'all';
-  if (!['all', 'openFDA', 'DailyMed', 'user'].includes(source as string)) throw new KnowledgeError('资料来源无效');
-  const limit = b.limit ?? 20, offset = b.offset ?? 0;
-  if (!Number.isSafeInteger(limit) || Number(limit) < 1 || Number(limit) > 50 || !Number.isSafeInteger(offset) || Number(offset) < 0 || Number(offset) > 10000)
-    throw new KnowledgeError('分页参数无效');
-  const query = b.query.trim();
-  return { query, terms: [...new Set(query.split(/\s+/u).map(normalizeSearchText))], fields: [...new Set(fields)] as Field[], source, limit: Number(limit), offset: Number(offset) };
+  const parsed = textSearchInputSchema.safeParse(raw);
+  if (!parsed.success) throw new KnowledgeError(parsed.error.issues[0].message);
+  const query = parsed.data.query.trim();
+  return {
+    query,
+    terms: [...new Set(query.split(/\s+/u).map(normalizeSearchText))],
+    fields: [...new Set(parsed.data.fields ?? searchFields)],
+    source: parsed.data.source ?? 'all',
+    limit: parsed.data.limit ?? 20,
+    offset: parsed.data.offset ?? 0,
+  };
 }
 
 function mappedText(original: string) {

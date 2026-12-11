@@ -9,6 +9,7 @@ import { interpretPatrol } from './patrol/conversation';
 import { search as searchKnowledge, document as knowledgeDocument } from './knowledge/repository';
 import { facts as knowledgeFacts, linkStatus as knowledgeLinkStatus, link as linkKnowledge, searchMedicine as searchMedicineKnowledge, history as knowledgeHistory } from './knowledge/service';
 import { answer as knowledgeAnswer, localPlan as knowledgeLocalPlan, validateQuestion as knowledgeQuestion } from './knowledge/conversation';
+import { textSearch, textSearchInputSchema } from './knowledge/text-search';
 import { commitOperation, getHistory, previewOperation } from './inventory/service';
 import { interpretInventory } from './inventory/conversation';
 import { DEFAULT_CATEGORIES } from './db/schema';
@@ -502,6 +503,14 @@ server.tool('inspect_medkit', '执行确定性药箱巡检，生成报告和去�
 });
 server.tool('search_drug_knowledge', '从免费官方来源检索具体候选，不默认选择；注明美国地区和缓存状态。', { name: z.string(), ingredient: z.string().optional(), form: z.string().optional(), strength: z.string().optional(), manufacturer: z.string().optional(), refresh: z.boolean().optional() }, async ({ refresh, ...identity }) => {
   try { return textResult(await searchKnowledge(getDb(), identity, refresh)); } catch (e) { return errorResult(e instanceof Error ? e.message : '检索失败'); }
+});
+server.registerTool('search_drug_label_text', {
+  description: '按关键词跨文档检索已保存的说明书原文，返回资料标识、来源、版本、核验时效及命中片段。片段偏移按 UTF-16 代码单元从零计数，end 不含终点。空格分隔的关键词须同时出现在同一字段。只查本地资料，不调用模型、不自动选择或关联药箱药品。',
+  inputSchema: textSearchInputSchema,
+  annotations: { readOnlyHint: true, openWorldHint: false },
+}, args => {
+  try { return textResult(textSearch(getDb(), args)); }
+  catch (error) { return errorResult(error instanceof Error ? error.message : '资料正文检索失败'); }
 });
 server.tool('drug_knowledge_facts', '查看所选资料原始字段及来源，1份查询、2至4份比较，不判断个人用药。', { documentIds: z.array(z.string()).min(1).max(4) }, async ({ documentIds }) => {
   try { return textResult(knowledgeFacts(getDb(), documentIds)); } catch (e) { return errorResult(e instanceof Error ? e.message : '资料失败'); }

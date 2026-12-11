@@ -2,6 +2,8 @@ English | [中文](./MCP.md)
 
 # MCP Server Guide
 
+The server exposes 35 tools, including `search_drug_label_text` for searching saved medication labels. [Parameters and example](#search-saved-label-text)
+
 OpenMedKit includes a built-in [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that exposes medicine cabinet CRUD operations via stdio transport. Any MCP-compatible AI client (Claude Code, Cursor, Claude Desktop, OpenClaw, etc.) can call these tools directly to manage your home medicine cabinet — no browser needed.
 
 If you never open the Web UI and only use OpenMedKit through MCP, make sure to initialize the "business timezone" first. Without initialization, the system falls back to `UTC` rather than using the server's local timezone.
@@ -154,6 +156,7 @@ After connecting to the `medkit` MCP server, you can use these tools:
 - `delete_medicine` — Delete a medicine by ID
 - `get_stats` — View cabinet statistics (total, expired, expiring, healthy, category breakdown)
 - `search_medicines` — Search medicines by keyword (searches name, usage, notes)
+- `search_drug_label_text` — Search saved medication labels and return matched fields, excerpts, and source information
 
 ## Operation Guide
 
@@ -244,6 +247,19 @@ Restart Claude Desktop and confirm `medkit` is connected via the tools icon in t
 | `delete_medicine` | Delete a medicine | `id` medicine ID |
 | `get_stats` | Cabinet statistics overview | `expiring_days?` expiring threshold in days (default 30) |
 | `search_medicines` | Keyword search | `query` search keyword |
+| `search_drug_label_text` | Search the original text of saved medication labels | `query`, `fields?`, `source?`, `limit?`, `offset?` |
+
+### Search saved label text
+
+`search_drug_label_text` reads labels from the same local SQLite database as the web UI. `query` is 1–100 characters. Space-separated terms must occur in the same field. `fields` accepts 1–7 entries from `ingredients`, `indications`, `contraindications`, `warnings`, `adverse`, `interactions`, and `storage`, and defaults to all fields. `source` accepts `all`, `openFDA`, `DailyMed`, or `user`, and defaults to `all`. `limit` is an integer from 1 to 50 and defaults to 20. `offset` is an integer from 0 to 10000 and defaults to 0.
+
+This example searches the storage field for 「避光保存」.
+
+```json
+{"query":"避光保存","fields":["storage"],"source":"all","limit":5}
+```
+
+Results include the document ID, source, version, `retrievedAt`, `stale`, matched fields, and original `snippet` text. `start` and `end` are UTF-16 offsets into the full field. The `highlights` offsets are relative to the snippet. Each `end` offset is exclusive. The search runs locally without model credentials. Users still explicitly select a document and confirm any link to a medicine in the cabinet. Use `search_drug_knowledge` to find official candidates by drug identity.
 
 ## Available Resources
 

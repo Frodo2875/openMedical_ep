@@ -19,7 +19,7 @@
 | 药品资料 | openFDA 主来源、DailyMed 备用来源；身份核对、版本缓存、原文及来源展示、2—4份资料对比 |
 | 说明书正文检索 | 在已保存资料的七类字段中跨文档搜索，展示来源、版本、命中字段和高亮原文 |
 | 补充资料 | UTF-8 TXT 上传或粘贴、逐字段核对、用户来源标记、资料关联及待审核对包导出 |
-| MCP 工具 | 34个工具，覆盖原有药品管理及新增库存、巡检、知识、家庭业务 |
+| MCP 工具 | 35 个工具，覆盖药品管理、库存、巡检、家庭归属和药品知识，支持跨说明书正文检索 |
 
 ### 对话示例
 
@@ -171,7 +171,7 @@ MCP 是 stdio 协议服务，需要由支持 MCP 的客户端启动，不是一�
 | --- | --- |
 | 库存 | `inventory_history`、`preview_inventory_operation`、`commit_inventory_operation` |
 | 巡检 | `inspect_medkit`、`maintenance_tasks`、`preview_maintenance`、`commit_maintenance` |
-| 知识 | `search_drug_knowledge`、`drug_knowledge_facts`、`link_drug_knowledge` |
+| 知识 | `search_drug_knowledge`、`search_drug_label_text`、`drug_knowledge_facts`、`link_drug_knowledge` |
 | 家庭 | `family_members`、`preview_family`、`commit_family`、`inspect_family` |
 
 首次仅通过 MCP 使用时，先调用 `get_settings`，再按实际情况调用 `set_timezone`。完整工具定义见 [mcp-server.ts](backend/src/mcp-server.ts)；客户端配置示例见 [MCP 指南](MCP.md)，新增写入能力以当前源码的预览/确认协议为准。

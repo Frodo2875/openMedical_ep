@@ -2,6 +2,8 @@
 
 # MCP Server 使用指南
 
+当前提供 35 个工具。`search_drug_label_text` 用于跨文档检索已保存的说明书正文。[调用示例与参数](#跨说明书正文检索)
+
 V4新增9个家庭工具（共34个）：`family_members`、`family_medicines`、`preview_family`、`commit_family`、`cancel_family`、`inspect_family`、`family_history`、`family_plans`、`family_conversation`。MCP本地stdio持有数据库文件权限，等同家庭管理员，不是成员各自登录的远程服务；保护目录和配置权限。所有写操作仍须预览和用户明确确认，服药状态不自动扣库存，MCP单独不启动提醒定时器。见[V4运行与迁移](.docs/DevelopingFiles/V4/07_RUNBOOK.md)。
 
 V3在V2的19个工具上新增6个知识工具（共25个）：`search_drug_knowledge`、`drug_knowledge_facts`、`drug_knowledge_source`、`medicine_knowledge`、`link_drug_knowledge`、`drug_knowledge_question`。先检索并核对具体资料再查询/比较，关键事实对应来源原文；药箱关联须当前身份指纹和明确确认，不改库存。来源覆盖、参数和运行见[V3运行手册](.docs/DevelopingFiles/V3/07_RUNBOOK.md)。
@@ -162,6 +164,7 @@ OpenClaw 和 Codex CLI 的 Skill 系统通过 `SKILL.md` + MCP 工具来扩展 a
 - `delete_medicine` — 按 ID 删除药品
 - `get_stats` — 查看药箱统计（总数、已过期、即将过期、状态良好、分类分布）
 - `search_medicines` — 按关键词搜索药品（搜索名称、用途、备注）
+- `search_drug_label_text` — 在已保存的说明书中查找正文关键词，返回命中字段、原文片段及来源
 
 ## 操作指南
 
@@ -252,6 +255,19 @@ OpenClaw 和 Codex CLI 的 Skill 系统通过 `SKILL.md` + MCP 工具来扩展 a
 | `delete_medicine` | 删除药品 | `id` 药品 ID |
 | `get_stats` | 药箱统计概览 | `expiring_days?` 即将过期天数阈值（默认 30） |
 | `search_medicines` | 关键词搜索 | `query` 搜索关键词 |
+| `search_drug_label_text` | 跨文档检索已保存的说明书正文 | `query`、`fields?`、`source?`、`limit?`、`offset?` |
+
+### 跨说明书正文检索
+
+`search_drug_label_text` 读取与网页共用的 SQLite 资料。`query` 为 1–100 个字符，以空格分隔的多个词须出现在同一字段。`fields` 可从 `ingredients`、`indications`、`contraindications`、`warnings`、`adverse`、`interactions`、`storage` 中选择 1–7 项，默认查全部字段。`source` 可选 `all`、`openFDA`、`DailyMed`、`user`，默认 `all`。`limit` 为 1–50 的整数，默认 20。`offset` 为 0–10000 的整数，默认 0。
+
+例如在储存字段查询「避光保存」。
+
+```json
+{"query":"避光保存","fields":["storage"],"source":"all","limit":5}
+```
+
+结果包含资料 ID、来源、版本、`retrievedAt`、`stale`、命中字段和原文 `snippet`。`start`、`end` 是相对于完整字段的 UTF-16 偏移，`highlights` 相对于片段，`end` 指向区间末尾之后。正文查询在本地完成，无需模型密钥，资料选择和药箱关联仍由用户明确确认。按药名和规格找官方候选时使用 `search_drug_knowledge`。
 
 ## 可用资源
 
