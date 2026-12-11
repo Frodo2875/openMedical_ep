@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
+import { createMiddleware } from 'hono/factory';
 import { getDb } from '../db/client';
 import { apiKeyMiddleware, type AiEnv } from '../middleware/apiKey';
 import { callAiJson } from '../ai/client';
@@ -8,7 +9,7 @@ import { chineseResources } from '../knowledge/chinese-resources';
 import { document, search } from '../knowledge/repository';
 import { textSearch } from '../knowledge/text-search';
 import { confirmUpload, facts, history, link, linkStatus, materials, previewUpload, searchMedicine } from '../knowledge/service';
-import { answer, knowledgePrompt, localPlan, questionContext, safetyBoundary, validateQuestion, selectedQuestion } from '../knowledge/conversation';
+import { answer, knowledgePrompt, localPlan, questionContext, refuseUnsafeQuestion, validateQuestion, selectedQuestion } from '../knowledge/conversation';
 export const knowledgeRouter = new Hono<AiEnv>();
 knowledgeRouter.use('*', bodyLimit({ maxSize: 1_200_000 }));
 knowledgeRouter.onError((e, c) => c.json({ error: e instanceof KnowledgeError || e instanceof SyntaxError ? e.message : '知识服务异常，请稍后重试；药箱记录未修改' }, e instanceof KnowledgeError ? e.status as 400 : e instanceof SyntaxError ? 400 : 502));
@@ -25,11 +26,19 @@ knowledgeRouter.post('/facts', async c => { const b = await c.req.json(); return
 knowledgeRouter.post('/uploads/preview', async c => c.json({ data: previewUpload(getDb(), await c.req.json()) }));
 knowledgeRouter.get('/uploads/:id', c => { const row = getDb().prepare('SELECT json,created_at,confirmed_id FROM knowledge_uploads WHERE id=?').get(c.req.param('id')); if (!row) throw new KnowledgeError('上传资料不存在', 404); return c.json({ data: row }); });
 knowledgeRouter.post('/uploads/confirm', async c => { const b = await c.req.json(); return c.json({ data: confirmUpload(getDb(), b.id, b.document, b.confirmed) }); });
-knowledgeRouter.post('/chat', async c => { const b = await c.req.json(), text = validateQuestion(b.text); return c.json({ data: await answer(getDb(), text, localPlan(text), b.documentIds, b.medicineId), parser: 'local' }); });
-knowledgeRouter.use('/ai-chat', async (c, next) => { const b = await c.req.json(), text = validateQuestion(b.text);
-  if (safetyBoundary(text)) return c.json({ data: await answer(getDb(), text, {}), parser: 'boundary' }); await next(); });
-knowledgeRouter.use('/ai-chat', apiKeyMiddleware);
-knowledgeRouter.post('/ai-chat', async c => {
+const guardKnowledgeQuestion = createMiddleware<AiEnv>(async (c, next) => {
+  const body = await c.req.json();
+  const text = validateQuestion(body?.text);
+  const refusal = refuseUnsafeQuestion(getDb(), text);
+  if (refusal) return c.json({ data: refusal, parser: 'boundary' });
+  await next();
+});
+
+knowledgeRouter.post('/chat', guardKnowledgeQuestion, async c => {
+  const b = await c.req.json();
+  return c.json({ data: await answer(getDb(), b.text, localPlan(b.text), b.documentIds, b.medicineId), parser: 'local' });
+});
+knowledgeRouter.post('/ai-chat', guardKnowledgeQuestion, apiKeyMiddleware, async c => {
   const b = await c.req.json(), text = validateQuestion(b.text), context = questionContext(getDb(), b.documentIds);
   try {
     const { parsed } = await callAiJson(c, [{ role: 'system', content: knowledgePrompt }, { role: 'user', content: JSON.stringify({ text, selected: context }) }]);

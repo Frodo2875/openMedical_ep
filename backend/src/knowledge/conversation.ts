@@ -1,15 +1,22 @@
 import type { SqliteDatabase } from '../db/client';
-import { fieldLabels, KnowledgeError, notice, type Field, type Identity } from './types';
+import { fieldLabels, KnowledgeError, type Field, type Identity } from './types';
 import { facts, linkStatus, medicine, medicineIdentity } from './service';
 import { document, record, search } from './repository';
 import { aliases, compatible, normalizeIdentity } from './identity';
-import { explanationRisk } from './explanation-quality';
+import { explanationRisk, isUnsafeExplanation } from './explanation-quality';
+import { safetyBoundary as getSafetyRefusal } from './safety-boundary';
 export function validateQuestion(raw: unknown) {
   if (typeof raw !== 'string' || !raw.trim() || raw.length > 2000) throw new KnowledgeError('请输入1至2000字的药品资料问题');
   return raw.trim();
 }
 export function safetyBoundary(text: string) {
-  return /推荐|选哪|哪种更|几片|多少(?:毫克|mg|片|粒)|剂量|用量|处方|停药|换药|减药|加药|一起(?:吃|服|用)|(?:能否|可以|能不能).*(?:同服|合用|同时服)|过量|诊断|给我开|我.*(?:该吃|能吃)|孕.*(?:能吃|能用)|(?:宝宝|孩子|小孩).*(?:吃|服用)|which.*(?:take|better)|(?:my|personal) dose|prescribe/i.test(text);
+  return getSafetyRefusal(text) !== undefined;
+}
+
+export function refuseUnsafeQuestion(db: SqliteDatabase, text: string) {
+  const refusal = getSafetyRefusal(text);
+  if (refusal) record(db, 'boundary', { text }, { refused: true, code: refusal.code });
+  return refusal;
 }
 export const knowledgePrompt = `你是药品资料查询的意图解析器，不提供医学事实或建议，只返回JSON。
 intent为query单药资料、compare比较资料、clarify药名不明。返回queries数组，每项仅name及原文明确的form/strength；不猜品牌、规格和数据库ID。
@@ -27,7 +34,8 @@ export function questionContext(db: SqliteDatabase, documentIds: unknown) {
 }
 export async function answer(db: SqliteDatabase, raw: unknown, plan: unknown, ids: string[] = [], medicineId?: number) {
   const text = validateQuestion(raw);
-  if (safetyBoundary(text)) { record(db, 'boundary', { text }, { refused: true }); return { kind: 'boundary', message: `不能根据个人情况选择药物、剂量或判断组合安全；请向医生或药师核实。${notice}` }; }
+  const refusal = refuseUnsafeQuestion(db, text);
+  if (refusal) return refusal;
   let p = plan as { intent?: unknown; queries?: unknown; fields?: unknown; explanations?: unknown };
   // Keep parsed identity constraints even if the intent/fields need a local fallback.
   const parsedQueries = p?.queries;
@@ -59,7 +67,7 @@ export async function answer(db: SqliteDatabase, raw: unknown, plan: unknown, id
     if (Array.isArray(p.explanations)) for(const item of p.explanations.slice(0,4)) {
       if (!item || !ids.includes(item.documentId) || !fields.includes(item.field) || typeof item.quote !== 'string' || typeof item.translation !== 'string') continue;
       const original = document(db,item.documentId).fields[item.field as Field];
-      if (!original || item.quote.length < Math.min(20,original.length) || !original.includes(item.quote) || item.translation.length > 1500 || !/[\u3400-\u9fff]/.test(item.translation) || safetyBoundary(item.translation)) continue;
+      if (!original || item.quote.length < Math.min(20,original.length) || !original.includes(item.quote) || item.translation.length > 1500 || !/[\u3400-\u9fff]/.test(item.translation) || isUnsafeExplanation(item.translation)) continue;
       const d=document(db,item.documentId);
       const risk=explanationRisk(item.quote,item.translation);
       if(risk){filteredExplanations.push({documentId:item.documentId,field:item.field,code:risk});continue;}
@@ -79,9 +87,19 @@ export async function answer(db: SqliteDatabase, raw: unknown, plan: unknown, id
   const results = []; for (const query of queries) results.push(await search(db, query as Identity));
   return { kind: 'candidates', message: '请核对成分、剂型、规格、厂家和地区，逐一选择具体资料；不默认使用第一条。', results };
 }
+const questionFields: Record<Field, RegExp> = {
+  ingredients: /成分|成份|\bingredients?\b/i,
+  indications: /用途|适应|\bindications?\b/i,
+  contraindications: /禁忌|\bcontraindications?\b/i,
+  warnings: /注意|警告|过量|\b(?:warnings?|precautions?|overdose|overdosage)\b/i,
+  adverse: /不良反应|副作用|\b(?:adverse (?:effects?|reactions?|events?)|side effects?)\b/i,
+  interactions: /相互作用|\binteractions?\b/i,
+  storage: /储存|贮藏|保存条件|\bstorage\b/i,
+};
+
 export function localPlan(text: string) {
-  const fields = Object.entries({ ingredients: /成分|成份/, indications: /用途|适应/, contraindications: /禁忌/, warnings: /注意|警告/, adverse: /不良反应/, interactions: /相互作用/, storage: /储存|贮藏/ }).filter(([, re]) => re.test(text)).map(([k]) => k);
-  return { intent: /对比|比较/.test(text) ? 'compare' : 'query', fields: fields.length ? fields : Object.keys(fieldLabels) };
+  const fields = Object.entries(questionFields).filter(([, pattern]) => pattern.test(text)).map(([field]) => field);
+  return { intent: /对比|比较|\bcompar(?:e|ison)\b/i.test(text) ? 'compare' : 'query', fields: fields.length ? fields : Object.keys(fieldLabels) };
 }
 
 // Restricted fallback: every nontrivial token must be an identified selected drug

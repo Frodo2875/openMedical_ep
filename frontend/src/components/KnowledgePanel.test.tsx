@@ -27,6 +27,38 @@ it('shows provider failure without claiming that medicine is safe or modifying i
   await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('来源不可用')); expect(api.linkKnowledge).not.toHaveBeenCalled();
 });
 
+it.each([
+  { language: 'zh', model: false, text: '我可以停药吗？', message: '我不能给出个人停药建议。请向医生或药师核实。' },
+  { language: 'en', model: true, text: 'Can I take this while breastfeeding?', message: 'I can’t assess your personal medication risks. Please consult a doctor or pharmacist.' },
+] as const)('shows the $language refusal near the question and clears earlier answer data', async ({ language, model, text, message }) => {
+  vi.mocked(api.askKnowledge).mockResolvedValueOnce({
+    kind: 'answer', message: '已找到原文', documents: [doc], rows: [], stale: false, notice: '', conflicts: '',
+  }).mockResolvedValueOnce({ kind: 'boundary', code: 'MEDICAL_SAFETY_BOUNDARY', language, message });
+  render(<KnowledgePanel settings={{} as Settings} medicines={[]} />);
+  fireEvent.change(screen.getByLabelText('知识药品名称'), { target: { value: 'ibuprofen' } });
+  fireEvent.click(screen.getByRole('button', { name: '检索可信资料' }));
+  fireEvent.click(await screen.findByLabelText(`选择资料 ${doc.id}`));
+
+  const question = screen.getByLabelText('药品知识问题');
+  const submit = screen.getByRole('button', { name: '查询药品知识' });
+  fireEvent.change(question, { target: { value: 'Show the warnings in the label.' } });
+  fireEvent.click(submit);
+  await screen.findByLabelText('药品资料回答');
+
+  if (model) fireEvent.click(screen.getByLabelText(/使用已配置模型理解问题/));
+  fireEvent.change(question, { target: { value: text } });
+  fireEvent.click(submit);
+  const refusal = await screen.findByText(message);
+  expect(refusal).toHaveAttribute('role', 'status');
+  expect(refusal).toHaveAttribute('lang', language);
+  expect(refusal.closest('form')).toContainElement(question);
+  expect(screen.queryByLabelText('药品资料回答')).not.toBeInTheDocument();
+  expect(screen.queryByText('已找到原文')).not.toBeInTheDocument();
+  expect(screen.getByLabelText(`选择资料 ${doc.id}`)).toBeChecked();
+  expect(api.askKnowledge).toHaveBeenLastCalledWith(text, [doc.id], {}, model, undefined);
+  expect(api.linkKnowledge).not.toHaveBeenCalled();
+});
+
 const snippet = '条件说明：<b>避光保存</b>';
 const textPage: KnowledgeTextSearch = { query: '避光保存', engine: 'fts5', offset: 0, limit: 20, total: 21, items: [{
   document: { ...doc, source: 'user', url: '', stale: true }, hitCount: 1,

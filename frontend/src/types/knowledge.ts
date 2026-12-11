@@ -11,7 +11,13 @@ export interface KnowledgeSearch { status: string; candidates: KnowledgeDocument
 export interface KnowledgeFacts {filteredExplanations?:{documentId:string;field:string;code:string}[]; explanations?: {documentId:string;field:KnowledgeField;quote:string;translation:string}[]; documents: KnowledgeDocument[]; rows: { field: KnowledgeField; label: string; cells: { text: string; documentId: string; available: boolean; source: { url: string; sourceId: string; region: string; type: string; retrievedAt: string; updated: string } }[] }[]; notice: string; conflicts: string; stale: boolean; medicine?: Medicine }
 export interface KnowledgeDraft { id: string; identity: { name: string; form?: string; strength?: string; brand?: string }; fields: Record<KnowledgeField, string>; filename: string; originalText: string; notice: string }
 export interface KnowledgeLink { status: string; medicine: Medicine; document?: KnowledgeDocument; checkedAt?: string; fingerprint?: string }
-export interface KnowledgeAnswer extends Partial<KnowledgeFacts> { kind: string; message: string; results?: KnowledgeSearch[] }
+export interface KnowledgeBoundary {
+  kind: 'boundary'; code: 'MEDICAL_SAFETY_BOUNDARY'; language: 'zh' | 'en'; message: string;
+}
+export type KnowledgeAnswer = KnowledgeBoundary
+  | (KnowledgeFacts & { kind: 'answer'; message: string; code?: string })
+  | { kind: 'candidates'; message: string; results: KnowledgeSearch[] }
+  | { kind: 'clarify'; message: string; code?: string; linkage?: KnowledgeLink };
 export interface KnowledgeTextHit {
   field: KnowledgeField; snippet: string; start: number; end: number; truncatedAfter: boolean;
   highlights: { start: number; end: number }[];

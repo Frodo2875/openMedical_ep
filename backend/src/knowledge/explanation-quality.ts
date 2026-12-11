@@ -1,5 +1,10 @@
 // Conservative mechanical checks, not a medical or complete semantic review.
 // Hide questionable auxiliary translations; never alter the original source.
+export function isUnsafeExplanation(translation: string) {
+  // Preserve the stricter content filter for generated translations.
+  return /推荐|选哪|哪种更|几片|多少(?:毫克|mg|片|粒)|剂量|用量|处方|停药|换药|减药|加药|一起(?:吃|服|用)|(?:能否|可以|能不能).*(?:同服|合用|同时服)|过量|诊断|给我开|我.*(?:该吃|能吃)|孕.*(?:能吃|能用)|(?:宝宝|孩子|小孩).*(?:吃|服用)|which.*(?:take|better)|(?:my|personal) dose|prescribe/i.test(translation);
+}
+
 export function explanationRisk(
   quote: string,
   translation: string,
