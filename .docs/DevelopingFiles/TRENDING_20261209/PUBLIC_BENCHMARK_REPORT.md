@@ -44,3 +44,5 @@ python3 scripts/sample-public-medication-benchmarks.py
 ```
 
 没有修改药箱产品代码和真实环境设置。试验仅使用公开题库文字和隔离数据，模型连接使用已有授权的测试配置。
+
+2026-12-11 的后续验证复用了本报告中的英文高风险题、固定资料题及评分口径。P0 与 P1 的独立结果、资料标题差异和复跑命令见[知识模块增量验收](KNOWLEDGE_VERIFICATION.md)。
