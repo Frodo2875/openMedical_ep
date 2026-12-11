@@ -14,10 +14,16 @@ export interface KnowledgeLink { status: string; medicine: Medicine; document?: 
 export interface KnowledgeBoundary {
   kind: 'boundary'; code: 'MEDICAL_SAFETY_BOUNDARY'; language: 'zh' | 'en'; message: string;
 }
+export interface KnowledgeIdentityIssue {
+  field: 'name' | 'ingredient' | 'strength' | 'form' | 'manufacturer' | 'brand' | 'salt' | 'model';
+  reason: 'missing' | 'conflict' | 'ambiguous';
+  requested?: string;
+  available?: string[];
+}
 export type KnowledgeAnswer = KnowledgeBoundary
   | (KnowledgeFacts & { kind: 'answer'; message: string; code?: string })
   | { kind: 'candidates'; message: string; results: KnowledgeSearch[] }
-  | { kind: 'clarify'; message: string; code?: string; linkage?: KnowledgeLink };
+  | { kind: 'clarify'; message: string; code?: string; linkage?: KnowledgeLink; identityIssues?: KnowledgeIdentityIssue[] };
 export interface KnowledgeTextHit {
   field: KnowledgeField; snippet: string; start: number; end: number; truncatedAfter: boolean;
   highlights: { start: number; end: number }[];

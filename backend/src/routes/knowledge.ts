@@ -9,7 +9,7 @@ import { chineseResources } from '../knowledge/chinese-resources';
 import { document, search } from '../knowledge/repository';
 import { textSearch } from '../knowledge/text-search';
 import { confirmUpload, facts, history, link, linkStatus, materials, previewUpload, searchMedicine } from '../knowledge/service';
-import { answer, knowledgePrompt, localPlan, questionContext, refuseUnsafeQuestion, validateQuestion, selectedQuestion } from '../knowledge/conversation';
+import { answer, knowledgePrompt, localPlan, questionContext, refuseUnsafeQuestion, validateQuestion, selectedIdentityClarification, selectedQuestion } from '../knowledge/conversation';
 export const knowledgeRouter = new Hono<AiEnv>();
 knowledgeRouter.use('*', bodyLimit({ maxSize: 1_200_000 }));
 knowledgeRouter.onError((e, c) => c.json({ error: e instanceof KnowledgeError || e instanceof SyntaxError ? e.message : '知识服务异常，请稍后重试；药箱记录未修改' }, e instanceof KnowledgeError ? e.status as 400 : e instanceof SyntaxError ? 400 : 502));
@@ -44,6 +44,10 @@ knowledgeRouter.post('/ai-chat', guardKnowledgeQuestion, apiKeyMiddleware, async
     const { parsed } = await callAiJson(c, [{ role: 'system', content: knowledgePrompt }, { role: 'user', content: JSON.stringify({ text, selected: context }) }]);
     return c.json({ data: await answer(getDb(), text, parsed, b.documentIds, b.medicineId), parser: 'model' });
   } catch(error) {
+    if (context.length) {
+      const clarification = selectedIdentityClarification(getDb(), text, b.documentIds);
+      if (clarification) return c.json({ data: clarification, parser: 'source-fallback' });
+    }
     if(context.length&&selectedQuestion(getDb(),text,b.documentIds)){const result=await answer(getDb(),text,localPlan(text),b.documentIds,b.medicineId);return c.json({data:{...result,...(result.kind==='answer'?{code:'MODEL_UNAVAILABLE_SOURCE_FALLBACK',message:'模型未能完成解析；以下为已选资料的确定性原文字段查询，无新增中文解读。'}:{})},parser:'source-fallback'});}
     throw error;
   }

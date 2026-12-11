@@ -58,3 +58,13 @@ it('parses official SPL structured identity and sections and rejects external en
   expect(compatible({ name: 'ibuprofen' }, combo)).toBe(false);
   expect(() => splDocument('<!DOCTYPE x SYSTEM "file:///etc/passwd">'+xml, item)).toThrow('DOCTYPE');
 });
+
+it('preserves SPL compound component strengths and FDA identity alternatives as separate evidence', () => {
+  const component = (name: string, value: number) => `<ingredient classCode="ACTIB"><strength><numerator value="${value}" unit="mg"/><denominator value="1" unit="1"/></strength><ingredientSubstance><name>${name}</name></ingredientSubstance></ingredient>`;
+  const product = `<document><manufacturedMedicine><name>COMPOUND</name><formCode displayName="TABLET"/>${component('COMPONENT A', 500)}${component('COMPONENT B', 5)}</manufacturedMedicine></document>`;
+  const spl = splDocument(product, { setid: row.set_id, title: 'COMPOUND [Example]', published_date: '2026-10-01', spl_version: 1 });
+  expect(spl.identityEvidence?.components).toEqual([{ name: 'COMPONENT A', strength: '500mg' }, { name: 'COMPONENT B', strength: '5mg' }]);
+  expect(spl.strength).toBe('');
+  const fda = fdaDocument({ ...row, openfda: { ...row.openfda, dosage_form: ['TABLET', 'CAPSULE'], manufacturer_name: ['A', 'B'] } })!;
+  expect(fda.identityEvidence).toEqual({ forms: ['TABLET', 'CAPSULE'], manufacturers: ['A', 'B'] });
+});

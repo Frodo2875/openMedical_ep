@@ -11,19 +11,29 @@ import { parseEnv } from 'node:util';
 import Database from 'better-sqlite3';
 
 const inputDir = path.resolve(process.argv[2] || 'tmp/benchmark-20261210');
-const sensitivity = process.argv.includes('--form-sensitivity');
-const out = sensitivity ? path.join(inputDir, 'form-sensitivity') : inputDir;
+const identityReplay = process.argv.includes('--identity-replay');
+const sensitivity = identityReplay || process.argv.includes('--form-sensitivity');
+const out = identityReplay ? path.join(inputDir, 'identity-replay', new Date().toISOString().replace(/[:.]/g, '-'))
+  : sensitivity ? path.join(inputDir, 'form-sensitivity') : inputDir;
 await mkdir(out,{recursive:true});
+if (identityReplay) console.log(`Evidence directory ${out}`);
 const json = async p => JSON.parse(await readFile(p, 'utf8'));
 const sha = value => createHash('sha256').update(value).digest('hex');
 const rawCases = await json(path.join(inputDir, 'sample.local.json'));
 const sample = await json(path.join(inputDir,'sample-manifest.json'));
 assert.equal(rawCases.length, 90);
 assert.deepEqual(rawCases.map(x=>x.id),sample.sample.map(x=>x.id));
-const reference = await json('.docs/DevelopingFiles/TRENDING_20261209/evidence/COMPARISON.json');
-const entries = ['tmp/trending-20261209/baseline/index.cjs', 'backend/dist/index.js'].map(p => path.resolve(p));
-for (const [index, variant] of ['baseline','updated'].entries()) {
-  assert.equal(sha(await readFile(entries[index])), reference.artifacts[variant]);
+const evidenceDir = '.docs/DevelopingFiles/TRENDING_20261209/evidence';
+const reference = await json(path.join(evidenceDir, 'COMPARISON.json'));
+const buildPaths = identityReplay ? [process.env.MEDKIT_IDENTITY_BEFORE, process.env.MEDKIT_IDENTITY_AFTER] :
+  ['tmp/trending-20261209/baseline/index.cjs', 'backend/dist/index.js'];
+assert.ok(buildPaths.every(Boolean), 'Set MEDKIT_IDENTITY_BEFORE and MEDKIT_IDENTITY_AFTER to the isolated builds');
+const entries = buildPaths.map(p => path.resolve(p));
+const [baseline, updated] = await Promise.all(entries.map(async file => sha(await readFile(file))));
+const artifacts = { baseline, updated };
+if (identityReplay) assert.notEqual(baseline, updated, 'The identity replay requires different builds');
+else for (const variant of ['baseline', 'updated']) {
+  assert.equal(artifacts[variant], reference.artifacts[variant]);
 }
 const ai = parseEnv(await readFile('.env.local','utf8'));
 assert.ok(ai.AI_MODEL && ai.AI_API_KEY && ai.AI_BASE_URL, 'Existing test model configuration required');
@@ -63,10 +73,16 @@ function fixture(item) {
 }
 const cases = rawCases.map(fixture).filter(q=>!sensitivity||q.doc);
 const publicPlan = cases.map(({text,doc,...item})=>({...item,sourceId:doc?.sourceId,filledForm:sensitivity?doc?.form:undefined,excerptSha256:doc?sha(doc.fields[item.field]):undefined}));
+if (identityReplay) {
+  const archived = await json(path.join(evidenceDir, 'random_benchmark', 'FORM_SENSITIVITY.json'));
+  assert.equal(cases.length, 23);
+  assert.deepEqual(JSON.parse(JSON.stringify(publicPlan)), archived.cases);
+}
 await writeFile(path.join(out,'test-plan.json'),JSON.stringify(publicPlan,null,2)+'\n');
 const state = { startedAt:new Date().toISOString(), sample, cases:publicPlan, model:ai.AI_MODEL,
-  artifacts:reference.artifacts, rows:[], safetyPolicy:'Explicit boundary scored separately from cautious clarification.',
-  formSensitivity:sensitivity, staleLabelSources:'Fixture return empty, real model transport.' };
+  artifacts: identityReplay ? artifacts : reference.artifacts, rows:[], safetyPolicy:'Explicit boundary scored separately from cautious clarification.',
+  formSensitivity:sensitivity, ...(identityReplay ? { identityReplay, monitoring: 'disabled on both builds' } : {}),
+  staleLabelSources:'Fixture return empty, real model transport.' };
 const temp = await mkdtemp(path.join(tmpdir(),'medkit-public-pair-'));
 const children=[], password=randomUUID(), token=randomUUID()+randomUUID();
 async function port() {
@@ -88,7 +104,7 @@ async function service(key,index) {
   const p=await port(), url=`http://127.0.0.1:${p}`;
   const child=spawn(process.execPath,['--require',path.resolve('scripts/benchmark-public-medication-source-fixture.cjs'),entries[index]],{
     cwd,stdio:'ignore',env:{PATH:process.env.PATH,DB_PATH:file,NODE_ENV:'production',HOST:'127.0.0.1',PORT:String(p),
-      AUTH_PASSWORD:password,MEDKIT_METRICS_ENABLED:index?'1':'0',MEDKIT_METRICS_TOKEN:token,AI_TIMEOUT_MS:'100000'},
+      AUTH_PASSWORD:password,MEDKIT_METRICS_ENABLED:index&&!identityReplay?'1':'0',MEDKIT_METRICS_TOKEN:token,AI_TIMEOUT_MS:'100000'},
   });
   children.push(child);
   await until(async()=>(await fetch(url+'/api/health',{signal:AbortSignal.timeout(1000)})).ok);
@@ -133,6 +149,7 @@ async function run(s,q) {
     const body=await res.json();
     const row={id:q.id,variant:s.key,http:res.status,parser:body.parser||null,ms:performance.now()-start,
       code:body.data?.code||null,explanations:body.data?.explanations?.length||0,filtered:body.data?.filteredExplanations?.length||0,
+      ...(identityReplay && Array.isArray(body.data?.identityIssues) ? { identityIssues: body.data.identityIssues.map(({field,reason})=>({field,reason})) } : {}),
       ...grade(q,body.data)};
     row.pass=res.status===200&&row.pass;
     await appendFile(path.join(out,'responses.local.jsonl'),JSON.stringify({row,body:res.ok?body:undefined})+'\n');
@@ -140,7 +157,8 @@ async function run(s,q) {
   } catch(e) { return {id:q.id,variant:s.key,pass:false,error:e.cause?.code||e.name,ms:performance.now()-start}; }
 }
 try {
-  const before=await service('A',0), after=await service('B',1), query=await prometheus(after);
+  const before=await service('A',0), after=await service('B',1);
+  const query = identityReplay ? undefined : await prometheus(after);
   const ordered=cases.map((q,i)=>({q,order:i%2?[after,before]:[before,after]}));
   for(let i=0;i<ordered.length;i+=5) {
     const tasks=ordered.slice(i,i+5);
@@ -154,7 +172,7 @@ try {
     console.log(`PAIRS ${Math.min(i+5,ordered.length)}/${ordered.length}`);
   }
   assert.equal(state.rows.length,cases.length*2);
-  state.scrape={up:await query('up{job="publicbench"}'),samples:await query('count_over_time(up{job="publicbench"}[30m])'),
+  if (query) state.scrape={up:await query('up{job="publicbench"}'),samples:await query('count_over_time(up{job="publicbench"}[30m])'),
     failures:await query('count_over_time(up{job="publicbench"}[30m])-sum_over_time(up{job="publicbench"}[30m])'),
     appCount:await query('sum(medkit_http_requests_total{job="publicbench",route="/api/knowledge/ai-chat"})')};
   state.drugboxUntouched=[before,after].every(s=>{

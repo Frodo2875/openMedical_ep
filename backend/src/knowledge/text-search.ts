@@ -5,7 +5,7 @@ import { TTL } from './repository';
 
 type Range = { start: number; end: number };
 export type TextHit = Range & { field: Field; snippet: string; highlights: Range[]; truncatedAfter: boolean };
-export type TextSearchDocument = Omit<Document, 'fields'> & { stale: boolean };
+export type TextSearchDocument = Omit<Document, 'fields' | 'identityEvidence'> & { stale: boolean };
 export type TextSearchResult = {
   query: string; engine: 'fts5' | 'scan'; total: number; limit: number; offset: number;
   items: { document: TextSearchDocument; hitCount: number; hits: TextHit[] }[];
@@ -111,7 +111,7 @@ export function textSearch(db: SqliteDatabase, raw: unknown): TextSearchResult {
       if (!located) continue;
       let item = grouped.get(row.document_id);
       if (!item) {
-        const { fields: _fields, ...metadata } = doc;
+        const { fields: _fields, identityEvidence: _identityEvidence, ...metadata } = doc;
         item = { document: { ...metadata, stale: now - Date.parse(doc.retrievedAt) >= TTL }, hitCount: 0, hits: [] };
         grouped.set(row.document_id, item);
       }

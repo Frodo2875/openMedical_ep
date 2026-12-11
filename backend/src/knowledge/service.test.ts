@@ -32,6 +32,27 @@ it('does not link unknown brand/form/strength or expired documents', () => {
   const old = { ...d, id: 'old', retrievedAt: '2000-01-01T00:00:00Z' }; storeDocument(db, old);
   expect(() => link(db, 1, 'old', fingerprint(m), true)).toThrow('过旧');
 });
+it('rejects a different strength and missing structured form even with explicit confirmation', () => {
+  const batch = linkStatus(db, 1).medicine;
+  const wrongStrength = { ...d, id: 'wrong-strength', strength: '400mg' };
+  const titleOnlyForm = { ...d, id: 'title-only-form', title: '布洛芬片', form: '' };
+  for (const candidate of [wrongStrength, titleOnlyForm]) {
+    storeDocument(db, candidate);
+    expect(() => link(db, 1, candidate.id, fingerprint(batch), true)).toThrow('不一致');
+  }
+  expect(db.prepare('SELECT * FROM knowledge_links').all()).toEqual([]);
+});
+it.each([
+  { evidence: { identityEvidence: { forms: ['tablet', 'capsule'] } }, field: '剂型' },
+  { evidence: { identityEvidence: { manufacturers: ['甲厂', '乙厂'] } }, field: '厂家' },
+  { evidence: { manufacturer: '甲厂 / 乙厂' }, field: '厂家' },
+])('does not link a source whose $field is ambiguous', ({ evidence, field }) => {
+  const batch = linkStatus(db, 1).medicine;
+  const candidate = { ...d, id: 'ambiguous-identity', ...evidence };
+  storeDocument(db, candidate);
+  expect(() => link(db, 1, candidate.id, fingerprint(batch), true)).toThrow(field);
+  expect(db.prepare('SELECT * FROM knowledge_links').all()).toEqual([]);
+});
 it.each(Array.from({ length: 20 }, (_, n) => n))('compares original fields and source per product without replacing missing facts case %i', n => {
   const other = { ...d, id: `other-${n}`, title: 'Other', fields: { ...d.fields, warnings: `Different warning ${n}`, interactions: '' } }; storeDocument(db, other);
   const before = db.prepare('SELECT * FROM medicines').all(), count = db.prepare('SELECT count(*) n FROM inventory_entries').get();

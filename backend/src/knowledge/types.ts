@@ -4,10 +4,17 @@ export const fieldLabels = {
 } as const;
 export type Field = keyof typeof fieldLabels;
 export type Identity = { name: string; ingredient?: string; form?: string; strength?: string; manufacturer?: string; brand?: string };
+export type IdentityIssue = {
+  field: keyof Identity | 'salt' | 'model';
+  reason: 'missing' | 'conflict' | 'ambiguous';
+  requested?: string;
+  available?: string[];
+};
 export type Document = {
   id: string; source: 'openFDA' | 'DailyMed' | 'user'; sourceId: string; url: string; region: string;
   title: string; names: string[]; ingredient: string; form: string; strength: string; manufacturer: string;
   formEvidence?:{url:string;version:string;rawForm:string};
+  identityEvidence?: { forms?: string[]; manufacturers?: string[]; components?: { name: string; strength?: string }[] };
   updated: string; version: string; retrievedAt: string; fields: Record<Field, string>;
 };
 export type SearchResult = { status: 'candidates' | 'unmatched' | 'unavailable'; candidates: Document[]; errors: string[];

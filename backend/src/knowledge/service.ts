@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import type { SqliteDatabase } from '../db/client';
 import { fieldLabels, KnowledgeError, notice, type Document, type Field, type Identity } from './types';
-import { compatible, norm, normalizeIdentity } from './identity';
+import { compatible, declaredManufacturers, labelForm, norm, normalizeIdentity, statedForms } from './identity';
 import { document, record, search, storeDocument, TTL } from './repository';
 import { versionDocument } from './sources';
 export function medicine(db: SqliteDatabase, id: number) {
@@ -25,6 +25,11 @@ export function link(db: SqliteDatabase, id: number, documentId: string, expecte
   return db.transaction(() => {
     const m = medicine(db, id), d = document(db, documentId), current = fingerprint(m);
     if (current !== expectedFingerprint) throw new KnowledgeError('药品身份已变化，请重新查询和核对', 409);
+    const forms = d.identityEvidence?.forms?.map(labelForm) ?? [];
+    const batchForms = statedForms(m.name).map(labelForm);
+    if (new Set(forms).size > 1) throw new KnowledgeError('说明书列出多个剂型，无法确定适用的剂型，请核对包装');
+    if (forms.length && batchForms.some(form => !forms.includes(form))) throw new KnowledgeError('药箱剂型与说明书明确标注的剂型冲突，请核对包装');
+    if (new Set(declaredManufacturers(d).map(norm)).size > 1) throw new KnowledgeError('说明书列出多个厂家，无法确定适用的厂家，请核对包装');
     if (!compatible(medicineIdentity(m), d, true) || m.brand && !d.names.some(n => norm(n) === norm(m.brand))) throw new KnowledgeError('药箱名称、品牌、剂型或规格与资料不一致/不完整，不能关联');
     if (!m.spec || !d.strength || !d.form) throw new KnowledgeError('关联需要明确的规格和剂型，请补充身份或使用准确的用户说明书');
     if (Date.now() - Date.parse(d.retrievedAt) >= TTL) throw new KnowledgeError('资料过旧，请先在线重新核验或重新核对用户资料');

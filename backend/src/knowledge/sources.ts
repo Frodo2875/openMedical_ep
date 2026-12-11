@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { SaxesParser } from 'saxes';
 import { fieldLabels, type Document, type Field, type Identity } from './types';
-import { norm, searchName, formName } from './identity';
+import { norm, searchName, formName, labelForm } from './identity';
 export type Fetcher = (url: string) => Promise<Response>;
 let tail = Promise.resolve();
 // Public services: <=2 requests/sec for this process; all callers share the queue.
@@ -37,13 +37,20 @@ export function fdaDocument(row: Record<string, any>, retrievedAt = new Date().t
   fields.warnings = [joined(row.boxed_warning), joined(row.warnings), joined(row.warnings_and_cautions), joined(row.precautions), joined(row.ask_doctor), joined(row.ask_doctor_or_pharmacist), joined(row.stop_use), joined(row.pregnancy_or_breast_feeding), joined(row.pregnancy), joined(row.pediatric_use)].filter(Boolean).join('\n\n');
   fields.adverse = joined(row.adverse_reactions); fields.interactions = joined(row.drug_interactions); fields.storage = joined(row.storage_and_handling);
   const active = joined(row.active_ingredient);
-  const structuredForm = joined(f.dosage_form) || joined(row.dosage_form);
+  const forms = arr(f.dosage_form).length ? arr(f.dosage_form) : arr(row.dosage_form);
+  const manufacturers = arr(f.manufacturer_name);
+  const structuredForm = forms.join('\n\n');
   const formText = structuredForm || active.match(/(?:each\s+(?:white\s+|film.coated\s+)?)(extended.release tablet|tablet|caplet|capsule)/i)?.[1] || '';
   const strengths = [...active.matchAll(/\b\d+(?:\.\d+)?\s*(?:mcg|mg|g|%)(?:\s*\/\s*\d*(?:\.\d+)?\s*m[lL])?/g)].map(m => m[0]);
+  const identityEvidence = {
+    ...(forms.length > 1 || forms.some(form => labelForm(form) !== labelForm(formName(form))) ? { forms } : {}),
+    ...(manufacturers.length > 1 ? { manufacturers } : {}),
+  };
   return versionDocument({ source: 'openFDA', sourceId: row.set_id, url: `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${row.set_id}`,
     region: '美国标签；企业提交，未经FDA逐条核实，不等于中国包装说明书', title: arr(f.brand_name)[0] || names[0], names,
     ingredient: arr(f.generic_name).join(' / '), form: formText ? formName(formText) : '', strength: strengths.length === 1 ? strengths[0] : '',
-    manufacturer: arr(f.manufacturer_name).join(' / '), updated: String(row.effective_time || ''), version: String(row.version || ''), retrievedAt, fields });
+    manufacturer: manufacturers.join(' / '), updated: String(row.effective_time || ''), version: String(row.version || ''), retrievedAt, fields,
+    ...(Object.keys(identityEvidence).length ? { identityEvidence } : {}) });
 }
 export async function fromFda(q: Identity, fetcher: Fetcher = officialFetch): Promise<Document[]> {
   const term = searchName(q.name).toUpperCase();
@@ -84,7 +91,9 @@ function xmlTree(xml: string) {
 const all = (n: XmlNode, tag: string): XmlNode[] => [...(n.tag === tag ? [n] : []), ...n.children.flatMap(c => all(c, tag))];
 const text = (n?: XmlNode): string => n ? n.parts.map(part => typeof part === 'string' ? part : text(part)).join(' ').replace(/\s+/g, ' ').trim() : '';
 export function splDocument(xml: string, item: { setid: string; title: string; published_date: string; spl_version: number }): Document {
-  const tree = xmlTree(xml), product = [...all(tree, 'manufacturedMedicine'), ...all(tree, 'manufacturedProduct')].find(n => n.children.some(c => c.tag === 'formCode'));
+  const tree = xmlTree(xml);
+  const products = [...all(tree, 'manufacturedMedicine'), ...all(tree, 'manufacturedProduct')].filter(n => n.children.some(c => c.tag === 'formCode'));
+  const product = products[0];
   if (!product) throw Error('SPL product identity missing');
   const productName = text(product.children.find(n => n.tag === 'name'));
   const ingredients = all(product, 'ingredient').filter(n => /^ACT/.test(n.attrs.classCode || ''));
@@ -96,13 +105,24 @@ export function splDocument(xml: string, item: { setid: string; title: string; p
     const code = section.children.find(n => n.tag === 'code')?.attrs.code;
     if (code && codes[code]) { const t = text(section.children.find(n => n.tag === 'text')); if (t) fields[codes[code]] += (fields[codes[code]] ? '\n\n' : '') + t; }
   }
-  const strengths = ingredients.map(n => { const s = all(n, 'strength')[0] || all(n, 'quantity')[0], a = s && all(s, 'numerator')[0], b = s && all(s, 'denominator')[0];
-    return a ? `${a.attrs.value}${a.attrs.unit}${b && (b.attrs.unit !== '1' || b.attrs.value !== '1') ? `/${b.attrs.value}${b.attrs.unit === '1' ? 'unit' : b.attrs.unit}` : ''}` : ''; }).filter(Boolean);
+  const measures = ingredients.map(n => { const s = all(n, 'strength')[0] || all(n, 'quantity')[0], a = s && all(s, 'numerator')[0], b = s && all(s, 'denominator')[0];
+    return a?.attrs.value && a.attrs.unit ? `${a.attrs.value}${a.attrs.unit}${b && (b.attrs.unit !== '1' || b.attrs.value !== '1') ? `/${b.attrs.value}${b.attrs.unit === '1' ? 'unit' : b.attrs.unit}` : ''}` : ''; });
+  const strengths = measures.filter(Boolean);
+  const components = ingredients.flatMap((n, index) => {
+    const substances = all(n, 'ingredientSubstance').map(s => text(all(s, 'name')[0])).filter(Boolean);
+    return substances.length === 1 ? [{ name: substances[0], ...(measures[index] ? { strength: measures[index] } : {}) }] : [];
+  });
+  const forms = products.map(p => p.children.find(n => n.tag === 'formCode')?.attrs.displayName || '').filter(Boolean);
+  const identityEvidence = {
+    ...(new Set(forms.map(labelForm)).size > 1 || forms.some(form => labelForm(form) !== labelForm(formName(form))) ? { forms } : {}),
+    ...(products.length === 1 && components.length > 1 && components.length === ingredients.length ? { components } : {}),
+  };
   if (!fields.ingredients) fields.ingredients = ingredientNames.join(' / ') + (strengths.length ? ` ${strengths.join(' / ')}` : '');
   return versionDocument({ source: 'DailyMed', sourceId: item.setid, url: `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${item.setid}`,
     region: '美国SPL标签；不等于中国包装说明书', title: item.title, names: [productName, ingredientNames.join(' / ')], ingredient: ingredientNames.join(' / '),
     form: formName(all(product, 'formCode')[0]?.attrs.displayName || ''), strength: strengths.length === 1 ? strengths[0] : '',
-    manufacturer: item.title.match(/\[([^\]]+)\]/)?.[1] || '', updated: item.published_date, version: String(item.spl_version), retrievedAt: new Date().toISOString(), fields });
+    manufacturer: item.title.match(/\[([^\]]+)\]/)?.[1] || '', updated: item.published_date, version: String(item.spl_version), retrievedAt: new Date().toISOString(), fields,
+    ...(Object.keys(identityEvidence).length ? { identityEvidence } : {}) });
 }
 export async function fromDailyMed(q: Identity, fetcher: Fetcher = officialFetch): Promise<Document[]> {
   const url = new URL('https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json'); url.searchParams.set('drug_name', searchName(q.name)); url.searchParams.set('pagesize', '3');
